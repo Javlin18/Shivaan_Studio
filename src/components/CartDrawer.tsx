@@ -4,27 +4,47 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
 import { useSession } from "next-auth/react";
+import { useEffect } from 'react';
 
 export default function CartDrawer() {
   const { cartItems, isCartOpen, setIsCartOpen, cartTotal, removeFromCart } = useCart();
   const { data: session } = useSession();
 
-  if (!isCartOpen) return null;
+  // Scroll Lock mechanism to prevent background from moving and breaking the viewport backdrop
+  useEffect(() => {
+    if (isCartOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [isCartOpen]);
 
   const formatPrice = (num: number) => `INR ${num.toLocaleString('en-IN')}`;
 
   return (
     <>
+      {/* Animated Backdrop with Inset Locking */}
       <div 
         onClick={() => setIsCartOpen(false)} 
-        style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100vh', background: 'rgba(0,0,0,0.5)', zIndex: 900, backdropFilter: 'blur(2px)' }} 
+        style={{ 
+          position: 'fixed', inset: 0, 
+          background: 'rgba(0,0,0,0.5)', zIndex: 900, backdropFilter: 'blur(4px)',
+          opacity: isCartOpen ? 1 : 0,
+          pointerEvents: isCartOpen ? 'auto' : 'none',
+          transition: 'opacity 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+        }} 
       />
+      {/* Animated Drawer Slider */}
       <div 
         className="cart-drawer"
         style={{ 
-          position: 'fixed', top: 0, right: 0, width: '400px', maxWidth: '100%', height: '100vh', 
+          position: 'fixed', top: 0, bottom: 0, right: 0, width: '400px', maxWidth: '100vw', 
           background: 'var(--color-canvas)', zIndex: 1000, display: 'flex', flexDirection: 'column',
-          boxShadow: '-4px 0 24px rgba(0,0,0,0.1)'
+          boxShadow: '-4px 0 24px rgba(0,0,0,0.1)',
+          transform: isCartOpen ? 'translateX(0)' : 'translateX(100%)',
+          transition: 'transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+          overflowY: 'hidden'
         }}
       >
         <div style={{ padding: '24px 32px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--color-lines)' }}>

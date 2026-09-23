@@ -3,8 +3,7 @@
 -- HIGH-NORMALIZED RAW SQL (MAMP EXECUTABLE)
 -- ===============================================
 
-CREATE DATABASE IF NOT EXISTS shivaan;
-USE shivaan;
+-- Database automatically inherited from live connection adapter
 
 -- 1. IDENTITIES
 CREATE TABLE IF NOT EXISTS users (

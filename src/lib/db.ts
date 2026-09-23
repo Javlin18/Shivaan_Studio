@@ -13,7 +13,7 @@ const pool = mysql.createPool({
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
-  ssl: isCloudHost ? { rejectUnauthorized: true } : undefined
+  ssl: isCloudHost ? { rejectUnauthorized: false } : undefined
 });
 
 export async function query(sql: string, values: any[] = []) {

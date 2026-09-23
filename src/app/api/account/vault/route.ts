@@ -20,7 +20,7 @@ export async function GET() {
     const userId = user.id;
 
     // 1. Fetch Orders & Rich Cart Aggregation
-    const orders: any = await query(`SELECT * FROM orders WHERE user_id = ? ORDER BY created_at DESC`, [userId]);
+    const orders: any = await query(`SELECT * FROM orders WHERE user_id = ? AND status != 'Pending Payment' ORDER BY created_at DESC`, [userId]);
     
     // O(N) Hash Map Injection eradicating N+1 SQL Loops
     if (orders.length > 0) {

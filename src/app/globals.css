@@ -353,6 +353,8 @@ button:hover {
   /* Scale masthead down for narrow frames */
   .header-main {
     padding: 12px 16px;
+    grid-template-columns: auto auto 1fr;
+    gap: 16px;
   }
 
   .logo {

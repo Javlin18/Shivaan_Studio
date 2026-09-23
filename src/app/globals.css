@@ -156,7 +156,8 @@ button:hover {
 .header-transparent .announcement-bar {
   color: var(--color-canvas);
 }
-.header-transparent .icon-links svg {
+.header-transparent .icon-links svg,
+.header-transparent .mobile-only svg {
   stroke: var(--color-canvas);
 }
 .header-transparent .nav-links a::after {
@@ -178,7 +179,8 @@ button:hover {
 .header-light .vault-text {
   color: var(--color-dark);
 }
-.header-light .icon-links svg {
+.header-light .icon-links svg,
+.header-light .mobile-only svg {
   stroke: var(--color-dark);
 }
 .header-light .nav-links a::after {

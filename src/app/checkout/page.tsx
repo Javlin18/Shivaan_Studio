@@ -159,7 +159,7 @@ export default function CheckoutPage() {
           {savedAddresses.length > 0 && (
             <div style={{ marginBottom: '48px' }}>
               <h2 className="text-base" style={{ fontSize: '14px', borderBottom: '1px solid var(--color-lines)', paddingBottom: '8px', marginBottom: '16px' }}>Your Saved Vault Addresses</h2>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
                 {savedAddresses.map((addr, idx) => (
                   <div 
                     key={idx}
@@ -195,16 +195,16 @@ export default function CheckoutPage() {
             {/* Shipping */}
             <section style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <h2 className="text-base" style={{ fontSize: '14px', borderBottom: '1px solid var(--color-lines)', paddingBottom: '8px' }}>Shipping Address</h2>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
-                <input required type="text" placeholder="First Name" value={fName} onChange={e => setFName(e.target.value)} style={{ padding: '12px', border: '1px solid var(--color-lines)', background: 'transparent' }} />
-                <input required type="text" placeholder="Last Name" value={lName} onChange={e => setLName(e.target.value)} style={{ padding: '12px', border: '1px solid var(--color-lines)', background: 'transparent' }} />
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '16px' }}>
+                <input required type="text" placeholder="First Name" value={fName} onChange={e => setFName(e.target.value)} style={{ padding: '12px', border: '1px solid var(--color-lines)', background: 'transparent', minWidth: 0 }} />
+                <input required type="text" placeholder="Last Name" value={lName} onChange={e => setLName(e.target.value)} style={{ padding: '12px', border: '1px solid var(--color-lines)', background: 'transparent', minWidth: 0 }} />
               </div>
               <input required type="text" placeholder="Address" value={address} onChange={e => setAddress(e.target.value)} style={{ padding: '12px', border: '1px solid var(--color-lines)', background: 'transparent' }} />
               <input type="text" placeholder="Apartment, suite, etc. (optional)" value={apt} onChange={e => setApt(e.target.value)} style={{ padding: '12px', border: '1px solid var(--color-lines)', background: 'transparent' }} />
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '16px' }}>
-                <input required type="text" placeholder="City" value={city} onChange={e => setCity(e.target.value)} style={{ padding: '12px', border: '1px solid var(--color-lines)', background: 'transparent' }} />
-                <input required type="text" placeholder="State" value={state} onChange={e => setState(e.target.value)} style={{ padding: '12px', border: '1px solid var(--color-lines)', background: 'transparent' }} />
-                <input required type="text" placeholder="PIN Code" value={zip} onChange={e => setZip(e.target.value)} style={{ padding: '12px', border: '1px solid var(--color-lines)', background: 'transparent' }} />
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(100px, 1fr))', gap: '16px' }}>
+                <input required type="text" placeholder="City" value={city} onChange={e => setCity(e.target.value)} style={{ padding: '12px', border: '1px solid var(--color-lines)', background: 'transparent', minWidth: 0 }} />
+                <input required type="text" placeholder="State" value={state} onChange={e => setState(e.target.value)} style={{ padding: '12px', border: '1px solid var(--color-lines)', background: 'transparent', minWidth: 0 }} />
+                <input required type="text" placeholder="PIN Code" value={zip} onChange={e => setZip(e.target.value)} style={{ padding: '12px', border: '1px solid var(--color-lines)', background: 'transparent', minWidth: 0 }} />
               </div>
               <input required type="tel" placeholder="Phone" value={phone} onChange={e => setPhone(e.target.value)} style={{ padding: '12px', border: '1px solid var(--color-lines)', background: 'transparent' }} />
             </section>

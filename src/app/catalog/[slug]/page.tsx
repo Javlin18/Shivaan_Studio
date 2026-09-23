@@ -14,15 +14,17 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
 
   const mediaRows = await query('SELECT img_url FROM product_media WHERE product_id = ?', [product.id]) as any[];
   const galleryImages = [product.base_img, ...mediaRows.map(row => row.img_url)];
+  
+  const suggested = await query('SELECT * FROM products WHERE id != ? LIMIT 4', [product.id]) as any[];
 
   return (
-    <main style={{ padding: '64px 32px 128px 32px', minHeight: '100vh', display: 'flex', gap: '64px' }} className="container">
+    <main style={{ padding: '64px 32px 128px 32px', minHeight: '100vh', display: 'flex', gap: '64px' }} className="container flex-adaptive mobile-p-0">
       
       {/* Dynamic Interactive Gallery Framework */}
       <ProductGallery images={galleryImages} />
 
       {/* Right Product Info - Sticky */}
-      <div style={{ flex: 1, position: 'sticky', top: '120px', height: 'fit-content', paddingLeft: '32px' }}>
+      <div className="mobile-no-pl" style={{ flex: 1, position: 'sticky', top: '120px', height: 'fit-content', paddingLeft: '32px' }}>
         
         {/* Breadcrumb */}
         <div style={{ marginBottom: '32px' }}>
@@ -30,26 +32,30 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
         </div>
 
         {/* Title & Price */}
-        <div style={{ borderBottom: '1px solid var(--color-lines)', paddingBottom: '32px', marginBottom: '32px' }}>
+        <div style={{ paddingBottom: '32px', marginBottom: '16px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-            <h1 className="text-lg" style={{ fontSize: '24px', marginBottom: '8px' }}>{product.title}</h1>
-            {/* Heart Icon */}
-            <button title="Wishlist">
-              <svg viewBox="0 0 24 24" style={{ width: '24px', height: '24px', stroke: 'var(--color-dark)', strokeWidth: 1, cursor: 'pointer', fill: 'none' }}><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-            </button>
+            <h1 className="text-lg" style={{ fontSize: '18px', marginBottom: '8px', textTransform: 'capitalize', letterSpacing: '0.05em' }}>{product.title}</h1>
           </div>
-          <span className="text-secondary" style={{ fontSize: '14px', display: 'block' }}>{product.price} (Incl. of all taxes)</span>
-        </div>
-
-        {/* Description */}
-        <div style={{ marginBottom: '32px' }}>
-          <p className="text-secondary" style={{ lineHeight: '1.8' }}>
-            {product.description}
-          </p>
-          <p className="text-secondary" style={{ marginTop: '16px' }}>Model wears size S.</p>
+          <span className="text-secondary" style={{ fontSize: '14px', display: 'block' }}>{product.price}</span>
         </div>
 
         <ProductInteraction product={product} />
+
+        {/* Suggested Cross-Sell Module - Gaurav Gupta Style Carousel */}
+        <div style={{ marginTop: '96px', borderTop: '1px solid var(--color-lines)', paddingTop: '64px' }}>
+            <h2 style={{ marginBottom: '48px', textAlign: 'center', fontSize: '15px', letterSpacing: '0.15em', fontWeight: 400 }}>RECOMMENDATIONS</h2>
+            <div className="mobile-swipe-gallery" style={{ display: 'flex', gap: '8px', overflowX: 'auto' }}>
+              {suggested.map((item: any) => (
+                <Link href={`/catalog/${item.slug}`} key={item.id} style={{ display: 'block', textDecoration: 'none', color: 'inherit', flex: '0 0 70%' }}>
+                  <div style={{ position: 'relative', aspectRatio: '3/4', background: 'var(--color-studio)', marginBottom: '12px' }}>
+                    <Image src={item.base_img} alt={item.title} fill style={{ objectFit: 'cover' }} />
+                  </div>
+                  <h3 className="text-sm" style={{ fontSize: '11px', marginBottom: '4px', textTransform: 'capitalize' }}>{item.title}</h3>
+                  <p className="text-secondary" style={{ fontSize: '11px' }}>{item.price}</p>
+                </Link>
+              ))}
+            </div>
+        </div>
 
       </div>
 

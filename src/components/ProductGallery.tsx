@@ -1,15 +1,26 @@
 "use client";
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import Image from 'next/image';
 
 export default function ProductGallery({ images }: { images: string[] }) {
   const [activeImg, setActiveImg] = useState(images[0]);
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  const slide = (direction: 'left' | 'right') => {
+    if (scrollRef.current) {
+      const scrollAmount = window.innerWidth;
+      scrollRef.current.scrollBy({
+        left: direction === 'right' ? scrollAmount : -scrollAmount,
+        behavior: 'smooth'
+      });
+    }
+  };
 
   return (
-    <div style={{ flex: 1.2, display: 'flex', gap: '24px', height: 'fit-content' }}>
+    <div style={{ flex: 1.2, display: 'flex', gap: '24px', height: 'fit-content', position: 'relative' }}>
       
-      {/* Thumbnail Bar */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '100px', flexShrink: 0 }}>
+      {/* Desktop Thumbnail Bar */}
+      <div className="mobile-hide-thumbnails" style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '100px', flexShrink: 0 }}>
         {images.map((img, i) => (
           <button 
             key={i} 
@@ -30,9 +41,27 @@ export default function ProductGallery({ images }: { images: string[] }) {
         ))}
       </div>
 
-      {/* Main Massive Image */}
-      <div style={{ flex: 1, position: 'relative', aspectRatio: '3/4', background: 'var(--color-studio)', overflow: 'hidden' }}>
-        <Image key={activeImg} src={activeImg} alt="Primary Showcase" fill style={{ objectFit: 'cover', objectPosition: 'top' }} priority />
+      {/* Main Massive Image (Desktop Single View) / Mobile Swipe Gallery */}
+      <div ref={scrollRef} className="mobile-swipe-gallery" style={{ flex: 1, position: 'relative', aspectRatio: '3/4', background: 'var(--color-studio)', overflow: 'hidden' }}>
+        
+        {/* Desktop Engine ONLY shows active image */}
+        <div className="mobile-hide-thumbnails" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
+            <Image key={activeImg} src={activeImg} alt="Primary Showcase" fill style={{ objectFit: 'cover', objectPosition: 'top' }} priority />
+        </div>
+
+        {/* Mobile Engine explicitly maps ALL images inside the scroll-snap framework */}
+        {images.map((img, idx) => (
+           <div key={idx} className="mobile-only" style={{ position: 'relative', width: '100%', height: '100%', flexShrink: 0 }}>
+              <Image src={img} alt={`Mobile Swipe Image ${idx}`} fill style={{ objectFit: 'cover', objectPosition: 'top' }} priority={idx === 0} />
+           </div>
+        ))}
+
+        {/* Gallery Pagination Dots */}
+        <div className="mobile-only" style={{ position: 'absolute', bottom: '16px', left: 0, width: '100%', display: 'flex', justifyContent: 'center', gap: '8px', zIndex: 10 }}>
+           {images.map((_, idx) => (
+             <div key={idx} style={{ width: '6px', height: '6px', borderRadius: '50%', background: idx === 0 ? '#fff' : 'rgba(255,255,255,0.4)', boxShadow: '0 1px 3px rgba(0,0,0,0.3)' }} />
+           ))}
+        </div>
       </div>
 
     </div>

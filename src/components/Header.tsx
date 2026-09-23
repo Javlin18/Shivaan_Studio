@@ -133,18 +133,64 @@ export default function Header() {
 
       {/* Mobile Menu Overlay */}
       {isMobileMenuOpen && (
-        <div style={{ position: 'fixed', inset: 0, zIndex: 9999, background: 'var(--color-canvas)', display: 'flex', flexDirection: 'column', animation: 'cinematicFadeInUp 0.3s ease forwards' }}>
-          <div style={{ padding: '24px', display: 'flex', justifyContent: 'flex-end', borderBottom: '1px solid var(--color-lines)' }}>
+        <div style={{ position: 'fixed', inset: 0, zIndex: 9999, backgroundImage: 'url(/assets/menswear-tuxedo.jpg)', backgroundSize: 'cover', backgroundPosition: 'center top', display: 'flex', flexDirection: 'column', animation: 'cinematicFadeInUp 0.3s ease forwards' }}>
+          
+          {/* Pure Dark Gradient to ensure left-aligned text is legible while revealing the model on the right */}
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0.9) 30%, rgba(0,0,0,0.2) 100%)', zIndex: 1 }} />
+
+          {/* Close Button */}
+          <div style={{ position: 'relative', zIndex: 2, padding: '24px', display: 'flex', justifyContent: 'flex-end' }}>
             <button onClick={() => setIsMobileMenuOpen(false)} style={{ padding: '8px' }}>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-dark)" strokeWidth="1.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-canvas)" strokeWidth="1"><path d="M18 6L6 18M6 6l12 12"/></svg>
             </button>
           </div>
-          <div style={{ flex: 1, padding: '48px 32px', display: 'flex', flexDirection: 'column', gap: '32px' }}>
-            <Link href="/catalog" onClick={() => setIsMobileMenuOpen(false)} style={{ fontSize: '24px', textTransform: 'uppercase', letterSpacing: '0.15em', borderBottom: '1px solid var(--color-lines)', paddingBottom: '16px' }}>Shop All</Link>
-            <Link href="/catalog?category=Bespoke" onClick={() => setIsMobileMenuOpen(false)} style={{ fontSize: '18px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Bespoke Suits</Link>
-            <Link href="/catalog?category=Sherwani" onClick={() => setIsMobileMenuOpen(false)} style={{ fontSize: '18px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Sherwanis</Link>
-            <Link href="/catalog?category=Tuxedo" onClick={() => setIsMobileMenuOpen(false)} style={{ fontSize: '18px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Tuxedos</Link>
-            <Link href="/catalog?category=Bandhgala" onClick={() => setIsMobileMenuOpen(false)} style={{ fontSize: '18px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Bandhgalas</Link>
+          
+          <div style={{ position: 'relative', zIndex: 2, flex: 1, padding: '48px 32px 32px 32px', display: 'flex', flexDirection: 'column', gap: '40px' }}>
+            
+            {/* Primary Navigation */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+              <Link href="/catalog" onClick={() => setIsMobileMenuOpen(false)} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '13px', color: 'var(--color-canvas)', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 500 }}>
+                MENSWEAR
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M9 18l6-6-6-6"/></svg>
+              </Link>
+              <Link href="/catalog?category=Bespoke" onClick={() => setIsMobileMenuOpen(false)} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '13px', color: 'var(--color-canvas)', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 500 }}>
+                BESPOKE SUITS
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M9 18l6-6-6-6"/></svg>
+              </Link>
+              <Link href="/catalog?category=Sherwani" onClick={() => setIsMobileMenuOpen(false)} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '13px', color: 'var(--color-canvas)', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 500 }}>
+                SHERWANIS
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M9 18l6-6-6-6"/></svg>
+              </Link>
+              <Link href="/catalog?category=Tuxedo" onClick={() => setIsMobileMenuOpen(false)} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '13px', color: 'var(--color-canvas)', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 500 }}>
+                TUXEDOS
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M9 18l6-6-6-6"/></svg>
+              </Link>
+            </div>
+
+            {/* Utility Nav */}
+            <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: '24px' }}>
+              <Link href="/account#wishlist" onClick={() => setIsMobileMenuOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '10px', color: 'rgba(255,255,255,0.8)', textTransform: 'uppercase', letterSpacing: '0.15em' }}>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                WISHLIST
+              </Link>
+              <Link href="/account" onClick={() => setIsMobileMenuOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '10px', color: 'rgba(255,255,255,0.8)', textTransform: 'uppercase', letterSpacing: '0.15em' }}>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                ACCOUNT
+              </Link>
+              <a href="tel:+919999999999" onClick={() => setIsMobileMenuOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '10px', color: 'rgba(255,255,255,0.8)', textTransform: 'uppercase', letterSpacing: '0.15em', textDecoration: 'none' }}>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                PHONE
+              </a>
+              <a href="https://wa.me/919999999999" onClick={() => setIsMobileMenuOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '10px', color: 'rgba(255,255,255,0.8)', textTransform: 'uppercase', letterSpacing: '0.15em', textDecoration: 'none' }}>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                WHATSAPP
+              </a>
+            </div>
+
+            {/* Floating WhatsApp Bubble */}
+            <a href="https://wa.me/919999999999" style={{ position: 'absolute', bottom: '32px', right: '32px', background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(8px)', width: '48px', height: '48px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid rgba(255,255,255,0.1)' }}>
+               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-canvas)" strokeWidth="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </a>
           </div>
         </div>
       )}

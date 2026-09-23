@@ -101,13 +101,8 @@ export async function POST(req: Request) {
       key_secret: rzpSecret,
     });
 
-    const isTestMode = rzpKey.startsWith('rzp_test_');
-    const exactPaise = Math.round(cartTotal * 100);
-    // Razorpay explicitly limits Sandbox test transactions. Clamp to 49k INR specifically if they exceed limit in Test Mode.
-    const safeAmount = (isTestMode && exactPaise > 50000000) ? 4900000 : exactPaise;
-
     const options = {
-      amount: safeAmount,  
+      amount: Math.round(cartTotal * 100), // convert rigorously to precise paise 
       currency: "INR",
       receipt: orderId
     };

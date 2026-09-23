@@ -36,25 +36,21 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     return parseInt(priceStr.replace(/[^0-9]/g, ''), 10);
   };
 
-  // Mount logic: Hydrate from cache immediately for Guests
+  // Mount logic: Hydrate from universal cache instantly (Offline First)
   useEffect(() => {
-    if (status === 'unauthenticated') {
-      const offlineCart = localStorage.getItem('shivaan_guest_cart');
-      if (offlineCart) {
-        setCartItems(JSON.parse(offlineCart));
-      }
+    const offlineCart = localStorage.getItem('shivaan_cart_universal');
+    if (offlineCart) {
+      setCartItems(JSON.parse(offlineCart));
     }
-  }, [status]);
+  }, []);
 
   // Sync with SQL Database automatically on Session Load
   useEffect(() => {
     if (status === 'authenticated') {
-       // Cloud Migration Sweeper: Check for Guest Cart Cache!
-       const offlineCartStr = localStorage.getItem('shivaan_guest_cart');
+       const offlineCartStr = localStorage.getItem('shivaan_cart_universal');
        let offlineCart: CartItem[] = [];
        if (offlineCartStr) {
           offlineCart = JSON.parse(offlineCartStr);
-          localStorage.removeItem('shivaan_guest_cart'); // Instantly invalidate offline cache
        }
 
        fetch('/api/cart')
@@ -65,26 +61,25 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
             // Execute physical merge matrix
             if (offlineCart.length > 0) {
               for (const newItem of offlineCart) {
-                // Upsert to MySQL Database instantly
-                await fetch('/api/cart', {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify(newItem)
-                }).catch(e => console.error(e));
-
                 // Merge mathematically locally
                 const existingIndex = cloudItems.findIndex((item: CartItem) => item.id === newItem.id && item.size === newItem.size);
                 if (existingIndex > -1) {
-                  cloudItems[existingIndex].quantity += newItem.quantity;
+                  // Keep highest quantity if divergent
+                  cloudItems[existingIndex].quantity = Math.max(cloudItems[existingIndex].quantity, newItem.quantity);
                 } else {
                   cloudItems.push(newItem);
+                  // Upsert missing items to DB
+                  await fetch('/api/cart', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(newItem)
+                  }).catch(e => console.error(e));
                 }
               }
-              // Pop cart open after massive backend sync automatically
-              setIsCartOpen(true);
             }
 
             setCartItems([...cloudItems]);
+            localStorage.setItem('shivaan_cart_universal', JSON.stringify(cloudItems));
          })
          .catch(err => console.error("Cloud cart matrix fetch structural fail:", err));
     }
@@ -109,10 +104,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         merged = [...prev, newItem];
       }
 
-      // Offline DB Cache execution for Guests
-      if (status === 'unauthenticated') {
-        localStorage.setItem('shivaan_guest_cart', JSON.stringify(merged));
-      }
+      // Universal Offline DB Cache execution
+      localStorage.setItem('shivaan_cart_universal', JSON.stringify(merged));
       return merged;
     });
     
@@ -135,9 +128,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
          return item.id !== id;
        });
 
-       if (status === 'unauthenticated') {
-         localStorage.setItem('shivaan_guest_cart', JSON.stringify(mapped));
-       }
+       localStorage.setItem('shivaan_cart_universal', JSON.stringify(mapped));
        return mapped;
     });
     

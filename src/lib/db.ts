@@ -7,13 +7,8 @@ let dbConfig: any = {
 };
 
 if (process.env.DATABASE_URL) {
-  const parsed = new URL(process.env.DATABASE_URL);
-  dbConfig.host = parsed.hostname;
-  dbConfig.port = parsed.port ? parseInt(parsed.port) : 3306;
-  dbConfig.user = parsed.username;
-  dbConfig.password = parsed.password;
-  dbConfig.database = parsed.pathname.replace('/', '');
-  // Always enforce Vercel-friendly loose SSL for cloud URIs
+  // Use mysql2 native URI parser to prevent URL-encoded password corruption (%21, %40 etc)
+  dbConfig.uri = process.env.DATABASE_URL;
   dbConfig.ssl = { rejectUnauthorized: false };
 } else {
   dbConfig.host = process.env.MYSQL_HOST || '127.0.0.1';

@@ -109,6 +109,13 @@ button:hover {
   gap: 16px;
 }
 
+.grid-gg-catalog {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 cols on desktop */
+  gap: 1px; /* The micro luxury border */
+  background: var(--color-canvas); /* Bleeds through as the line color */
+}
+
 .flex-adaptive {
   display: flex;
 }
@@ -317,6 +324,16 @@ button:hover {
   .grid-4 {
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
+  }
+  
+  .grid-gg-catalog {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1px !important;
+  }
+  
+  .mobile-edge-to-edge-plp {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
   }
 
   /* Scale masthead down for narrow frames */

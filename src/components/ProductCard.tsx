@@ -45,13 +45,13 @@ export default function ProductCard({ id, slug, title, price, imgSrc }: ProductC
 
   return (
     <Link href={`/catalog/${slug}`} style={{ display: 'block', position: 'relative' }}>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', position: 'relative' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 0, position: 'relative' }}>
         
         {/* Image Frame */}
         <div style={{ 
           background: 'var(--color-studio)', 
           width: '100%', 
-          aspectRatio: '3/4', 
+          aspectRatio: '2/3', 
           position: 'relative',
           overflow: 'hidden'
         }}>
@@ -86,10 +86,10 @@ export default function ProductCard({ id, slug, title, price, imgSrc }: ProductC
           </svg>
         </button>
 
-        {/* Details */}
-        <div style={{ textAlign: 'left', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-          <h4 className="text-base" style={{ fontSize: '12px' }}>{title}</h4>
-          <span className="text-secondary">{price}</span>
+        {/* GG Style Details Block */}
+        <div style={{ textAlign: 'left', display: 'flex', flexDirection: 'column', gap: '6px', padding: '12px 12px 24px 12px', background: 'var(--color-canvas)' }}>
+          <h4 style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--color-dark)', fontWeight: 400, lineHeight: 1.4 }}>{title}</h4>
+          <span style={{ color: 'var(--color-text-secondary)', fontSize: '11px', letterSpacing: '0.05em' }}>{price}</span>
         </div>
       </div>
     </Link>

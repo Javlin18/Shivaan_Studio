@@ -1,25 +1,16 @@
 import mysql from 'mysql2/promise';
 
-let dbConfig: any = {
+// MAMP MySQL defaults: localhost:8889 or 3306, user 'root', pass 'root'.
+const pool = mysql.createPool({
+  host: process.env.MYSQL_HOST || '127.0.0.1',
+  port: parseInt(process.env.MYSQL_PORT || '8889'), // MAMP native port
+  user: process.env.MYSQL_USER || 'root',
+  password: process.env.MYSQL_PASSWORD || 'root',
+  database: process.env.MYSQL_DATABASE || 'shivaan',
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0
-};
-
-if (process.env.DATABASE_URL) {
-  // Use mysql2 native URI parser to prevent URL-encoded password corruption (%21, %40 etc)
-  dbConfig.uri = process.env.DATABASE_URL;
-  dbConfig.ssl = { rejectUnauthorized: false };
-} else {
-  dbConfig.host = process.env.MYSQL_HOST || '127.0.0.1';
-  dbConfig.port = parseInt(process.env.MYSQL_PORT || '8889'); 
-  dbConfig.user = process.env.MYSQL_USER || 'root';
-  dbConfig.password = process.env.MYSQL_PASSWORD || 'root';
-  dbConfig.database = process.env.MYSQL_DATABASE || 'shivaan';
-  dbConfig.ssl = process.env.MYSQL_HOST ? { rejectUnauthorized: false } : undefined;
-}
-
-const pool = mysql.createPool(dbConfig);
+});
 
 export async function query(sql: string, values: any[] = []) {
   try {

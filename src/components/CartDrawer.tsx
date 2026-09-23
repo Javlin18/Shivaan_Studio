@@ -7,7 +7,7 @@ import { useSession } from "next-auth/react";
 import { useEffect } from 'react';
 
 export default function CartDrawer() {
-  const { cartItems, isCartOpen, setIsCartOpen, cartTotal, removeFromCart } = useCart();
+  const { cartItems, isCartOpen, setIsCartOpen, cartTotal, removeFromCart, updateQuantity } = useCart();
   const { data: session } = useSession();
 
   // Scroll Lock mechanism to prevent background from moving and breaking the viewport backdrop
@@ -67,7 +67,13 @@ export default function CartDrawer() {
                       <h4 className="text-base" style={{ fontSize: '11px', cursor: 'pointer', transition: 'opacity 0.3s' }} onMouseEnter={e => e.currentTarget.style.opacity = '0.7'} onMouseLeave={e => e.currentTarget.style.opacity = '1'}>{item.title}</h4>
                     </Link>
                     <p className="text-secondary" style={{ fontSize: '11px' }}>Size: {item.size}</p>
-                    <p className="text-secondary" style={{ fontSize: '11px' }}>Qty: {item.quantity}</p>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '8px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', border: '1px solid var(--color-lines)', borderRadius: '24px', padding: '2px 8px' }}>
+                        <button onClick={() => { if(item.quantity > 1) updateQuantity(item.id, item.size, item.quantity - 1) }} style={{ padding: '0 4px', background: 'transparent', border: 'none', cursor: 'pointer', fontSize: '14px', color: 'var(--color-dark)', opacity: item.quantity <= 1 ? 0.3 : 1 }}>-</button>
+                        <span style={{ fontSize: '11px', margin: '0 8px', minWidth: '16px', textAlign: 'center' }}>{item.quantity}</span>
+                        <button onClick={() => updateQuantity(item.id, item.size, item.quantity + 1)} style={{ padding: '0 4px', background: 'transparent', border: 'none', cursor: 'pointer', fontSize: '14px', color: 'var(--color-dark)' }}>+</button>
+                      </div>
+                    </div>
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
                     <span className="text-base" style={{ fontSize: '11px', color: 'var(--color-text-secondary)' }}>{item.price}</span>

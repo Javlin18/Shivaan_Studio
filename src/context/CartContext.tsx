@@ -17,6 +17,7 @@ interface CartContextType {
   cartItems: CartItem[];
   addToCart: (item: CartItem) => void;
   removeFromCart: (id: string, size?: string) => void;
+  updateQuantity: (id: string, size: string, quantity: number) => void;
   isCartOpen: boolean;
   setIsCartOpen: (isOpen: boolean) => void;
   cartTotal: number;
@@ -143,8 +144,34 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setCartItems([]);
   };
 
+  const updateQuantity = (id: string, size: string, quantity: number) => {
+    if (quantity <= 0) {
+      removeFromCart(id, size);
+      return;
+    }
+    
+    setCartItems(prev => {
+      const mapped = prev.map(item => 
+        (item.id === id && item.size === size) ? { ...item, quantity } : item
+      );
+      localStorage.setItem('shivaan_cart_universal', JSON.stringify(mapped));
+      return mapped;
+    });
+
+    if (session) {
+      const targetParams = cartItems.find(i => i.id === id && i.size === size);
+      if (targetParams) {
+         fetch('/api/cart', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ...targetParams, quantity })
+         }).catch(err => console.error(err));
+      }
+    }
+  };
+
   return (
-    <CartContext.Provider value={{ cartItems, addToCart, removeFromCart, isCartOpen, setIsCartOpen, cartTotal, clearCart }}>
+    <CartContext.Provider value={{ cartItems, addToCart, removeFromCart, updateQuantity, isCartOpen, setIsCartOpen, cartTotal, clearCart }}>
       {children}
     </CartContext.Provider>
   );

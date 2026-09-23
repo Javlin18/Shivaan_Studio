@@ -23,20 +23,55 @@ const verifyPassword = (password: string, storedHash: string) => {
 const dispatchEtherealOTP = async (email: string, otp: string) => {
   let transporter;
   let isDevMock = false;
+  let activeProvider = "LOCAL_SANDBOX";
 
-  // Seamlessly detect Live SendGrid Keys injected via .env
-  if (process.env.SENDGRID_API_KEY || process.env.SMTP_HOST) {
+  // 1. Brevo Native HTTP REST API (Priority Configuration - Anti-SMTP Blockers)
+  if (process.env.BREVO_API_KEY) {
+    activeProvider = "BREVO_HTTP";
+    
+    const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: {
+        "accept": "application/json",
+        "api-key": process.env.BREVO_API_KEY,
+        "content-type": "application/json"
+      },
+      body: JSON.stringify({
+        sender: { name: "Shivaan Couture", email: process.env.BREVO_SENDER_EMAIL },
+        to: [{ email: email }],
+        subject: `Shivaan Security Key: ${otp}`,
+        htmlContent: `<div style="background: #111; padding: 48px; font-family: sans-serif; color: #fff; text-align: center;">
+             <h1 style="text-transform:uppercase; letter-spacing: 0.1em; font-size: 14px;">Shivaan Security Clearance</h1>
+             <p style="color: #888;">Use the following authentication token to grant access to your Vault.</p>
+             <h2 style="font-size: 48px; letter-spacing: 0.2em; margin: 32px 0;">${otp}</h2>
+             <p style="color: #666; font-size: 11px;">This code will self-destruct in 15 minutes.</p>
+           </div>`
+      })
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(`Brevo HTTP Engine Error: ${JSON.stringify(errorData)}`);
+    }
+
+    console.log(`\n[BREVO REST API] Live Authenticated OTP payload physically routed to -> ${email}`);
+    return; // Fast exit post-dispatch
+  } 
+  
+  // 2. Legacy SendGrid / Custom SMTP Failover
+  else if (process.env.SENDGRID_API_KEY || process.env.SMTP_HOST) {
+    activeProvider = "SENDGRID/CUSTOM";
     transporter = nodemailer.createTransport({
       host: process.env.SMTP_HOST || "smtp.sendgrid.net",
       port: Number(process.env.SMTP_PORT) || 587,
-      secure: false, // upgrades later via STARTTLS
+      secure: false, 
       auth: {
-        user: process.env.SMTP_USER || "apikey", // SendGrid natively uses 'apikey' as the universal user parameter
+        user: process.env.SMTP_USER || "apikey", 
         pass: process.env.SENDGRID_API_KEY || process.env.SMTP_PASS,
       },
     });
+  // 3. Ethereal Dynamic Dev Sandbox
   } else {
-    // Dynamic Sandbox Failover
     isDevMock = true;
     let testAccount = await nodemailer.createTestAccount();
     transporter = nodemailer.createTransport({
@@ -51,9 +86,9 @@ const dispatchEtherealOTP = async (email: string, otp: string) => {
   }
 
   let info = await transporter.sendMail({
-    from: process.env.FROM_EMAIL || '"Shivaan Couture Security" <noreply@shivaan.in>',
+    from: process.env.BREVO_SENDER_EMAIL || process.env.FROM_EMAIL || '"Shivaan Couture Security" <noreply@shivaan.in>',
     to: email,
-    subject: "Shivaan Authentication - One Time Passcode",
+    subject: `Shivaan Security Key: ${otp}`,
     text: `Your 2FA access token is: ${otp}. Do not share this securely.`,
     html: `<div style="background: #111; padding: 48px; font-family: sans-serif; color: #fff; text-align: center;">
              <h1 style="text-transform:uppercase; letter-spacing: 0.1em; font-size: 14px;">Shivaan Security Clearance</h1>
@@ -70,7 +105,7 @@ const dispatchEtherealOTP = async (email: string, otp: string) => {
     console.log("URL Preview: %s", nodemailer.getTestMessageUrl(info));
     console.log("=============================================\n");
   } else {
-    console.log(`\n[SENDGRID ENTERPRISE] Live Authenticated OTP payload physically routed to -> ${email}`);
+    console.log(`\n[${activeProvider} ENTERPRISE] Live Authenticated OTP payload physically routed to -> ${email}`);
   }
 };
 

@@ -141,7 +141,7 @@ export default function AccountDashboard() {
         </aside>
 
         {/* Dynamic Content Pane */}
-        <section style={{ minHeight: '500px' }}>
+        <section style={{ flex: 1, minHeight: '500px' }}>
           
           {activeTab === 'profile' && (
             <div style={{ animation: 'fadeIn 0.6s ease' }}>
@@ -237,46 +237,55 @@ export default function AccountDashboard() {
           )}
 
           {activeTab === 'orders' && (
-            <div>
-              <h2 className="text-lg" style={{ marginBottom: '32px' }}>Order History</h2>
+            <div style={{ animation: 'fadeIn 0.6s ease' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '32px' }}>
+                <h2 className="text-lg" style={{ fontSize: '24px' }}>Order History</h2>
+                {vault?.orders?.length > 0 && <span className="text-secondary" style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>{vault.orders.length} Records Detected</span>}
+              </div>
+              
               {!vault?.orders || vault.orders.length === 0 ? (
                 <p className="text-secondary">You haven't placed any orders yet. Proceed to our catalog to begin.</p>
               ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(380px, 1fr))', gap: '32px' }}>
                   {vault.orders.map((order: any) => (
-                    <div key={order.id} style={{ border: '1px solid var(--color-lines)', padding: '24px' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '16px', paddingBottom: '16px', borderBottom: '1px solid var(--color-lines)' }}>
+                    <div key={order.id} style={{ border: '1px solid var(--color-lines)', padding: '24px', display: 'flex', flexDirection: 'column', height: '100%' }}>
+                      
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '24px' }}>
                         <div>
-                           <p className="text-secondary" style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Order Date</p>
-                           <p>{order.created_at.slice(0,10)}</p>
+                           <p className="text-secondary" style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '4px' }}>Order Placed</p>
+                           <p style={{ fontSize: '12px', fontWeight: 500 }}>
+                              {new Date(order.created_at).toLocaleString('en-IN', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                           </p>
                         </div>
-                        <div>
-                           <p className="text-secondary" style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Total Amount</p>
-                           <p>₹{order.total_amount.toLocaleString()}</p>
-                        </div>
-                        <div>
-                           <p className="text-secondary" style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Status</p>
-                           <p>{order.status}</p>
-                        </div>
-                        <div>
-                           <button onClick={() => handleReturnAction(order.id)} style={{ padding: '8px 16px', border: '1px solid var(--color-dark)', borderRadius: 'var(--radius-sm)', background: 'transparent', cursor: 'pointer', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Initiate Return</button>
+                        <div style={{ textAlign: 'right' }}>
+                           <p className="text-secondary" style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '4px' }}>Total Amount</p>
+                           <p style={{ fontSize: '14px', fontWeight: 600 }}>₹{order.total_amount.toLocaleString()}</p>
                         </div>
                       </div>
-                      <p style={{ fontSize: '12px', marginBottom: '16px' }}>Reference: {order.id}</p>
+
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', paddingBottom: '16px', borderBottom: '1px solid var(--color-lines)' }}>
+                        <div>
+                           <p className="text-secondary" style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '4px' }}>Status</p>
+                           <p style={{ fontSize: '12px', fontWeight: 500, color: order.status === 'Paid' ? 'var(--color-dark)' : '#d9534f' }}>{order.status}</p>
+                        </div>
+                        <button onClick={() => handleReturnAction(order.id)} style={{ padding: '8px 16px', border: '1px solid var(--color-dark)', borderRadius: '0', background: 'transparent', cursor: 'pointer', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.1em', transition: 'all 0.2s', width: 'fit-content' }}>Initiate Return</button>
+                      </div>
+                      
+                      <p style={{ fontSize: '10px', marginBottom: '24px', letterSpacing: '0.05em', color: 'var(--color-text-secondary)' }}>REF: {order.id}</p>
                       
                       {/* Sub-item Matrix */}
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', background: 'var(--color-studio)', padding: '16px' }}>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', background: 'rgba(0,0,0,0.02)', padding: '16px', flexGrow: 1 }}>
                         {order.items && order.items.map((it: any, idx: number) => (
                            <div key={idx} style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
-                             <div style={{ width: '40px', aspectRatio: '3/4', position: 'relative', background: '#ececec' }}>
+                             <div style={{ width: '48px', aspectRatio: '3/4', position: 'relative', background: '#ececec', flexShrink: 0 }}>
                                {it.base_img && <Image src={it.base_img} alt={it.title} fill style={{ objectFit: 'cover' }} />}
                              </div>
-                             <div style={{ flex: 1 }}>
-                               <p style={{ fontSize: '11px', fontWeight: 500 }}>{it.title}</p>
-                               <p className="text-secondary" style={{ fontSize: '10px' }}>Size: {it.size}</p>
+                             <div style={{ flex: 1, minWidth: 0 }}>
+                               <p style={{ fontSize: '11px', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{it.title}</p>
+                               <p className="text-secondary" style={{ fontSize: '10px', marginTop: '2px' }}>Size: {it.size}</p>
                              </div>
-                             <div>
-                               <p className="text-secondary" style={{ fontSize: '11px' }}>{it.price}</p>
+                             <div style={{ flexShrink: 0 }}>
+                               <p className="text-secondary" style={{ fontSize: '11px', letterSpacing: '0.05em' }}>{it.price}</p>
                              </div>
                            </div>
                         ))}

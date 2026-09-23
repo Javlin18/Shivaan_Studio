@@ -160,6 +160,12 @@ button:hover {
 .header-transparent .mobile-only svg {
   stroke: var(--color-canvas);
 }
+.header-transparent .icon-links input {
+  color: var(--color-canvas);
+}
+.header-transparent .icon-links input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
 .header-transparent .nav-links a::after {
   background-color: var(--color-canvas);
 }
@@ -182,6 +188,12 @@ button:hover {
 .header-light .icon-links svg,
 .header-light .mobile-only svg {
   stroke: var(--color-dark);
+}
+.header-light .icon-links input {
+  color: var(--color-dark);
+}
+.header-light .icon-links input::placeholder {
+  color: rgba(0, 0, 0, 0.5);
 }
 .header-light .nav-links a::after {
   background-color: var(--color-dark);

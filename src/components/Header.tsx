@@ -70,15 +70,43 @@ export default function Header() {
           shivaan
         </Link>
         
-        <div className="icon-links">
-          {/* Search */}
-          <button onClick={() => setIsSearchOpen(true)}>
-            <svg style={{ width: '24px', height: '24px' }} viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-          </button>
-          {/* Wishlist */}
+        <div className="icon-links" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+          {/* Animated Expandable Search Pill */}
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            background: isSearchOpen ? (isHome && !hideHeader && window.scrollY <= 120 ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.06)') : 'transparent',
+            borderRadius: '24px',
+            width: isSearchOpen ? (typeof window !== 'undefined' && window.innerWidth < 400 ? '160px' : '200px') : '24px',
+            height: '36px',
+            transition: 'all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+            overflow: 'hidden',
+            paddingLeft: isSearchOpen ? '10px' : '0'
+          }}>
+            <button onClick={() => setIsSearchOpen(!isSearchOpen)} style={{ padding: 0, height: '24px', background: 'transparent', border: 'none', cursor: 'pointer', flexShrink: 0 }}>
+              <svg style={{ width: '24px', height: '24px' }} viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            </button>
+            <form onSubmit={(e) => { e.preventDefault(); const val = (e.target as any).elements.q.value; if(val) window.location.href = `/catalog?category=${val}`; }} style={{ flexGrow: 1, height: '100%', display: 'flex' }}>
+              <input 
+                name="q"
+                type="text" 
+                placeholder="Search..."
+                autoFocus={isSearchOpen}
+                onBlur={() => { /* optional close if empty */ }}
+                style={{ 
+                  background: 'transparent', border: 'none', outline: 'none', width: '100%', height: '100%', paddingLeft: '8px',
+                  opacity: isSearchOpen ? 1 : 0, transition: 'opacity 0.2s 0.1s',
+                  fontSize: '13px'
+                }} 
+              />
+            </form>
+          </div>
+          
+          {/* Wishlist - Always visible */}
           <Link href="/account#wishlist">
             <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
           </Link>
+          
           {/* Account */}
           <div style={{ position: 'relative' }} onMouseEnter={() => setAccountHover(true)} onMouseLeave={() => setAccountHover(false)}>
             <button 
@@ -135,15 +163,9 @@ export default function Header() {
       {/* Invisible Spacer bounding box for light-mode pages matched precisely to 56px explicit visual header height */}
       {!isHome && <div style={{ height: '56px', width: '100%' }} />}
 
-      {/* Full-Screen Search Modal Injection */}
-      {isSearchOpen && <SearchOverlay onClose={() => setIsSearchOpen(false)} />}
-
       {/* Mobile Menu Overlay */}
       {isMobileMenuOpen && (
-        <div style={{ position: 'fixed', inset: 0, zIndex: 9999, backgroundImage: 'url(/assets/menswear-tuxedo.jpg)', backgroundSize: 'cover', backgroundPosition: 'center top', display: 'flex', flexDirection: 'column', animation: 'cinematicFadeInUp 0.3s ease forwards' }}>
-          
-          {/* Pure Dark Gradient to ensure left-aligned text is legible while revealing the model on the right */}
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0.9) 30%, rgba(0,0,0,0.2) 100%)', zIndex: 1 }} />
+        <div style={{ position: 'fixed', inset: 0, zIndex: 9999, background: 'rgba(12, 12, 12, 0.85)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', display: 'flex', flexDirection: 'column', animation: 'cinematicFadeInUp 0.3s ease forwards' }}>
 
           {/* Close Button */}
           <div style={{ position: 'relative', zIndex: 2, padding: '24px', display: 'flex', justifyContent: 'flex-end' }}>

@@ -45,7 +45,7 @@ export async function POST(req: Request) {
 
     // 3. Initiate Transaction into primary 'orders' table
     await query(`INSERT INTO orders (id, user_id, total_amount, status) VALUES (?, ?, ?, ?)`, 
-      [orderId, userId, cartTotal, 'Processing']);
+      [orderId, userId, cartTotal, 'Pending Payment']);
 
     // 4. O(N) Mass Database Flattening & Hash Map Translation (No N+1 loops)
     const uniqueSlugs = [...new Set(cartItems.map((item: any) => item.slug))];

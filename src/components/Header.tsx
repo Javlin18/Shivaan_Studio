@@ -53,8 +53,8 @@ export default function Header() {
       <div className="header-main">
         <div style={{ display: 'flex', alignItems: 'center' }}>
           {/* Mobile Hamburger */}
-          <button className="mobile-only" onClick={() => setIsMobileMenuOpen(true)} style={{ padding: '8px 8px 8px 0' }}>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M4 12h16M4 6h16M4 18h16"/></svg>
+          <button className="mobile-only" onClick={() => setIsMobileMenuOpen(true)} style={{ padding: '8px 8px 8px 0', background: 'transparent', border: 'none', cursor: 'pointer' }}>
+            <svg viewBox="0 0 24 24" style={{ width: '24px', height: '24px' }}><path d="M4 12h16M4 6h16M4 18h16"/></svg>
           </button>
           
           {/* Desktop Links */}
@@ -88,7 +88,7 @@ export default function Header() {
               }} 
               style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 0', background: 'transparent', border: 'none', cursor: 'pointer', color: 'inherit' }}
             >
-              <svg viewBox="0 0 24 24" style={{ width: '24px', height: '24px', fill: 'none', stroke: 'currentColor', strokeWidth: '1.5' }}>
+              <svg viewBox="0 0 24 24">
                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
               </svg>
             </button>

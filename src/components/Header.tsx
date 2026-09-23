@@ -81,10 +81,17 @@ export default function Header() {
           </Link>
           {/* Account */}
           <div style={{ position: 'relative' }} onMouseEnter={() => setAccountHover(true)} onMouseLeave={() => setAccountHover(false)}>
-            <Link href={session ? "/account" : "/login"} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 0' }}>
-              <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              {/* <span className="vault-text" style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Account</span> */}
-            </Link>
+            <button 
+              onClick={(e) => {
+                 e.preventDefault();
+                 setAccountHover(!accountHover);
+              }} 
+              style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 0', background: 'transparent', border: 'none', cursor: 'pointer', color: 'inherit' }}
+            >
+              <svg viewBox="0 0 24 24" style={{ width: '24px', height: '24px', fill: 'none', stroke: 'currentColor', strokeWidth: '1.5' }}>
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+              </svg>
+            </button>
             
             {session && accountHover && (
               <div style={{ position: 'absolute', top: '100%', right: '-20px', background: 'var(--color-canvas)', border: '1px solid var(--color-lines)', borderRadius: '8px', padding: '24px', width: '250px', zIndex: 100, display: 'flex', flexDirection: 'column', gap: '16px', boxShadow: '0 10px 40px rgba(0,0,0,0.1)' }}>

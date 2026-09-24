@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Montserrat } from "next/font/google";
+import { headers } from "next/headers";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -16,21 +17,26 @@ export const metadata: Metadata = {
   description: "Sculptural Avant-Garde Commerce",
 };
 
-export default function RootLayout({
+export const dynamic = 'force-dynamic';
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const headersList = await Promise.resolve(headers());
+  const isAdminDomain = headersList.get("x-admin-domain") === "true";
+
   return (
     <html lang="en">
       <body className={`${inter.variable} ${shivaan.variable} antialiased`}>
         <NextAuthProvider>
           <CartProvider>
             <Toaster position="top-center" />
-            <Header />
-            <CartDrawer />
+            {!isAdminDomain && <Header />}
+            {!isAdminDomain && <CartDrawer />}
             {children}
-            <Footer />
+            {!isAdminDomain && <Footer />}
           </CartProvider>
         </NextAuthProvider>
       </body>

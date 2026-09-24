@@ -45,6 +45,24 @@ export const authOptions: AuthOptions = {
            name: user.name || "Bespoke Client"
         };
       }
+    }),
+    CredentialsProvider({
+      id: "admin-login",
+      name: "Admin Terminal",
+      credentials: {
+        email: { label: "Admin Email", type: "text" },
+        password: { label: "Passphrase", type: "password" }
+      },
+      async authorize(credentials) {
+         if (credentials?.email === "root@shivaan.in" && credentials?.password === "shivaan2026") {
+            return {
+               id: "admin_root",
+               email: "root@shivaan.in",
+               name: "System Admin"
+            };
+         }
+         throw new Error("Invalid clearance.");
+      }
     })
   ],
   session: { strategy: "jwt" },

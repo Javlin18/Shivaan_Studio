@@ -238,7 +238,7 @@ export default function CheckoutPage() {
             {cartItems.map((item) => (
               <div key={`${item.id}-${item.size}`} style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
                 <div style={{ width: '60px', aspectRatio: '3/4', position: 'relative', background: '#e0e0e0' }}>
-                  {item.imgSrc && <Image src={item.imgSrc} alt={item.title} fill style={{ objectFit: 'cover' }} />}
+                  {item.imgSrc && <Image src={item.imgSrc} alt={item.title} fill style={{ objectFit: 'cover' }} unoptimized />}
                   <span style={{ position: 'absolute', top: -6, right: -6, background: 'var(--color-dark)', color: 'var(--color-canvas)', width: '18px', height: '18px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px' }}>
                     {item.quantity}
                   </span>

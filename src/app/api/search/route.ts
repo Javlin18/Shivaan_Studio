@@ -13,7 +13,8 @@ export async function GET(req: Request) {
     const wildcard = `%${q.trim()}%`;
     const results = await query(`
       SELECT * FROM products 
-      WHERE title LIKE ? OR description LIKE ? OR category LIKE ? 
+      WHERE (title LIKE ? OR description LIKE ? OR category LIKE ?)
+      AND (is_archived = FALSE OR is_archived IS NULL)
       ORDER BY created_at DESC 
       LIMIT 16
     `, [wildcard, wildcard, wildcard]);

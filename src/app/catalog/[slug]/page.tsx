@@ -7,7 +7,7 @@ import { notFound } from "next/navigation";
 
 export default async function ProductDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const rows = await query('SELECT * FROM products WHERE slug = ?', [slug]) as any[];
+  const rows = await query('SELECT * FROM products WHERE slug = ? AND (is_archived = FALSE OR is_archived IS NULL)', [slug]) as any[];
   const product = rows[0];
 
   if (!product) return notFound();
@@ -15,7 +15,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
   const mediaRows = await query('SELECT img_url FROM product_media WHERE product_id = ?', [product.id]) as any[];
   const galleryImages = [product.base_img, ...mediaRows.map(row => row.img_url)];
   
-  const suggested = await query('SELECT * FROM products WHERE id != ? LIMIT 4', [product.id]) as any[];
+  const suggested = await query('SELECT * FROM products WHERE id != ? AND (is_archived = FALSE OR is_archived IS NULL) LIMIT 4', [product.id]) as any[];
 
   return (
     <main style={{ padding: '64px 32px 128px 32px', minHeight: '100vh', display: 'flex', gap: '64px' }} className="container flex-adaptive mobile-p-0">
@@ -48,7 +48,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
               {suggested.map((item: any) => (
                 <Link href={`/catalog/${item.slug}`} key={item.id} style={{ display: 'block', textDecoration: 'none', color: 'inherit', flex: '0 0 70%' }}>
                   <div style={{ position: 'relative', aspectRatio: '3/4', background: 'var(--color-studio)', marginBottom: '12px' }}>
-                    <Image src={item.base_img} alt={item.title} fill style={{ objectFit: 'cover' }} />
+                    <Image src={item.base_img} alt={item.title} fill style={{ objectFit: 'cover' }} unoptimized />
                   </div>
                   <h3 className="text-sm" style={{ fontSize: '11px', marginBottom: '4px', textTransform: 'capitalize' }}>{item.title}</h3>
                   <p className="text-secondary" style={{ fontSize: '11px' }}>{item.price}</p>

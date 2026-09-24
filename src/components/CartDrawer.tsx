@@ -2,13 +2,17 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import { useSession } from "next-auth/react";
 import { useEffect } from 'react';
 
 export default function CartDrawer() {
+  const pathname = usePathname();
   const { cartItems, isCartOpen, setIsCartOpen, cartTotal, removeFromCart, updateQuantity } = useCart();
   const { data: session } = useSession();
+
+  if (pathname?.startsWith('/admin')) return null;
 
   // Scroll Lock mechanism to prevent background from moving and breaking the viewport backdrop
   useEffect(() => {
@@ -59,7 +63,7 @@ export default function CartDrawer() {
             cartItems.map((item) => (
               <div key={`${item.id}-${item.size}`} style={{ display: 'flex', gap: '16px', position: 'relative' }}>
                 <Link href={`/catalog/${item.slug}`} onClick={() => setIsCartOpen(false)} style={{ display: 'block', width: '80px', flexShrink: 0, aspectRatio: '3/4', position: 'relative', background: 'var(--color-studio)', cursor: 'pointer' }}>
-                  {item.imgSrc && <Image src={item.imgSrc} alt={item.title} fill style={{ objectFit: 'cover' }} />}
+                  {item.imgSrc && <Image src={item.imgSrc} alt={item.title} fill style={{ objectFit: 'cover' }} unoptimized />}
                 </Link>
                 <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                   <div>

@@ -1,9 +1,13 @@
 "use client";
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import toast from 'react-hot-toast';
 
 export default function Footer() {
+  const pathname = usePathname();
+  if (pathname?.startsWith('/admin')) return null;
+
   return (
     <footer style={{ background: 'var(--color-footer)', padding: '64px 32px' }}>
       <div className="grid-3 container">

@@ -36,7 +36,7 @@ export default function ProductGallery({ images }: { images: string[] }) {
               overflow: 'hidden' 
             }}
           >
-            <Image src={img} alt={`Gallery Thumbnail ${i}`} fill style={{ objectFit: 'cover', objectPosition: 'top' }} />
+            <Image src={img} alt={`Gallery Thumbnail ${i}`} fill style={{ objectFit: 'cover', objectPosition: 'top' }} unoptimized />
           </button>
         ))}
       </div>
@@ -46,13 +46,13 @@ export default function ProductGallery({ images }: { images: string[] }) {
         
         {/* Desktop Engine ONLY shows active image */}
         <div className="mobile-hide-thumbnails" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
-            <Image key={activeImg} src={activeImg} alt="Primary Showcase" fill style={{ objectFit: 'cover', objectPosition: 'top' }} priority />
+            <Image key={activeImg} src={activeImg} alt="Primary Showcase" fill style={{ objectFit: 'cover', objectPosition: 'top' }} priority unoptimized />
         </div>
 
         {/* Mobile Engine explicitly maps ALL images inside the scroll-snap framework */}
         {images.map((img, idx) => (
            <div key={idx} className="mobile-only" style={{ position: 'relative', width: '100%', height: '100%', flexShrink: 0 }}>
-              <Image src={img} alt={`Mobile Swipe Image ${idx}`} fill style={{ objectFit: 'cover', objectPosition: 'top' }} priority={idx === 0} />
+              <Image src={img} alt={`Mobile Swipe Image ${idx}`} fill style={{ objectFit: 'cover', objectPosition: 'top' }} priority={idx === 0} unoptimized />
            </div>
         ))}
 

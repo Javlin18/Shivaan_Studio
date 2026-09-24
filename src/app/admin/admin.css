@@ -1,0 +1,27 @@
+/* Isolated Tailwind CSS scope expressly protecting the generic storefront layout */
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .bg-ink { background-color: #111; }
+  .text-canvas { color: #fff; }
+  
+  /* Brutalist Aesthetic Overrides */
+  .rounded, .rounded-sm, .rounded-md, .rounded-lg, .rounded-xl, .rounded-2xl, .rounded-full {
+    border-radius: 0 !important;
+  }
+  .shadow-sm, .shadow-md, .shadow-lg {
+    box-shadow: none !important;
+  }
+  .bg-gray-50 {
+    background-color: #f7f7f7 !important;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+  }
+  .scrollbar-hide {
+      -ms-overflow-style: none;  /* IE and Edge */
+      scrollbar-width: none;  /* Firefox */
+  }
+}

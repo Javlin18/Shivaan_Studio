@@ -59,6 +59,7 @@ export default function ProductCard({ id, slug, title, price, imgSrc }: ProductC
             src={imgSrc} 
             alt={title} 
             fill 
+            unoptimized
             style={{ objectFit: 'cover' }}
           />
         </div>

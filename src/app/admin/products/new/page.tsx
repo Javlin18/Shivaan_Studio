@@ -1,0 +1,424 @@
+"use client";
+
+import React, { useState, useRef, KeyboardEvent } from 'react';
+import { useRouter } from 'next/navigation';
+import toast from 'react-hot-toast';
+
+export default function NewProductModule() {
+  const router = useRouter();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const [formData, setFormData] = useState({
+    title: '',
+    description: '',
+    price_string: '',
+    base_img_url: '',
+    category: '',
+  });
+
+  const [isUploading, setIsUploading] = useState(false);
+
+  const handleFileUpload = async (file: File) => {
+    if (!file) return null;
+    const toastId = toast.loading("Uploading photo...");
+    setIsUploading(true);
+    try {
+      const fd = new FormData();
+      fd.append('file', file);
+      
+      const res = await fetch('/api/admin/upload', {
+        method: 'POST',
+        body: fd
+      });
+      const data = await res.json();
+      
+      if (!res.ok) throw new Error(data.error || "Upload failed");
+      
+      toast.success("Upload complete.", { id: toastId });
+      return data.url;
+    } catch (e: any) {
+      toast.error(e.message, { id: toastId });
+      return null;
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
+  const [tagList, setTagList] = useState<string[]>([]);
+  const [tagInput, setTagInput] = useState('');
+  const tagInputRef = useRef<HTMLInputElement>(null);
+
+  const addTag = (raw: string) => {
+    const parts = raw.split(',').map(t => t.trim().toLowerCase()).filter(Boolean);
+    setTagList(prev => {
+      const merged = [...prev];
+      parts.forEach(p => { if (!merged.includes(p)) merged.push(p); });
+      return merged;
+    });
+    setTagInput('');
+  };
+
+  const removeTag = (index: number) => {
+    setTagList(prev => prev.filter((_, i) => i !== index));
+  };
+
+  const handleTagKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter' || e.key === ',') {
+      e.preventDefault();
+      if (tagInput.trim()) addTag(tagInput);
+    } else if (e.key === 'Backspace' && tagInput === '' && tagList.length > 0) {
+      removeTag(tagList.length - 1);
+    }
+  };
+
+  const [variants, setVariants] = useState([{ size: 'MtoM (Bespoke)', stock: 10 }]);
+  const [mediaUrls, setMediaUrls] = useState<string[]>([]);
+  const [categories, setCategories] = useState<any[]>([]);
+
+  React.useEffect(() => {
+     fetch('/api/admin/categories').then(r => r.json()).then(data => {
+        if(data && data.length > 0) {
+           setCategories(data);
+           // Attempt to set a default child category initially to prevent root saving
+           const defaultChild = data.find((c: any) => c.parent_id !== null);
+           setFormData(prev => ({...prev, category: defaultChild ? defaultChild.name : data[0].name}));
+        }
+     }).catch(e => console.error(e));
+  }, []);
+
+  const handleCreate = async () => {
+    if (!formData.title || !formData.price_string) {
+      toast.error("Nomenclature and Pricing Matrix are strictly required.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    const toastId = toast.loading("Injecting asset into MySQL core...");
+
+    try {
+      const res = await fetch('/api/admin/products', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+           ...formData,
+           tags: tagList.join(', '),
+           variants,
+           mediaUrls
+        })
+      });
+
+      const data = await res.json();
+      
+      if (!res.ok) throw new Error(data.error);
+
+      toast.success("Asset physically recorded.", { id: toastId });
+      router.push('/products');
+      router.refresh(); // Force RSC layout reload to pull new database rows
+
+    } catch(e: any) {
+      toast.error(e.message || "Failed to finalize insertion.", { id: toastId });
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="space-y-12 pb-24">
+      {/* Editorial Header */}
+      <div className="flex justify-between items-end border-b border-ink/10 pb-8">
+        <div>
+          <h1 className="text-2xl font-display uppercase tracking-widest text-ink font-medium">Initialize Asset</h1>
+          <p className="text-sm font-sans text-ink/70 mt-3 tracking-wide">Write new matrices directly into the structural database.</p>
+        </div>
+        <div className="flex gap-4">
+           <button 
+             onClick={() => router.push('/products')}
+             className="px-6 py-3 border border-ink text-ink text-[11px] font-display uppercase tracking-widest font-semibold hover:bg-gray-50 transition-colors">
+             Discard
+           </button>
+           <button 
+             onClick={handleCreate}
+             disabled={isSubmitting}
+             className="px-6 py-3 bg-ink text-canvas text-[11px] font-display uppercase tracking-widest font-semibold hover:bg-ink/80 transition-colors disabled:opacity-50">
+             {isSubmitting ? 'Transmitting...' : 'Commit Asset'}
+           </button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+        
+        {/* Left Core Configuration */}
+        <div className="lg:col-span-2 space-y-10">
+           
+           <div className="space-y-6">
+              <h2 className="text-[11px] font-sans font-semibold uppercase tracking-widest text-ink/50">Primary Nomenclature</h2>
+              <div>
+                 <input 
+                   type="text" 
+                   value={formData.title}
+                   onChange={e => setFormData({...formData, title: e.target.value})}
+                   placeholder="E.G. ARCHITECTURAL VELVET BANDHGALA"
+                   className="w-full bg-transparent border-b border-ink/30 text-2xl font-display uppercase tracking-widest text-ink focus:border-ink outline-none py-3 placeholder:text-ink/20"
+                 />
+              </div>
+              <div>
+                 <textarea 
+                   value={formData.description}
+                   onChange={e => setFormData({...formData, description: e.target.value})}
+                   placeholder="Define the structural and narrative properties of this asset..."
+                   className="w-full bg-transparent border border-ink/20 text-sm font-sans tracking-wide text-ink focus:border-ink outline-none p-4 h-32 placeholder:text-ink/30 resize-none rounded-none"
+                 />
+              </div>
+           </div>
+
+           <div className="space-y-6">
+              <h2 className="text-[11px] font-sans font-semibold uppercase tracking-widest text-ink/50">Asset Media Link (Hero)</h2>
+              <div className="flex gap-4 items-center w-full">
+                 {formData.base_img_url ? (
+                    <div className="w-24 h-32 bg-gray-200 border border-line overflow-hidden shrink-0 relative group">
+                       <img src={formData.base_img_url} className="w-full h-full object-cover" />
+                    </div>
+                 ) : (
+                    <div className="w-24 h-32 bg-gray-100 border border-line flex items-center justify-center shrink-0">
+                       <span className="text-[10px] uppercase tracking-widest text-ink/30">IMG</span>
+                    </div>
+                 )}
+                 <div
+                   onDragOver={(e) => { e.preventDefault(); e.stopPropagation(); }}
+                   onDrop={async (e) => {
+                      e.preventDefault(); e.stopPropagation();
+                      const file = e.dataTransfer.files?.[0];
+                      if (file) {
+                         const url = await handleFileUpload(file);
+                         if (url) setFormData({...formData, base_img_url: url});
+                      }
+                   }}
+                   className="w-full flex-1 border border-dashed border-ink/30 hover:border-ink/60 transition-colors flex flex-col items-center justify-center py-6 cursor-pointer relative"
+                 >
+                   <input 
+                     type="file" 
+                     className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" 
+                     accept="image/*"
+                     onChange={async (e) => {
+                       const file = e.target.files?.[0];
+                       if (file) {
+                          const url = await handleFileUpload(file);
+                          if (url) setFormData({...formData, base_img_url: url});
+                       }
+                     }}
+                   />
+                   <span className="text-sm font-sans font-medium text-ink uppercase tracking-widest mb-1">{isUploading ? "UPLOADING..." : "DRAG & DROP"}</span>
+                   <span className="text-[10px] text-ink/50 font-mono tracking-widest">or browse files (100% Native Scale)</span>
+                 </div>
+              </div>
+              {formData.base_img_url && (
+                <p className="text-[10px] font-mono text-ink/40">Current Root: {formData.base_img_url}</p>
+              )}
+           </div>
+
+           <div className="space-y-6 pt-6 border-t border-line">
+              <div className="flex justify-between items-center">
+                 <h2 className="text-[11px] font-sans font-semibold uppercase tracking-widest text-ink/50">Extended Asset Gallery</h2>
+                 <button 
+                  onClick={() => setMediaUrls([...mediaUrls, ''])}
+                  className="text-[11px] font-sans font-semibold uppercase tracking-widest text-ink hover:underline">
+                    + Add Photo
+                 </button>
+              </div>
+              <div className="space-y-4">
+                 {mediaUrls.map((url, i) => (
+                    <div key={i} className="flex gap-4 items-center w-full">
+                       {url ? (
+                          <div className="w-12 h-16 bg-gray-200 border border-line overflow-hidden shrink-0 relative">
+                             <img src={url} className="w-full h-full object-cover" />
+                          </div>
+                       ) : (
+                          <div className="w-12 h-16 bg-gray-100 border border-line flex items-center justify-center shrink-0">
+                             <span className="text-[8px] uppercase tracking-widest text-ink/30">IMG</span>
+                          </div>
+                       )}
+                       
+                       <div className="flex-1 relative border border-dashed border-line hover:border-ink/40 flex items-center justify-center h-16 overflow-hidden">
+                          <input 
+                            type="file" 
+                            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" 
+                            accept="image/*"
+                            onChange={async (e) => {
+                              const file = e.target.files?.[0];
+                              if (file) {
+                                 const uploadedUrl = await handleFileUpload(file);
+                                 if (uploadedUrl) {
+                                    const nm = [...mediaUrls];
+                                    nm[i] = uploadedUrl;
+                                    setMediaUrls(nm);
+                                 }
+                              }
+                            }}
+                          />
+                          {url ? (
+                             <span className="text-[9px] text-ink/50 font-mono text-center w-full truncate px-4">{url}</span>
+                          ) : (
+                             <span className="text-[10px] uppercase font-sans tracking-widest text-ink/40">Drop Photo Here</span>
+                          )}
+                       </div>
+
+                       <button onClick={() => {
+                          const nm = [...mediaUrls];
+                          nm.splice(i, 1);
+                          setMediaUrls(nm);
+                       }} className="px-3 text-red-500 hover:bg-red-50 transition-colors border border-line text-[10px] py-1.5 font-sans uppercase tracking-widest h-16 flex items-center">
+                          Drop
+                       </button>
+                    </div>
+                 ))}
+                 {mediaUrls.length === 0 && (
+                    <p className="text-xs text-ink/40 tracking-widest uppercase py-2">No extended gallery assets attached.</p>
+                 )}
+              </div>
+           </div>
+
+           <div className="space-y-6">
+              <div className="flex justify-between items-center">
+                 <h2 className="text-[11px] font-sans font-semibold uppercase tracking-widest text-ink/50">Variant sizing matrices</h2>
+                 <button 
+                  onClick={() => setVariants([...variants, { size: '', stock: 0 }])}
+                  className="text-[11px] font-sans font-semibold uppercase tracking-widest text-ink hover:underline">
+                    + Add Variant
+                 </button>
+              </div>
+              <div className="space-y-3">
+                 {variants.map((v, i) => (
+                    <div key={i} className="flex gap-4">
+                       <input 
+                         type="text" 
+                         value={v.size}
+                         onChange={e => {
+                            const newV = [...variants];
+                            newV[i].size = e.target.value;
+                            setVariants(newV);
+                         }}
+                         placeholder="Size Notation (e.g. Medium 38)"
+                         className="flex-2 bg-transparent border border-line text-sm font-sans px-4 py-3 text-ink focus:border-ink outline-none placeholder:text-ink/30 rounded-none w-full"
+                       />
+                       <input 
+                         type="number" 
+                         value={v.stock}
+                         onChange={e => {
+                            const newV = [...variants];
+                            newV[i].stock = parseInt(e.target.value) || 0;
+                            setVariants(newV);
+                         }}
+                         placeholder="Stock Limit"
+                         className="flex-1 bg-transparent border border-line text-sm font-mono text-center py-3 text-ink focus:border-ink outline-none placeholder:text-ink/30 rounded-none w-32"
+                       />
+                       <button onClick={() => {
+                          const newV = [...variants];
+                          newV.splice(i, 1);
+                          setVariants(newV);
+                       }} className="px-4 text-red-500 hover:bg-red-50 transition-colors border border-line text-[10px] font-sans uppercase tracking-widest">
+                          Drop
+                       </button>
+                    </div>
+                 ))}
+                 {variants.length === 0 && (
+                    <p className="text-xs text-ink/40 tracking-widest uppercase py-4">No variant matrices active.</p>
+                 )}
+              </div>
+           </div>
+        </div>
+
+        {/* Right Configuration Drawer */}
+        <div className="space-y-10 border-l border-line pl-10">
+           
+           <div className="space-y-4">
+              <h2 className="text-[11px] font-sans font-semibold uppercase tracking-widest text-ink/50">Pricing Matrix</h2>
+              <input 
+                 type="text" 
+                 value={formData.price_string}
+                 onChange={e => setFormData({...formData, price_string: e.target.value})}
+                 placeholder="INR 1,15,000"
+                 className="w-full bg-transparent border border-line text-sm font-mono px-4 py-3 text-ink focus:border-ink outline-none placeholder:text-ink/30 rounded-none"
+              />
+           </div>
+
+           <div className="space-y-4">
+              <div className="flex justify-between items-center">
+                 <h2 className="text-[11px] font-sans font-semibold uppercase tracking-widest text-ink/50">Collection Routing</h2>
+                 <button 
+                    onClick={() => router.push('/categories')}
+                    className="text-[9px] uppercase font-semibold tracking-[0.2em] text-ink border-b border-ink/30 pb-0.5 hover:border-ink transition-colors"
+                 >
+                    + Build Collection
+                 </button>
+              </div>
+              <select 
+                value={formData.category}
+                onChange={e => setFormData({...formData, category: e.target.value})}
+                className="w-full bg-transparent border border-line text-xs font-sans px-4 py-3 uppercase tracking-widest text-ink focus:border-ink outline-none rounded-none cursor-pointer appearance-none">
+                 {categories.filter(c => !c.parent_id).map(parent => (
+                    <optgroup key={parent.id} label={parent.name.toUpperCase()} className="bg-canvas text-ink">
+                       {categories.filter(c => c.parent_id === parent.id).map(child => (
+                           <option key={child.id} value={child.name}>{child.name}</option>
+                       ))}
+                    </optgroup>
+                 ))}
+                 {categories.filter(c => !c.parent_id).length === 0 && (
+                    <>
+                       {categories.map(c => (
+                          <option key={c.id} value={c.name}>{c.name}</option>
+                       ))}
+                    </>
+                 )}
+                 {categories.length === 0 && <option value="">No Collections Exist</option>}
+              </select>
+           </div>
+           
+           <div className="space-y-4 pt-10 border-t border-line">
+              <h2 className="text-[11px] font-sans font-semibold uppercase tracking-widest text-ink/50">Search Engine Tags</h2>
+              {/* Tag Pill Container */}
+              <div 
+                onClick={() => tagInputRef.current?.focus()}
+                className="w-full min-h-[48px] border border-line px-3 py-2 flex flex-wrap gap-2 items-center cursor-text"
+              >
+                {tagList.map((tag, i) => (
+                  <span key={i} className="inline-flex items-center gap-1.5 bg-ink text-canvas text-[10px] font-mono uppercase tracking-widest px-2.5 py-1">
+                    {tag}
+                    <button
+                      type="button"
+                      onClick={(e) => { e.stopPropagation(); removeTag(i); }}
+                      className="text-canvas/60 hover:text-canvas leading-none text-xs ml-0.5"
+                    >
+                      ×
+                    </button>
+                  </span>
+                ))}
+                <input
+                  ref={tagInputRef}
+                  type="text"
+                  value={tagInput}
+                  onChange={e => setTagInput(e.target.value)}
+                  onKeyDown={handleTagKeyDown}
+                  onBlur={() => { if (tagInput.trim()) addTag(tagInput); }}
+                  placeholder={tagList.length === 0 ? 'Type a tag and press Enter...' : ''}
+                  className="flex-1 min-w-[120px] bg-transparent text-sm font-mono text-ink outline-none placeholder:text-ink/30"
+                />
+              </div>
+              <p className="text-[9px] font-sans text-ink/40 tracking-widest uppercase">Press Enter or comma to add · Backspace to remove last</p>
+           </div>
+           
+           <div className="space-y-4 pt-10 border-t border-line">
+              <h2 className="text-[11px] font-sans font-semibold uppercase tracking-widest text-ink/50">Publish Status</h2>
+              <div className="flex items-center gap-3">
+                 <div className="w-10 h-5 bg-ink rounded-full relative">
+                    <div className="w-4 h-4 bg-canvas absolute right-0.5 top-0.5 rounded-full"></div>
+                 </div>
+                 <span className="text-xs font-sans font-medium uppercase tracking-widest text-ink">Active State</span>
+              </div>
+           </div>
+
+        </div>
+      </div>
+    </div>
+  )
+}

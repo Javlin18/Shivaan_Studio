@@ -278,7 +278,7 @@ export default function AccountDashboard() {
                         {order.items && order.items.map((it: any, idx: number) => (
                            <div key={idx} style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
                              <div style={{ width: '48px', aspectRatio: '3/4', position: 'relative', background: '#ececec', flexShrink: 0 }}>
-                               {it.base_img && <Image src={it.base_img} alt={it.title} fill style={{ objectFit: 'cover' }} />}
+                               {it.base_img && <Image src={it.base_img} alt={it.title} fill style={{ objectFit: 'cover' }} unoptimized />}
                              </div>
                              <div style={{ flex: 1, minWidth: 0 }}>
                                <p style={{ fontSize: '11px', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{it.title}</p>
@@ -308,7 +308,7 @@ export default function AccountDashboard() {
                     <div key={item.id}>
                       <Link href={`/catalog/${item.slug}`}>
                         <div style={{ aspectRatio: '3/4', position: 'relative', background: 'var(--color-studio)', marginBottom: '16px' }}>
-                          <Image src={item.base_img} alt={item.title} fill style={{ objectFit: 'cover' }} />
+                          <Image src={item.base_img} alt={item.title} fill style={{ objectFit: 'cover' }} unoptimized />
                         </div>
                       </Link>
                       <h3 style={{ fontSize: '12px', fontWeight: 500 }}>{item.title}</h3>
@@ -330,7 +330,7 @@ export default function AccountDashboard() {
                   <div key={i}>
                     <Link href={`/catalog/${item.slug}`}>
                       <div style={{ aspectRatio: '3/4', position: 'relative', background: 'var(--color-studio)', marginBottom: '16px' }}>
-                        <Image src={item.base_img} alt={item.title} fill style={{ objectFit: 'cover' }} />
+                        <Image src={item.base_img} alt={item.title} fill style={{ objectFit: 'cover' }} unoptimized />
                       </div>
                     </Link>
                     <h3 style={{ fontSize: '12px', fontWeight: 500 }}>{item.title}</h3>

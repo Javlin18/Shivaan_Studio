@@ -12,10 +12,10 @@ const pool = mysql.createPool({
   queueLimit: 0
 });
 
-export async function query(sql: string, values: any[] = []) {
+export async function query(sql: string, values: any[] = []): Promise<any[]> {
   try {
     const [results] = await pool.query(sql, values);
-    return results;
+    return results as any[];
   } catch (error) {
     console.error(`[MySQL ERROR]`, error);
     throw error;

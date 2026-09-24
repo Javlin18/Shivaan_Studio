@@ -12,22 +12,28 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
       if (['Sherwani', 'Jodhpuri', 'Kurta Paizama', 'Sherwanis', 'Bandhgala'].includes(category)) derivedView = 'ethnic';
   }
 
-  if (q) {
-    const searchTerm = `%${q}%`;
-    products = await query(`
-      SELECT * FROM products 
-      WHERE (title LIKE ? OR category LIKE ? OR tags LIKE ?)
-      AND (is_archived = FALSE OR is_archived IS NULL)
-      ORDER BY created_at DESC
-    `, [searchTerm, searchTerm, searchTerm]) as any[];
-  } else if (category) {
-    products = await query('SELECT * FROM products WHERE category = ? AND (is_archived = FALSE OR is_archived IS NULL) ORDER BY created_at DESC', [category]) as any[];
-  } else if (derivedView === 'western') {
-    products = await query(`SELECT * FROM products WHERE category IN ('Suits', 'Blazers', 'Shirts', 'Pants', 'Tuxedos') AND (is_archived = FALSE OR is_archived IS NULL) ORDER BY created_at DESC`) as any[];
-  } else if (derivedView === 'ethnic') {
-    products = await query(`SELECT * FROM products WHERE category IN ('Sherwani', 'Jodhpuri', 'Kurta Paizama', 'Sherwanis', 'Bandhgala') AND (is_archived = FALSE OR is_archived IS NULL) ORDER BY created_at DESC`) as any[];
-  } else {
-    products = await query('SELECT * FROM products WHERE (is_archived = FALSE OR is_archived IS NULL) ORDER BY created_at DESC') as any[];
+  products = [];
+  try {
+     if (q) {
+       const searchTerm = `%${q}%`;
+       products = await query(`
+         SELECT * FROM products 
+         WHERE (title LIKE ? OR category LIKE ? OR tags LIKE ?)
+         AND (is_archived = FALSE OR is_archived IS NULL)
+         ORDER BY created_at DESC
+       `, [searchTerm, searchTerm, searchTerm]) as any[];
+     } else if (category) {
+       products = await query('SELECT * FROM products WHERE category = ? AND (is_archived = FALSE OR is_archived IS NULL) ORDER BY created_at DESC', [category]) as any[];
+     } else if (derivedView === 'western') {
+       products = await query(`SELECT * FROM products WHERE category IN ('Suits', 'Blazers', 'Shirts', 'Pants', 'Tuxedos') AND (is_archived = FALSE OR is_archived IS NULL) ORDER BY created_at DESC`) as any[];
+     } else if (derivedView === 'ethnic') {
+       products = await query(`SELECT * FROM products WHERE category IN ('Sherwani', 'Jodhpuri', 'Kurta Paizama', 'Sherwanis', 'Bandhgala') AND (is_archived = FALSE OR is_archived IS NULL) ORDER BY created_at DESC`) as any[];
+     } else {
+       products = await query('SELECT * FROM products WHERE (is_archived = FALSE OR is_archived IS NULL) ORDER BY created_at DESC') as any[];
+     }
+  } catch (error) {
+     console.error("Vercel Database Connection Failed on Catalog:", error);
+     products = [];
   }
 
   let activeSubcategories: string[] = [];
@@ -90,16 +96,22 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
 
       {/* Product Grid */}
       <div className="grid-gg-catalog" style={{ padding: '0 16px' }}>
-        {products.map((product: any) => (
-          <ProductCard
-            key={product.id}
-            id={product.id}
-            slug={product.slug}
-            title={product.title}
-            price={product.price}
-            imgSrc={product.base_img}
-          />
-        ))}
+        {products.length === 0 ? (
+           <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '120px 0', color: 'var(--color-text-secondary)' }}>
+              <p style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.2em' }}>No products available at this time.</p>
+           </div>
+        ) : (
+          products.map((product: any) => (
+            <ProductCard
+              key={product.id}
+              id={product.id}
+              slug={product.slug}
+              title={product.title}
+              price={product.price}
+              imgSrc={product.base_img}
+            />
+          ))
+        )}
       </div>
     </main>
   );

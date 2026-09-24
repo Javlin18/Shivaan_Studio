@@ -44,8 +44,10 @@ export async function middleware(req: NextRequest) {
         return NextResponse.rewrite(url, { request: { headers: requestHeaders } });
     }
   } else {
-    // 3. Native Path Block (Force users hitting /admin to the subdomain)
-    if (pathname === "/admin" || pathname.startsWith("/admin/")) {
+    // 3. Native Path Block (Force users hitting /admin to the subdomain in Production Custom Domains)
+    const isDevelopment = hostname.includes("localhost") || hostname.includes("vercel.app");
+    
+    if (!isDevelopment && (pathname === "/admin" || pathname.startsWith("/admin/"))) {
        const protocol = req.nextUrl.protocol;
        const host = hostname.replace("www.", "");
        

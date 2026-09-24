@@ -8,10 +8,10 @@ export default function Home() {
     <main style={{ backgroundColor: 'var(--color-canvas)' }}>
       
       {/* Cinematic Hero */}
-      <section style={{ position: 'relative', height: '100vh', width: '100%', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <section style={{ position: 'relative', height: 'calc(100vh / 0.9)', width: '100%', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div className="hero-scale" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 1 }}>
-          <Image src="/assets/hero.png" alt="Shivaan Couture" fill style={{ objectFit: 'cover', objectPosition: 'center 30%' }} priority />
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%)' }} />
+          <Image src="/assets/hero-new.jpg" alt="Shivaan Couture" fill style={{ objectFit: 'cover', objectPosition: 'center 30%' }} priority />
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.6) 100%)' }} />
         </div>
         
         <div style={{ position: 'relative', zIndex: 10, textAlign: 'center', color: 'white', marginTop: '10vh' }}>

@@ -20,6 +20,7 @@ export default function Header() {
   const [lastScrollY, setLastScrollY] = useState(0);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isOverLightBg, setIsOverLightBg] = useState(false);
 
   // Megamenu Engine State
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -45,6 +46,18 @@ export default function Header() {
         setHideHeader(false);
       }
       setLastScrollY(currentScrollY);
+
+      // Analyze collision with the bright canvas section
+      const lightSection = document.getElementById('light-section');
+      if (lightSection && isHome) {
+         const rect = lightSection.getBoundingClientRect();
+         // If the top edge rolls up past the header's height (60px) and bottom edge isn't scrolled past
+         if (rect.top <= 60 && rect.bottom >= 20) {
+            setIsOverLightBg(true);
+         } else {
+            setIsOverLightBg(false);
+         }
+      }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -56,7 +69,7 @@ export default function Header() {
   return (
     <>
       <header 
-        className={(isHome && !activeDropdown && !isMobileMenuOpen) ? "header-transparent" : "header-light"}
+        className={`${(isHome && !activeDropdown && !isMobileMenuOpen) ? "header-transparent" : "header-light"} ${isOverLightBg ? "header-dark-text" : ""}`}
         onMouseLeave={handleMouseLeave}
         style={{
           position: 'fixed',

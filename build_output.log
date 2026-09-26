@@ -4295,3 +4295,10 @@ Cart DB Write Error: Error: Cannot add or update a child row: a foreign key cons
  GET /command-node-auth?callbackUrl=http%3A%2F%2Flocalhost%3A3000%2Fcommand-node%2Forders 200 in 81ms (next.js: 59ms, proxy.ts: 4ms, application-code: 17ms)
 Validating Matrix Architecture...
  GET /command-node 200 in 758ms (next.js: 22ms, proxy.ts: 70ms, application-code: 666ms)
+ GET /api/auth/session 200 in 100ms (next.js: 37ms, proxy.ts: 36ms, application-code: 27ms)
+ GET /api/auth/session 200 in 108ms (next.js: 30ms, proxy.ts: 22ms, application-code: 57ms)
+✓ Compiled in 1278ms
+Validating Matrix Architecture...
+ GET /login?callbackUrl=http%3A%2F%2Flocalhost%3A3000%2Faccount%23profile&error=SessionRequired 200 in 139ms (next.js: 91ms, proxy.ts: 7ms, application-code: 40ms)
+ GET /command-node-auth?callbackUrl=http%3A%2F%2Flocalhost%3A3000%2Fcommand-node%2Forders 200 in 161ms (next.js: 58ms, proxy.ts: 5ms, application-code: 99ms)
+ GET /command-node 200 in 916ms (next.js: 103ms, proxy.ts: 51ms, application-code: 762ms)

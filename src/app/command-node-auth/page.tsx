@@ -4,6 +4,7 @@ import { Suspense, useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import toast from "react-hot-toast";
+import Image from "next/image";
 
 function AdminAuth() {
   const router = useRouter();
@@ -49,13 +50,9 @@ function AdminAuth() {
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.2))' }} />
         
         <div style={{ position: 'relative', zIndex: 10, padding: '48px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', height: '100%' }}>
-          <svg viewBox="0 0 60 70" style={{ width: '48px', height: '48px', color: 'var(--color-canvas)' }} fill="none" stroke="currentColor">
-             <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth="1.5" d="M10 50L30 10L50 50" />
-             <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth="1.5" d="M15 40H45" />
-             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M30 10V60" />
-             <circle cx="30" cy="65" r="2" fill="currentColor" stroke="none" />
-             <path strokeDasharray="2 4" strokeLinecap="round" strokeWidth="1" d="M20 25C15 25 10 30 10 35C10 40 15 45 30 45C45 45 50 50 50 55C50 60 45 65 30 65" />
-          </svg>
+          <div style={{ position: 'relative', width: '80px', height: '80px', filter: 'brightness(0) invert(1)' }}>
+            <Image src="/shivaan-logo-accurate.svg" alt="Shivaan Logo" fill style={{ objectFit: 'contain' }} priority unoptimized />
+          </div>
           
           <div style={{ maxWidth: '400px' }}>
             <h2 style={{ fontSize: '32px', color: 'var(--color-canvas)', fontWeight: 500, textTransform: 'uppercase', letterSpacing: '0.2em', lineHeight: '1.2' }}>shivan<br/>snitch &amp; style</h2>

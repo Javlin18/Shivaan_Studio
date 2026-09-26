@@ -4064,3 +4064,99 @@ Validating Matrix Architecture...
 Validating Matrix Architecture...
  GET /command-node 200 in 724ms (next.js: 10ms, proxy.ts: 16ms, application-code: 698ms)
  GET /command-node/orders 200 in 184ms (next.js: 12ms, proxy.ts: 9ms, application-code: 162ms)
+ GET /api/auth/session 200 in 102ms (next.js: 32ms, proxy.ts: 46ms, application-code: 25ms)
+ GET /api/auth/session 200 in 20ms (next.js: 9ms, proxy.ts: 4ms, application-code: 8ms)
+ GET /api/auth/session 200 in 166ms (next.js: 53ms, proxy.ts: 54ms, application-code: 59ms)
+ GET /api/auth/session 200 in 92ms (next.js: 40ms, proxy.ts: 9ms, application-code: 44ms)
+ GET /api/auth/session 200 in 74ms (next.js: 34ms, proxy.ts: 11ms, application-code: 28ms)
+ GET /api/auth/session 200 in 88ms (next.js: 42ms, proxy.ts: 31ms, application-code: 15ms)
+ GET /api/auth/session 200 in 96ms (next.js: 42ms, proxy.ts: 32ms, application-code: 21ms)
+ GET /api/auth/session 200 in 32ms (next.js: 17ms, proxy.ts: 5ms, application-code: 11ms)
+ GET /command-node/products 200 in 735ms (next.js: 81ms, proxy.ts: 9ms, application-code: 645ms)
+Validating Matrix Architecture...
+ GET /command-node 200 in 942ms (next.js: 22ms, proxy.ts: 44ms, application-code: 877ms)
+ GET /api/auth/session 200 in 22ms (next.js: 9ms, proxy.ts: 2ms, application-code: 11ms)
+ GET /api/auth/session 200 in 20ms (next.js: 11ms, proxy.ts: 3ms, application-code: 7ms)
+ GET /api/auth/session 200 in 15ms (next.js: 8ms, proxy.ts: 1.5ms, application-code: 6ms)
+ GET /api/auth/session 200 in 9ms (next.js: 2ms, proxy.ts: 1.4ms, application-code: 5ms)
+ GET /api/cart 200 in 415ms (next.js: 61ms, proxy.ts: 8ms, application-code: 346ms)
+[MySQL ERROR] Error: Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)
+    at query (src/lib/db.ts:19:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  17 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  18 |   try {
+> 19 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  20 |     return results as any[];
+  21 |   } catch (error: any) {
+  22 |     if (error.code !== 'ER_DUP_FIELDNAME') { {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '3XL', 3)"
+}
+Cart DB Write Error: Error: Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)
+    at query (src/lib/db.ts:19:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  17 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  18 |   try {
+> 19 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  20 |     return results as any[];
+  21 |   } catch (error: any) {
+  22 |     if (error.code !== 'ER_DUP_FIELDNAME') { {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '3XL', 3)"
+}
+ POST /api/cart 500 in 197ms (next.js: 5ms, proxy.ts: 6ms, application-code: 186ms)
+[MySQL ERROR] Error: Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)
+    at query (src/lib/db.ts:19:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  17 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  18 |   try {
+> 19 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  20 |     return results as any[];
+  21 |   } catch (error: any) {
+  22 |     if (error.code !== 'ER_DUP_FIELDNAME') { {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_a8c4c69b58a1', 'XL', 1)"
+}
+Cart DB Write Error: Error: Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)
+    at query (src/lib/db.ts:19:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  17 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  18 |   try {
+> 19 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  20 |     return results as any[];
+  21 |   } catch (error: any) {
+  22 |     if (error.code !== 'ER_DUP_FIELDNAME') { {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_a8c4c69b58a1', 'XL', 1)"
+}
+ POST /api/cart 500 in 195ms (next.js: 1.9ms, proxy.ts: 6ms, application-code: 187ms)
+ GET /api/auth/session 200 in 48ms (next.js: 27ms, proxy.ts: 5ms, application-code: 16ms)
+ GET /api/auth/session 200 in 103ms (next.js: 52ms, proxy.ts: 20ms, application-code: 31ms)
+ GET /api/auth/session 200 in 100ms (next.js: 25ms, proxy.ts: 35ms, application-code: 39ms)
+ GET /api/auth/session 200 in 18ms (next.js: 6ms, proxy.ts: 1.7ms, application-code: 10ms)
+ GET / 200 in 100ms (next.js: 68ms, proxy.ts: 9ms, application-code: 22ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[browser] Image with src "/assets/grid-2.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[browser] Image with src "/assets/grid-1.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+Validating Matrix Architecture...
+Validating Matrix Architecture...
+ GET /login?callbackUrl=http%3A%2F%2Flocalhost%3A3000%2Faccount%23profile&error=SessionRequired 200 in 112ms (next.js: 60ms, proxy.ts: 18ms, application-code: 34ms)
+ GET /command-node 200 in 869ms (next.js: 22ms, proxy.ts: 22ms, application-code: 825ms)
+ GET /command-node 200 in 3.2s (next.js: 70ms, proxy.ts: 15ms, application-code: 3.1s)
+✓ Compiled in 99ms

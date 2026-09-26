@@ -15,7 +15,10 @@ export async function middleware(req: NextRequest) {
 
   // 1. RBAC Session Enforcement
   if (!pathname.startsWith("/api/auth")) {
-      const token = await getToken({ req });
+      const token = await getToken({ 
+        req, 
+        secret: process.env.NEXTAUTH_SECRET 
+      });
       
       // Storefront Account Protection
       if (pathname.startsWith("/account")) {

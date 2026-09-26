@@ -31,7 +31,7 @@ export default async function DashboardOverview() {
 
   return (
     <div>
-      <h1 className="text-lg" style={{ fontSize: '28px', letterSpacing: '0.05em', marginBottom: '12px' }}>Dashboard Overview</h1>
+      <h1 className="text-2xl font-semibold mb-2 capitalize">Dashboard Overview</h1>
       <p className="text-secondary" style={{ textTransform: 'uppercase', letterSpacing: '0.15em', fontSize: '10px', marginBottom: '40px' }}>Welcome to your enterprise command center.</p>
       
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">

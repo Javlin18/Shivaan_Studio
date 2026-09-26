@@ -31,7 +31,7 @@ export default async function ProductsModule() {
       {/* Top Header Section */}
       <div className="flex justify-between items-start">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Products</h1>
+          <h1 className="text-2xl font-semibold mb-2 capitalize">Products</h1>
           <p className="text-sm font-display text-gray-500 mt-1">Manage inventory, pricing and availability across your store</p>
         </div>
         <div className="flex gap-3">

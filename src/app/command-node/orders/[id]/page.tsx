@@ -75,7 +75,7 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
 
       <div className="flex justify-between items-end border-b-2 border-ink pb-6">
         <div>
-          <h1 className="text-3xl font-display uppercase tracking-widest text-ink font-medium leading-none mb-6">{id}</h1>
+          <h1 className="text-2xl font-semibold mb-2 capitalize leading-none">{id}</h1>
           <div className="flex flex-col gap-1">
              <p className="text-[9px] font-display text-ink/40 tracking-widest uppercase">Razorpay Verification ID</p>
              <p className="text-[12px] font-display text-ink font-semibold tracking-widest mb-2">{order.razorpay_id || "NOT CAPTURED (LEGACY OR UNAUTHENTICATED)"}</p>

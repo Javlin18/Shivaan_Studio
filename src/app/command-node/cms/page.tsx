@@ -17,7 +17,7 @@ export default async function CMSModule() {
     <div className="space-y-6">
       <div className="flex justify-between items-end">
         <div>
-          <h1 className="text-2xl font-display font-medium uppercase tracking-widest text-ink">Storefront CMS</h1>
+          <h1 className="text-2xl font-semibold mb-2 capitalize">Storefront CMS</h1>
           <p className="text-xs text-ink/60 mt-1 tracking-widest uppercase">Manage homepage banner logic, countdown timers, and navigation arrays.</p>
         </div>
         <button className="px-5 py-3 bg-ink text-white text-[10px] uppercase font-display tracking-widest hover:bg-ink/90 transition-colors">

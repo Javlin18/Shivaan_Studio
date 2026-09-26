@@ -16,7 +16,7 @@ export default async function CategoriesModule() {
       {/* Editorial Header */}
       <div className="flex justify-between items-end border-b border-ink/10 pb-8">
         <div>
-          <h1 className="text-2xl font-display uppercase tracking-widest text-ink font-medium">Global Collections</h1>
+          <h1 className="text-2xl font-semibold mb-2 capitalize">Global Collections</h1>
           <p className="text-sm font-display text-ink/70 mt-3 tracking-wide">Manage core routing matrices for the product catalog.</p>
         </div>
       </div>

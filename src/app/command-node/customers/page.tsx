@@ -24,7 +24,7 @@ export default async function CustomersModule() {
       {/* Editorial Header */}
       <div className="flex justify-between items-end border-b border-ink/10 pb-8">
         <div>
-          <h1 className="text-2xl font-display uppercase tracking-widest text-ink font-medium">Client Directory</h1>
+          <h1 className="text-2xl font-semibold mb-2 capitalize">Client Directory</h1>
           <p className="text-sm font-display text-ink/70 mt-3 tracking-wide">Identity management, loyalty thresholds, and lifetime valuations.</p>
         </div>
       </div>

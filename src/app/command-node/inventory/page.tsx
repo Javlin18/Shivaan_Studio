@@ -22,7 +22,7 @@ export default async function InventoryModule() {
       {/* Editorial Header */}
       <div className="flex justify-between items-end border-b border-ink/10 pb-8">
         <div>
-          <h1 className="text-2xl font-display uppercase tracking-widest text-ink font-medium">Variance Tracking</h1>
+          <h1 className="text-2xl font-semibold mb-2 capitalize">Variance Tracking</h1>
           <p className="text-sm font-display text-ink/70 mt-3 tracking-wide">Micro-level SKU isolation, physical stock balancing, and dimension matrices.</p>
         </div>
         <button className="px-6 py-3 bg-ink text-canvas text-[11px] font-display uppercase tracking-widest font-semibold hover:bg-ink/80 transition-colors">

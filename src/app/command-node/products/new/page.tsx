@@ -128,7 +128,7 @@ export default function NewProductModule() {
       {/* Editorial Header */}
       <div className="flex justify-between items-end border-b border-ink/10 pb-8">
         <div>
-          <h1 className="text-2xl font-display uppercase tracking-widest text-ink font-medium">Initialize Asset</h1>
+          <h1 className="text-2xl font-semibold mb-2 capitalize">Initialize Asset</h1>
           <p className="text-sm font-display text-ink/70 mt-3 tracking-wide">Write new matrices directly into the structural database.</p>
         </div>
         <div className="flex gap-4">

@@ -30,13 +30,20 @@ export async function middleware(req: NextRequest) {
       }
       
       // Admin Dashboard Protection (Strict Root Enforcement)
-      if ((pathname.startsWith("/admin") || pathname.startsWith("/command-node")) && !pathname.startsWith("/admin-login") && !pathname.startsWith("/command-node-auth")) {
+      const isAdminProtectedPage = (pathname.startsWith("/admin") || pathname.startsWith("/command-node")) && !pathname.startsWith("/admin-login") && !pathname.startsWith("/command-node-auth");
+      
+      if (isAdminProtectedPage) {
          // Block unauthenticated users OR normal consumer accounts without root clearance
          if (!token || token.email !== 'root@shivaan.in') {
             const adminLoginUrl = new URL("/command-node-auth", req.url);
             adminLoginUrl.searchParams.set("callbackUrl", req.url);
             return NextResponse.redirect(adminLoginUrl);
          }
+      }
+
+      // If they are already root and hit the login page, rapidly bounce them straight to the Command Node
+      if (pathname.startsWith("/command-node-auth") && token && token.email === 'root@shivaan.in') {
+         return NextResponse.redirect(new URL("/command-node", req.url));
       }
   }
 

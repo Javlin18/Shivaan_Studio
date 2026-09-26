@@ -4302,3 +4302,29 @@ Validating Matrix Architecture...
  GET /login?callbackUrl=http%3A%2F%2Flocalhost%3A3000%2Faccount%23profile&error=SessionRequired 200 in 139ms (next.js: 91ms, proxy.ts: 7ms, application-code: 40ms)
  GET /command-node-auth?callbackUrl=http%3A%2F%2Flocalhost%3A3000%2Fcommand-node%2Forders 200 in 161ms (next.js: 58ms, proxy.ts: 5ms, application-code: 99ms)
  GET /command-node 200 in 916ms (next.js: 103ms, proxy.ts: 51ms, application-code: 762ms)
+ GET / 200 in 191ms (next.js: 101ms, proxy.ts: 28ms, application-code: 61ms)
+[browser] Image with src "/assets/grid-2.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[browser] Image with src "/assets/grid-1.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+ GET /api/auth/session 200 in 98ms (next.js: 58ms, proxy.ts: 26ms, application-code: 15ms)
+ GET /api/auth/session 200 in 20ms (next.js: 6ms, proxy.ts: 7ms, application-code: 8ms)
+ GET /api/auth/session 200 in 27ms (next.js: 14ms, proxy.ts: 4ms, application-code: 10ms)
+ GET /login 200 in 79ms (next.js: 45ms, proxy.ts: 5ms, application-code: 28ms)
+[browser] Image with src "/assets/menswear-tuxedo.jpg" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+ GET /api/auth/providers 200 in 21ms (next.js: 9ms, proxy.ts: 4ms, application-code: 9ms)
+ GET /api/auth/csrf 200 in 13ms (next.js: 4ms, proxy.ts: 2ms, application-code: 7ms)
+ POST /api/auth/signin/google 200 in 357ms (next.js: 6ms, proxy.ts: 3ms, application-code: 348ms)
+ GET /api/auth/callback/google?state=SSf6Ox2oWdZyX8NcRHv28nXZTiMC0t00LVwrLI18HP0&iss=https%3A%2F%2Faccounts.google.com&code=4%2F0AXlqoi4-xyQN2jOOW5plr5WIVBx5IpegdmgVIO-3WnXPGkUvAPnDeSRH2hhwekc4m14WHg&scope=email+profile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.profile+openid&authuser=0&prompt=none 302 in 1068ms (next.js: 13ms, proxy.ts: 11ms, application-code: 1044ms)
+ GET / 200 in 76ms (next.js: 9ms, proxy.ts: 8ms, application-code: 59ms)
+[browser] Image with src "/assets/grid-2.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[browser] Image with src "/assets/grid-1.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+ GET /api/auth/session 200 in 45ms (next.js: 16ms, proxy.ts: 9ms, application-code: 20ms)
+ GET /api/auth/session 200 in 40ms (next.js: 21ms, proxy.ts: 6ms, application-code: 13ms)
+ GET /api/auth/session 200 in 15ms (next.js: 6ms, proxy.ts: 3ms, application-code: 6ms)
+ GET /api/cart 200 in 134ms (next.js: 29ms, proxy.ts: 7ms, application-code: 98ms)
+ GET /api/cart 200 in 84ms (next.js: 5ms, proxy.ts: 6ms, application-code: 74ms)
+ GET /command-node-auth?callbackUrl=http%3A%2F%2Flocalhost%3A3000%2Fcommand-node 200 in 85ms (next.js: 50ms, proxy.ts: 3ms, application-code: 32ms)
+ GET /api/auth/session 200 in 14ms (next.js: 6ms, proxy.ts: 4ms, application-code: 5ms)
+ GET /api/auth/session 200 in 23ms (next.js: 7ms, proxy.ts: 5ms, application-code: 11ms)
+ GET /api/auth/session 200 in 10ms (next.js: 3ms, proxy.ts: 1.5ms, application-code: 6ms)
+ GET /api/cart 200 in 82ms (next.js: 2ms, proxy.ts: 4ms, application-code: 75ms)
+✓ Compiled in 451ms

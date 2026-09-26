@@ -63,14 +63,6 @@ export default function ProductActionTable({ products, categories }: { products:
         <table className="w-full text-left border-collapse">
           <thead>
             <tr className="border-b border-gray-100">
-              <th className="p-3 w-10">
-                <input 
-                  type="checkbox" 
-                  onChange={handleSelectAll} 
-                  checked={selectedIds.size === products.length && products.length > 0} 
-                  className="w-[18px] h-[18px] rounded border-gray-300 text-indigo-600 focus:ring-indigo-600 cursor-pointer accent-indigo-600"
-                />
-              </th>
               <th className="p-3 text-xs font-display font-medium text-gray-500 shrink-0">Product Name</th>
               <th className="p-3 text-xs font-display font-medium text-gray-500">ID & Create Date</th>
               <th className="p-3 text-xs font-display font-medium text-gray-500">Price</th>
@@ -98,14 +90,6 @@ export default function ProductActionTable({ products, categories }: { products:
 
               return (
                 <tr key={prod.id} className={`hover:bg-gray-50 transition-colors cursor-pointer group ${checked ? 'bg-indigo-50/20' : ''}`} onClick={() => router.push(`/command-node/products/${prod.id}`)}>
-                  <td className="p-3 w-10" onClick={(e) => e.stopPropagation()}>
-                    <input 
-                      type="checkbox" 
-                      onChange={() => handleSelect(prod.id)} 
-                      checked={checked} 
-                      className="w-[18px] h-[18px] rounded border-gray-300 text-indigo-600 focus:ring-indigo-600 cursor-pointer accent-indigo-600"
-                    />
-                  </td>
                   <td className="p-3">
                      <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-lg bg-gray-100 overflow-hidden shrink-0 border border-gray-100">
@@ -151,7 +135,7 @@ export default function ProductActionTable({ products, categories }: { products:
               );
             }) : (
                <tr>
-                 <td colSpan={7} className="p-16 text-center text-[13px] font-display text-gray-400">
+                 <td colSpan={6} className="p-16 text-center text-[13px] font-display text-gray-400">
                     No products instantiated. Switch view matrix.
                  </td>
                </tr>

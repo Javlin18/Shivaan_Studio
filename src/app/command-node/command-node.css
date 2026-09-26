@@ -6,6 +6,7 @@
 html.admin-system, 
 html.admin-system body {
   /* Restored native storefront resolution scale */
+  --font-shivaan: var(--font-inter) !important;
 }
 
 @layer utilities {

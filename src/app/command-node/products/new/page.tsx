@@ -114,7 +114,7 @@ export default function NewProductModule() {
       if (!res.ok) throw new Error(data.error);
 
       toast.success("Asset physically recorded.", { id: toastId });
-      router.push('/products');
+      router.push('/command-node/products');
       router.refresh(); // Force RSC layout reload to pull new database rows
 
     } catch(e: any) {
@@ -133,7 +133,7 @@ export default function NewProductModule() {
         </div>
         <div className="flex gap-4">
            <button 
-             onClick={() => router.push('/products')}
+             onClick={() => router.push('/command-node/products')}
              className="px-6 py-3 border border-ink text-ink text-[11px] font-display uppercase tracking-widest font-semibold hover:bg-gray-50 transition-colors">
              Discard
            </button>

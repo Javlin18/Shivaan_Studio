@@ -116,7 +116,7 @@ export default function EditProductForm({ product, baseVariants, categories, bas
       if (!res.ok) throw new Error(data.error);
 
       toast.success("Asset physically recorded.", { id: toastId });
-      router.push('/products');
+      router.push('/command-node/products');
       router.refresh(); 
 
     } catch(e: any) {
@@ -134,7 +134,7 @@ export default function EditProductForm({ product, baseVariants, categories, bas
         </div>
         <div className="flex gap-4">
            <button 
-             onClick={() => router.push('/products')}
+             onClick={() => router.push('/command-node/products')}
              className="px-6 py-3 border border-line text-ink text-[10px] font-display uppercase tracking-[0.2em] font-semibold hover:bg-canvas transition-colors">
             Discard changes
           </button>
@@ -350,7 +350,7 @@ export default function EditProductForm({ product, baseVariants, categories, bas
               <div className="flex justify-between items-center">
                  <h2 className="text-[11px] font-display font-semibold uppercase tracking-widest text-ink/50">Collection Routing</h2>
                  <button 
-                    onClick={() => router.push('/categories')}
+                    onClick={() => router.push('/command-node/categories')}
                     className="text-[9px] uppercase font-semibold tracking-[0.2em] text-ink border-b border-ink/30 pb-0.5 hover:border-ink transition-colors"
                  >
                     + Build Collection

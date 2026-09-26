@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
 import AccurateLogo from "./AccurateLogo";
+import Image from "next/image";
 
 const ROUTE_MODULES_MAIN = [
   { href: "/command-node", label: "Home", icon: <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg> },
@@ -79,12 +80,9 @@ export default function Sidebar() {
       
       {/* Brand Header */}
       <div style={{ marginBottom: '40px', padding: '0 24px' }}>
-         <svg viewBox="0 0 60 70" style={{ width: '32px', height: '32px', color: 'var(--color-dark)', marginBottom: '24px' }} fill="none" stroke="currentColor">
-            <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth="1.5" d="M10 50L30 10L50 50" />
-            <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth="1.5" d="M15 40H45" />
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M30 10V60" />
-            <circle cx="30" cy="65" r="2" fill="currentColor" stroke="none" />
-         </svg>
+         <div style={{ position: 'relative', width: '48px', height: '48px', marginBottom: '24px' }}>
+            <Image src="/shivaan-logo-accurate.svg" alt="Shivaan Logo" fill style={{ objectFit: 'contain' }} priority unoptimized />
+         </div>
 
          <p className="text-secondary" style={{ textTransform: 'uppercase', letterSpacing: '0.15em', fontSize: '9px', lineHeight: '1.6' }}>
            Command Node<br/>

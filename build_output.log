@@ -4483,3 +4483,21 @@ Validating Matrix Architecture...
  GET /api/auth/session 200 in 19ms (next.js: 12ms, proxy.ts: 1.9ms, application-code: 5ms)
  GET /api/auth/session 200 in 26ms (next.js: 16ms, proxy.ts: 5ms, application-code: 5ms)
  GET /api/cart 200 in 115ms (next.js: 3ms, proxy.ts: 4ms, application-code: 108ms)
+ GET /api/auth/session 200 in 14ms (next.js: 7ms, proxy.ts: 3ms, application-code: 4ms)
+ GET /api/auth/session 200 in 15ms (next.js: 4ms, proxy.ts: 2ms, application-code: 8ms)
+ GET /command-node/analytics 200 in 62ms (next.js: 37ms, proxy.ts: 12ms, application-code: 14ms)
+Validating Matrix Architecture...
+ GET /command-node 200 in 1547ms (next.js: 33ms, proxy.ts: 9ms, application-code: 1506ms)
+ GET /command-node/orders 200 in 111ms (next.js: 23ms, proxy.ts: 3ms, application-code: 85ms)
+ GET /command-node/orders 200 in 172ms (next.js: 10ms, proxy.ts: 6ms, application-code: 157ms)
+ GET /api/auth/session 200 in 29ms (next.js: 14ms, proxy.ts: 4ms, application-code: 11ms)
+ GET /api/auth/session 200 in 23ms (next.js: 14ms, proxy.ts: 3ms, application-code: 6ms)
+ GET /api/cart 200 in 99ms (next.js: 3ms, proxy.ts: 9ms, application-code: 86ms)
+ GET /command-node/products 200 in 252ms (next.js: 10ms, proxy.ts: 7ms, application-code: 236ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+ GET /api/auth/session 200 in 108ms (next.js: 35ms, proxy.ts: 41ms, application-code: 32ms)
+✓ Compiled in 988ms
+ GET /api/auth/session 200 in 445ms (next.js: 95ms, proxy.ts: 87ms, application-code: 263ms)
+ GET /command-node-auth?callbackUrl=http%3A%2F%2Flocalhost%3A3000%2Fcommand-node 200 in 591ms (next.js: 337ms, proxy.ts: 133ms, application-code: 121ms)
+ GET / 200 in 577ms (next.js: 295ms, proxy.ts: 126ms, application-code: 156ms)
+ GET /command-node/products 200 in 735ms (next.js: 89ms, proxy.ts: 138ms, application-code: 507ms)

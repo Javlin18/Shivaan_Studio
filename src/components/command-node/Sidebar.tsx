@@ -68,76 +68,90 @@ export default function Sidebar() {
       position: 'sticky', 
       top: 0, 
       height: 'calc(100vh / 0.9)', 
-      overflowY: 'auto',
       borderRight: '1px solid var(--color-lines)',
-      padding: '32px 0 24px 0',
       display: 'flex',
       flexDirection: 'column',
-      scrollbarWidth: 'none', /* Firefox */
-      msOverflowStyle: 'none' /* IE/Edge */
+      backgroundColor: 'transparent'
     }}>
-      <style dangerouslySetInnerHTML={{__html: `aside::-webkit-scrollbar { display: none; }`}} />
-      
-      {/* Brand Header */}
-      <div style={{ marginBottom: '40px', padding: '0 24px' }}>
-         <div style={{ position: 'relative', width: '48px', height: '48px', marginBottom: '24px' }}>
-            <Image src="/shivaan-logo-accurate.svg" alt="Shivaan Logo" fill style={{ objectFit: 'contain' }} priority unoptimized />
-         </div>
+      {/* Scrollable upper container */}
+      <div style={{ 
+        flex: 1, 
+        overflowY: 'auto',
+        padding: '32px 0 0 0',
+        scrollbarWidth: 'none', /* Firefox */
+        msOverflowStyle: 'none' /* IE/Edge */
+      }}>
+        <style dangerouslySetInnerHTML={{__html: `aside div::-webkit-scrollbar { display: none; }`}} />
+        
+        {/* Brand Header */}
+        <div style={{ marginBottom: '40px', padding: '0 24px' }}>
+           <div style={{ position: 'relative', width: '48px', height: '48px', marginBottom: '24px' }}>
+              <Image src="/shivaan-logo-accurate.svg" alt="Shivaan Logo" fill style={{ objectFit: 'contain' }} priority unoptimized />
+           </div>
 
-         <p className="text-secondary" style={{ textTransform: 'uppercase', letterSpacing: '0.15em', fontSize: '9px', lineHeight: '1.6' }}>
-           Command Node<br/>
-           <span style={{ color: 'var(--color-dark)', fontWeight: 600 }}>Rayan Anderson</span>
-         </p>
+           <p className="text-secondary" style={{ textTransform: 'uppercase', letterSpacing: '0.15em', fontSize: '9px', lineHeight: '1.6' }}>
+             Command Node<br/>
+             <span style={{ color: 'var(--color-dark)', fontWeight: 600 }}>Rayan Anderson</span>
+           </p>
+        </div>
+
+        <nav style={{ display: 'flex', flexDirection: 'column', marginBottom: '32px' }}>
+           <h4 style={{ fontSize: '9px', textTransform: 'uppercase', letterSpacing: '0.2em', color: 'var(--color-text-secondary)', marginBottom: '12px', padding: '0 24px' }}>Terminal</h4>
+           {ROUTE_MODULES_MAIN.map((link) => (
+              <NavItem key={link.href} href={link.href} label={link.label} icon={link.icon} />
+           ))}
+        </nav>
+
+        <nav style={{ display: 'flex', flexDirection: 'column', marginBottom: '32px' }}>
+           <h4 style={{ fontSize: '9px', textTransform: 'uppercase', letterSpacing: '0.2em', color: 'var(--color-text-secondary)', marginBottom: '12px', padding: '0 24px' }}>Gateways</h4>
+           {ROUTE_MODULES_SALES.map((link) => (
+              <NavItem key={link.href} href={link.href} label={link.label} icon={link.icon} />
+           ))}
+        </nav>
       </div>
-
-      <nav style={{ display: 'flex', flexDirection: 'column', marginBottom: '32px' }}>
-         <h4 style={{ fontSize: '9px', textTransform: 'uppercase', letterSpacing: '0.2em', color: 'var(--color-text-secondary)', marginBottom: '12px', padding: '0 24px' }}>Terminal</h4>
-         {ROUTE_MODULES_MAIN.map((link) => (
-            <NavItem key={link.href} href={link.href} label={link.label} icon={link.icon} />
-         ))}
-      </nav>
-
-      <nav style={{ display: 'flex', flexDirection: 'column', marginBottom: '32px' }}>
-         <h4 style={{ fontSize: '9px', textTransform: 'uppercase', letterSpacing: '0.2em', color: 'var(--color-text-secondary)', marginBottom: '12px', padding: '0 24px' }}>Gateways</h4>
-         {ROUTE_MODULES_SALES.map((link) => (
-            <NavItem key={link.href} href={link.href} label={link.label} icon={link.icon} />
-         ))}
-      </nav>
       
-      <div style={{ flexGrow: 1 }}></div>
-
-      <nav style={{ display: 'flex', flexDirection: 'column' }}>
-         <NavItem 
-            href="/command-node/settings" 
-            label="System Settings" 
-            icon={<svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>}
-         />
-         <button 
-           onClick={() => signOut({ callbackUrl: '/' })}
-           style={{
-             display: 'flex',
-             alignItems: 'center',
-             gap: '12px',
-             padding: '10px 24px',
-             fontSize: '11px',
-             fontWeight: 500,
-             color: '#d9534f',
-             background: 'transparent',
-             border: 'none',
-             borderLeft: '2px solid transparent',
-             textTransform: 'uppercase',
-             letterSpacing: '0.1em',
-             cursor: 'pointer',
-             transition: 'all 0.2s ease',
-             textAlign: 'left'
-           }}
-           onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(217, 83, 79, 0.05)'}
-           onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
-         >
-           <span style={{ opacity: 0.8 }}><svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg></span>
-           Emergency Disconnect
-         </button>
-      </nav>
+      {/* Fixed bottom container */}
+      <div style={{ 
+        flexShrink: 0, 
+        paddingBottom: '24px', 
+        paddingTop: '16px',
+        borderTop: '1px solid rgba(0,0,0,0.05)',
+        backgroundColor: 'var(--color-canvas)',
+        zIndex: 10 
+      }}>
+        <nav style={{ display: 'flex', flexDirection: 'column' }}>
+           <NavItem 
+              href="/command-node/settings" 
+              label="System Settings" 
+              icon={<svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>}
+           />
+           <button 
+             onClick={() => signOut({ callbackUrl: '/' })}
+             style={{
+               display: 'flex',
+               alignItems: 'center',
+               gap: '12px',
+               padding: '10px 24px',
+               fontSize: '11px',
+               fontWeight: 500,
+               color: '#d9534f',
+               background: 'transparent',
+               border: 'none',
+               borderLeft: '2px solid transparent',
+               textTransform: 'uppercase',
+               letterSpacing: '0.1em',
+               cursor: 'pointer',
+               transition: 'all 0.2s ease',
+               textAlign: 'left'
+             }}
+             onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(217, 83, 79, 0.05)'}
+             onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
+           >
+             <span style={{ opacity: 0.8 }}><svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg></span>
+             Logout
+           </button>
+        </nav>
+      </div>
     </aside>
   );
 }

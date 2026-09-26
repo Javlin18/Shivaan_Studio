@@ -4501,3 +4501,17 @@ Validating Matrix Architecture...
  GET /command-node-auth?callbackUrl=http%3A%2F%2Flocalhost%3A3000%2Fcommand-node 200 in 591ms (next.js: 337ms, proxy.ts: 133ms, application-code: 121ms)
  GET / 200 in 577ms (next.js: 295ms, proxy.ts: 126ms, application-code: 156ms)
  GET /command-node/products 200 in 735ms (next.js: 89ms, proxy.ts: 138ms, application-code: 507ms)
+ GET /api/auth/csrf 200 in 373ms (next.js: 299ms, proxy.ts: 21ms, application-code: 53ms)
+ POST /api/auth/signout 200 in 44ms (next.js: 14ms, proxy.ts: 10ms, application-code: 21ms)
+ GET / 200 in 175ms (next.js: 98ms, proxy.ts: 6ms, application-code: 71ms)
+[browser] Image with src "/assets/grid-2.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+ GET /api/auth/session 200 in 39ms (next.js: 10ms, proxy.ts: 10ms, application-code: 19ms)
+[browser] Image with src "/assets/grid-1.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+ GET /api/auth/session 200 in 51ms (next.js: 30ms, proxy.ts: 6ms, application-code: 15ms)
+✓ Compiled in 695ms
+ GET / 200 in 230ms (next.js: 71ms, proxy.ts: 25ms, application-code: 133ms)
+ GET / 200 in 226ms (next.js: 103ms, proxy.ts: 90ms, application-code: 34ms)
+ GET /command-node-auth?callbackUrl=http%3A%2F%2Flocalhost%3A3000%2Fcommand-node 200 in 173ms (next.js: 61ms, proxy.ts: 34ms, application-code: 78ms)
+ GET /command-node-auth?callbackUrl=http%3A%2F%2Flocalhost%3A3000%2Fadmin 200 in 59ms (next.js: 3ms, proxy.ts: 2ms, application-code: 54ms)
+ GET /api/auth/session 200 in 42ms (next.js: 19ms, proxy.ts: 9ms, application-code: 15ms)
+ GET /api/auth/session 200 in 24ms (next.js: 13ms, proxy.ts: 5ms, application-code: 7ms)

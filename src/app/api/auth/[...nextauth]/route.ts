@@ -51,10 +51,34 @@ export const authOptions: AuthOptions = {
       name: "Admin Terminal",
       credentials: {
         email: { label: "Admin Email", type: "text" },
-        password: { label: "Passphrase", type: "password" }
+        password: { label: "Passphrase", type: "password" },
+        totp: { label: "Google 2FA Code", type: "text" }
       },
       async authorize(credentials) {
          if (credentials?.email === "root@shivaan.in" && credentials?.password === "shivaan2026") {
+            
+            // Native TOTP Handshake
+            if (!credentials?.totp) throw new Error("TOTP Authentication Array Missing.");
+            
+            let totpSecret = process.env.ADMIN_2FA_SECRET;
+            if (!totpSecret) {
+               // Fallback hardware read if NextJS cache fails to map new variables rapidly
+               const fs = require('fs');
+               const path = require('path');
+               try {
+                  const envBytes = fs.readFileSync(path.join(process.cwd(), '.env.local'), 'utf8');
+                  const match = envBytes.match(/ADMIN_2FA_SECRET=(.+)/);
+                  if (match) totpSecret = match[1].trim();
+               } catch(e) {}
+            }
+            
+            if (!totpSecret) throw new Error("System Architecture Error: Master 2FA Key Missing.");
+
+            const { authenticator } = require('otplib');
+            const isValid = authenticator.check(credentials.totp, totpSecret);
+            
+            if (!isValid) throw new Error("Google Authenticator verification denied.");
+
             return {
                id: "admin_root",
                email: "root@shivaan.in",

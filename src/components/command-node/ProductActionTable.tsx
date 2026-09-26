@@ -97,7 +97,7 @@ export default function ProductActionTable({ products, categories }: { products:
               }
 
               return (
-                <tr key={prod.id} className={`hover:bg-gray-50 transition-colors cursor-pointer group ${checked ? 'bg-indigo-50/20' : ''}`} onClick={() => router.push(`/admin/products/${prod.id}`)}>
+                <tr key={prod.id} className={`hover:bg-gray-50 transition-colors cursor-pointer group ${checked ? 'bg-indigo-50/20' : ''}`} onClick={() => router.push(`/command-node/products/${prod.id}`)}>
                   <td className="p-3 w-10" onClick={(e) => e.stopPropagation()}>
                     <input 
                       type="checkbox" 

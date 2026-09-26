@@ -1,6 +1,6 @@
 import React from 'react';
 import { query } from '@/lib/db';
-import OrderActionTable from '@/components/admin/OrderActionTable';
+import OrderActionTable from '@/components/command-node/OrderActionTable';
 
 export default async function OrdersModule() {
   let orders: any[] = [];

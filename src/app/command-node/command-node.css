@@ -5,7 +5,7 @@
 
 html.admin-system, 
 html.admin-system body {
-  /* Previously zoom override was here, currently preserving native behavior or handled elsewhere depending on zoom pref */
+  /* Restored native storefront resolution scale */
 }
 
 @layer utilities {

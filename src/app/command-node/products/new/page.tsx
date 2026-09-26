@@ -26,7 +26,7 @@ export default function NewProductModule() {
       const fd = new FormData();
       fd.append('file', file);
       
-      const res = await fetch('/api/admin/upload', {
+      const res = await fetch('/api/command-node/upload', {
         method: 'POST',
         body: fd
       });
@@ -76,7 +76,7 @@ export default function NewProductModule() {
   const [categories, setCategories] = useState<any[]>([]);
 
   React.useEffect(() => {
-     fetch('/api/admin/categories').then(r => r.json()).then(data => {
+     fetch('/api/command-node/categories').then(r => r.json()).then(data => {
         if(data && data.length > 0) {
            setCategories(data);
            // Attempt to set a default child category initially to prevent root saving
@@ -96,7 +96,7 @@ export default function NewProductModule() {
     const toastId = toast.loading("Injecting asset into MySQL core...");
 
     try {
-      const res = await fetch('/api/admin/products', {
+      const res = await fetch('/api/command-node/products', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'

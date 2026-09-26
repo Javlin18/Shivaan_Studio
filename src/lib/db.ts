@@ -18,8 +18,10 @@ export async function query(sql: string, values: any[] = []): Promise<any[]> {
   try {
     const [results] = await pool.query(sql, values);
     return results as any[];
-  } catch (error) {
-    console.error(`[MySQL ERROR]`, error);
+  } catch (error: any) {
+    if (error.code !== 'ER_DUP_FIELDNAME') {
+       console.error(`[MySQL ERROR]`, error);
+    }
     throw error;
   }
 }

@@ -12,8 +12,6 @@ export default function CartDrawer() {
   const { cartItems, isCartOpen, setIsCartOpen, cartTotal, removeFromCart, updateQuantity } = useCart();
   const { data: session } = useSession();
 
-  if (pathname?.startsWith('/admin')) return null;
-
   // Scroll Lock mechanism to prevent background from moving and breaking the viewport backdrop
   useEffect(() => {
     if (isCartOpen) {

@@ -1,6 +1,6 @@
 import React from 'react';
 import { query } from '@/lib/db';
-import CategoryManager from '@/components/admin/CategoryManager';
+import CategoryManager from '@/components/command-node/CategoryManager';
 
 export default async function CategoriesModule() {
   let categories: any[] = [];

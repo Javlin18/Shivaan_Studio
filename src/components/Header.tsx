@@ -10,7 +10,7 @@ import SearchOverlay from './SearchOverlay';
 
 export default function Header() {
   const pathname = usePathname();
-  if (pathname?.startsWith('/admin')) return null;
+  if (pathname?.startsWith('/command-node')) return null;
   
   const isHome = pathname === '/';
   const { cartItems, setIsCartOpen } = useCart();

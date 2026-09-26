@@ -28,7 +28,7 @@ export default function OrderActionTable({ orders }: { orders: any[] }) {
     const toastId = toast.loading("Formulating absolute CSV ledgers...");
 
     try {
-      const res = await fetch('/api/admin/orders/export', {
+      const res = await fetch('/api/command-node/orders/export', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ids: Array.from(selectedIds) })
@@ -106,7 +106,7 @@ export default function OrderActionTable({ orders }: { orders: any[] }) {
               return (
                 <tr 
                   key={order.id} 
-                  onClick={() => router.push('/admin/orders/' + order.id)}
+                  onClick={() => router.push('/command-node/orders/' + order.id)}
                   className={`transition-colors group cursor-pointer ${isSelected ? 'bg-gray-100' : 'hover:bg-[#fafafa]'}`}
                 >
                   <td className="p-5" onClick={(e) => e.stopPropagation()}>

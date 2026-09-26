@@ -6,7 +6,7 @@ export async function middleware(req: NextRequest) {
   const url = req.nextUrl.clone();
   const pathname = url.pathname;
 
-  const isAccessingAdminPath = pathname.startsWith("/admin") || pathname.startsWith("/admin-login");
+  const isAccessingAdminPath = pathname.startsWith("/admin") || pathname.startsWith("/command-node") || pathname.startsWith("/admin-login");
 
   // Pass critical context headers to the Server Components
   const requestHeaders = new Headers(req.headers);
@@ -26,10 +26,11 @@ export async function middleware(req: NextRequest) {
          }
       }
       
-      // Admin Dashboard Protection
-      if (pathname.startsWith("/admin") && pathname !== "/admin-login") {
-         if (!token) {
-            const adminLoginUrl = new URL("/admin-login", req.url);
+      // Admin Dashboard Protection (Strict Root Enforcement)
+      if ((pathname.startsWith("/admin") || pathname.startsWith("/command-node")) && !pathname.startsWith("/admin-login") && !pathname.startsWith("/command-node-auth")) {
+         // Block unauthenticated users OR normal consumer accounts without root clearance
+         if (!token || token.email !== 'root@shivaan.in') {
+            const adminLoginUrl = new URL("/command-node-auth", req.url);
             adminLoginUrl.searchParams.set("callbackUrl", req.url);
             return NextResponse.redirect(adminLoginUrl);
          }

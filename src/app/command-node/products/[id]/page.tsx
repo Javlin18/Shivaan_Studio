@@ -1,7 +1,7 @@
 import React from 'react';
 import { query } from '@/lib/db';
 import { notFound } from 'next/navigation';
-import EditProductForm from '@/components/admin/EditProductForm';
+import EditProductForm from '@/components/command-node/EditProductForm';
 
 export default async function EditProductModule({ params }: { params: Promise<{ id: string }> }) {
   let product = null;

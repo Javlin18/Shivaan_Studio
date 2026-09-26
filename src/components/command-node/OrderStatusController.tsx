@@ -28,7 +28,7 @@ export default function OrderStatusController({ orderId, currentStatus }: { orde
     try { toastId = toast.loading("Mutating Logistics Engine..."); } catch(err){}
     
     try {
-       const res = await fetch(`/api/admin/orders/${orderId}`, {
+       const res = await fetch(`/api/command-node/orders/${orderId}`, {
          method: 'POST',
          headers: { 'Content-Type': 'application/json' },
          body: JSON.stringify({ status: newTarget })
@@ -58,13 +58,13 @@ export default function OrderStatusController({ orderId, currentStatus }: { orde
     try { toastId = toast.loading("Eradicating Ledger..."); } catch(err){}
     
     try {
-      const res = await fetch(`/api/admin/orders/${orderId}`, {
+      const res = await fetch(`/api/command-node/orders/${orderId}`, {
         method: 'DELETE'
       });
       if (!res.ok) throw new Error("Destruction sequence failed");
       
       try { toast.success("Order destroyed securely.", { id: toastId }); } catch(err){}
-      router.push('/admin/orders');
+      router.push('/command-node/orders');
     } catch(e) {
       try { toast.error("Framework Error deleting node.", { id: toastId }); } catch(err){}
       setDeleteStage(0);

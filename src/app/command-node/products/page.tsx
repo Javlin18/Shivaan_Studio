@@ -1,7 +1,7 @@
 import React from 'react';
 import { query } from '@/lib/db';
 import Link from 'next/link';
-import ProductActionTable from '@/components/admin/ProductActionTable';
+import ProductActionTable from '@/components/command-node/ProductActionTable';
 
 export default async function ProductsModule() {
   let products: any[] = [];

@@ -6,7 +6,7 @@ import toast from 'react-hot-toast';
 
 export default function Footer() {
   const pathname = usePathname();
-  if (pathname?.startsWith('/admin')) return null;
+  if (pathname?.startsWith('/command-node')) return null;
 
   return (
     <footer style={{ background: 'var(--color-footer)', padding: '64px 32px' }}>

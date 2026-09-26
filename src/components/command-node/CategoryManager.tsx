@@ -23,7 +23,7 @@ export default function CategoryManager({ initialCategories }: { initialCategori
     const toastId = toast.loading("Injecting category cluster...");
 
     try {
-       const res = await fetch('/api/admin/categories', {
+       const res = await fetch('/api/command-node/categories', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name: newCatName })
@@ -51,7 +51,7 @@ export default function CategoryManager({ initialCategories }: { initialCategori
     
     const toastId = toast.loading("Executing delete algorithm...");
     try {
-       const res = await fetch(`/api/admin/categories/${id}`, { method: 'DELETE' });
+       const res = await fetch(`/api/command-node/categories/${id}`, { method: 'DELETE' });
        if (!res.ok) throw new Error("Could not sever category.");
 
        toast.success("Category deleted cleanly.", { id: toastId });
@@ -67,7 +67,7 @@ export default function CategoryManager({ initialCategories }: { initialCategori
 
      const toastId = toast.loading("Rewriting definition name...");
      try {
-       const res = await fetch(`/api/admin/categories/${id}`, { 
+       const res = await fetch(`/api/command-node/categories/${id}`, { 
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name: editName }) 

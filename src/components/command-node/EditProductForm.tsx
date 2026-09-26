@@ -17,7 +17,7 @@ export default function EditProductForm({ product, baseVariants, categories, bas
       const formData = new FormData();
       formData.append('file', file);
       
-      const res = await fetch('/api/admin/upload', {
+      const res = await fetch('/api/command-node/upload', {
         method: 'POST',
         body: formData
       });
@@ -98,7 +98,7 @@ export default function EditProductForm({ product, baseVariants, categories, bas
     const toastId = toast.loading("Rewriting asset protocol across core tables...");
 
     try {
-      const res = await fetch(`/api/admin/products/${product.id}`, {
+      const res = await fetch(`/api/command-node/products/${product.id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json'

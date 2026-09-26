@@ -12,6 +12,7 @@ function AdminAuth() {
   
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [totp, setTotp] = useState("");
   const [loading, setLoading] = useState(false);
 
   const authenticate = async (e: React.FormEvent) => {
@@ -24,6 +25,7 @@ function AdminAuth() {
         redirect: false,
         email,
         password,
+        totp,
       });
 
       if (result?.error) {
@@ -96,6 +98,23 @@ function AdminAuth() {
                disabled={loading} 
                placeholder="••••••••"
                style={{ padding: '16px', background: 'rgba(0,0,0,0.03)', border: '1px solid var(--color-lines)', outline: 'none', color: 'inherit', borderRadius: 'var(--radius-sm)' }} 
+               required 
+            />
+          </div>
+
+          {/* 2FA Block */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <label style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-text-secondary)' }}>Authenticator Code (2FA)</label>
+            <input 
+               type="text" 
+               inputMode="numeric"
+               pattern="[0-9]*"
+               maxLength={6}
+               value={totp} 
+               onChange={e => setTotp(e.target.value)} 
+               disabled={loading} 
+               placeholder="000000"
+               style={{ padding: '16px', background: 'rgba(0,0,0,0.03)', border: '1px solid var(--color-lines)', outline: 'none', color: 'inherit', borderRadius: 'var(--radius-sm)', letterSpacing: '0.5em', textAlign: 'center', fontWeight: 'bold' }} 
                required 
             />
           </div>

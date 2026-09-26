@@ -56,35 +56,7 @@ export default function ProductActionTable({ products, categories }: { products:
 
   return (
     <div className="flex flex-col space-y-4">
-      {/* Table Controls */}
-      <div className="flex items-center justify-between pb-2 border-b border-gray-100">
-         <div className="flex items-center gap-3">
-            <div className="relative">
-               <svg className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
-               <input type="text" placeholder="Search by product name or ID" className="w-64 border border-gray-200 rounded-lg pl-9 pr-3 py-2 text-[13px] font-display outline-none focus:border-indigo-500 transition-colors placeholder:text-gray-400" />
-            </div>
-            <button className="flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-lg text-[13px] font-medium text-gray-600 hover:bg-gray-50 transition-colors">
-               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" /></svg>
-               Filter
-            </button>
-            <div className="flex border border-gray-200 rounded-lg p-0.5 max-h-[38px]">
-               <button className="px-2 py-1 bg-white shadow-sm rounded-md"><svg className="w-4 h-4 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg></button>
-               <button className="px-2 py-1 text-gray-400 hover:text-gray-600"><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg></button>
-            </div>
-         </div>
-         <div className="flex items-center gap-6">
-            {['All', 'Active', 'Drafts', 'Archived'].map(tab => (
-               <button 
-                 key={tab} 
-                 onClick={() => setActiveTab(tab)}
-                 className={`text-[13px] font-display pb-3 border-b-2 transition-colors ${activeTab === tab ? 'text-gray-900 border-gray-900 font-semibold' : 'text-gray-500 border-transparent hover:text-gray-700 font-medium'}`}
-                 style={{ marginBottom: '-9px' }}
-               >
-                  {tab}
-               </button>
-            ))}
-         </div>
-      </div>
+
 
       {/* Main Grid Table */}
       <div className="overflow-x-auto pt-2">

@@ -103,6 +103,7 @@ export default function AccountDashboard() {
     return (
       <Link 
         href={`/account#${id}`}
+        onClick={() => setActiveTab(id)}
         style={{
           display: 'block',
           padding: '12px 0',
@@ -269,9 +270,11 @@ export default function AccountDashboard() {
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', paddingBottom: '16px', borderBottom: '1px solid var(--color-lines)' }}>
                         <div>
                            <p className="text-secondary" style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '4px' }}>Status</p>
-                           <p style={{ fontSize: '12px', fontWeight: 500, color: order.status === 'Paid' ? 'var(--color-dark)' : '#d9534f' }}>{order.status}</p>
+                           <p style={{ fontSize: '12px', fontWeight: 500, color: (order.status === 'Pending Payment' || order.status === 'Failed') ? '#d9534f' : 'var(--color-dark)' }}>{order.status}</p>
                         </div>
-                        <button onClick={() => handleReturnAction(order.id)} style={{ padding: '8px 16px', border: '1px solid var(--color-dark)', borderRadius: '0', background: 'transparent', cursor: 'pointer', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.1em', transition: 'all 0.2s', width: 'fit-content' }}>Initiate Return</button>
+                        {order.status === 'Delivered' && (
+                           <button onClick={() => handleReturnAction(order.id)} style={{ padding: '8px 16px', border: '1px solid var(--color-dark)', borderRadius: '0', background: 'transparent', cursor: 'pointer', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.1em', transition: 'all 0.2s', width: 'fit-content' }}>Initiate Return</button>
+                        )}
                       </div>
                       
                       <p style={{ fontSize: '10px', marginBottom: '24px', letterSpacing: '0.05em', color: 'var(--color-text-secondary)' }}>REF: {order.id}</p>

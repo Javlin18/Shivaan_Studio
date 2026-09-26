@@ -32,8 +32,8 @@ export async function POST(req: Request) {
       .digest('hex');
 
     if (expectedSignature === razorpay_signature) {
-      // Signature perfectly valid - Elevate order status
-      await query(`UPDATE orders SET status = ? WHERE id = ?`, ['Paid', internal_order_id]);
+      // Signature perfectly valid - Elevate order status and lock in the external transaction ID
+      await query(`UPDATE orders SET status = ?, razorpay_id = ? WHERE id = ?`, ['Processing', razorpay_payment_id, internal_order_id]);
       
       return NextResponse.json({ success: true, message: "Transaction Cryptographically Secured." });
     } else {

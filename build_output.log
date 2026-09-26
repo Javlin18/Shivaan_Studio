@@ -198,3 +198,1928 @@ Cart DB Write Error: Error: Cannot add or update a child row: a foreign key cons
 }
  POST /api/cart 500 in 37ms (next.js: 1.3ms, proxy.ts: 3ms, application-code: 33ms)
  GET /api/auth/session 200 in 106ms (next.js: 51ms, proxy.ts: 21ms, application-code: 34ms)
+ GET /api/auth/session 200 in 135ms (next.js: 84ms, proxy.ts: 21ms, application-code: 31ms)
+ GET / 200 in 163ms (next.js: 73ms, proxy.ts: 11ms, application-code: 79ms)
+ GET /api/auth/session 200 in 33ms (next.js: 13ms, proxy.ts: 8ms, application-code: 12ms)
+ GET /api/auth/session 200 in 25ms (next.js: 7ms, proxy.ts: 6ms, application-code: 12ms)
+[browser] Image with src "/assets/grid-2.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[browser] Image with src "/assets/grid-1.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+ GET /api/auth/session 200 in 26ms (next.js: 15ms, proxy.ts: 5ms, application-code: 7ms)
+ GET /api/cart 200 in 89ms (next.js: 4ms, proxy.ts: 9ms, application-code: 76ms)
+[MySQL ERROR] Error: Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)
+    at query (src/lib/db.ts:17:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  15 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  16 |   try {
+> 17 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  18 |     return results as any[];
+  19 |   } catch (error) {
+  20 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '2XL', 1)"
+}
+Cart DB Write Error: Error: Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)
+    at query (src/lib/db.ts:17:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  15 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  16 |   try {
+> 17 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  18 |     return results as any[];
+  19 |   } catch (error) {
+  20 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '2XL', 1)"
+}
+ POST /api/cart 500 in 30ms (next.js: 1.2ms, proxy.ts: 5ms, application-code: 23ms)
+ GET /api/auth/session 200 in 61ms (next.js: 22ms, proxy.ts: 3ms, application-code: 35ms)
+ GET /api/auth/session 200 in 20ms (next.js: 6ms, proxy.ts: 2ms, application-code: 12ms)
+ GET /api/auth/session 200 in 146ms (next.js: 36ms, proxy.ts: 87ms, application-code: 23ms)
+ GET /api/auth/session 200 in 16ms (next.js: 5ms, proxy.ts: 4ms, application-code: 7ms)
+ GET /catalog?view=ethnic 200 in 78ms (next.js: 40ms, proxy.ts: 4ms, application-code: 34ms)
+ GET /catalog?category=Sherwani 200 in 38ms (next.js: 8ms, proxy.ts: 7ms, application-code: 24ms)
+ GET /catalog?category=Jodhpuri 200 in 47ms (next.js: 8ms, proxy.ts: 10ms, application-code: 29ms)
+ GET /catalog/architectural-velvet-bandhgala 200 in 585ms (next.js: 525ms, proxy.ts: 6ms, application-code: 54ms)
+[MySQL ERROR] Error: Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)
+    at query (src/lib/db.ts:17:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  15 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  16 |   try {
+> 17 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  18 |     return results as any[];
+  19 |   } catch (error) {
+  20 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '3XL', 1)"
+}
+Cart DB Write Error: Error: Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)
+    at query (src/lib/db.ts:17:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  15 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  16 |   try {
+> 17 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  18 |     return results as any[];
+  19 |   } catch (error) {
+  20 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '3XL', 1)"
+}
+ POST /api/cart 500 in 85ms (next.js: 6ms, proxy.ts: 8ms, application-code: 72ms)
+ GET /checkout 200 in 90ms (next.js: 76ms, proxy.ts: 4ms, application-code: 10ms)
+ GET /api/account/vault 404 in 74ms (next.js: 58ms, proxy.ts: 2ms, application-code: 14ms)
+ GET /api/auth/session 200 in 38ms (next.js: 22ms, proxy.ts: 8ms, application-code: 9ms)
+ GET /api/account/vault 404 in 37ms (next.js: 5ms, proxy.ts: 9ms, application-code: 24ms)
+ GET /api/auth/session 200 in 15ms (next.js: 5ms, proxy.ts: 3ms, application-code: 8ms)
+ GET /account 200 in 59ms (next.js: 37ms, proxy.ts: 7ms, application-code: 15ms)
+ GET /api/account/vault 404 in 17ms (next.js: 2ms, proxy.ts: 5ms, application-code: 10ms)
+ GET /account 200 in 28ms (next.js: 4ms, proxy.ts: 8ms, application-code: 17ms)
+ GET /account 200 in 29ms (next.js: 4ms, proxy.ts: 6ms, application-code: 19ms)
+ GET /account 200 in 29ms (next.js: 6ms, proxy.ts: 6ms, application-code: 18ms)
+ GET /api/account/vault 404 in 21ms (next.js: 4ms, proxy.ts: 6ms, application-code: 11ms)
+ GET /account 200 in 46ms (next.js: 3ms, proxy.ts: 5ms, application-code: 38ms)
+ GET /api/account/vault 404 in 38ms (next.js: 5ms, proxy.ts: 14ms, application-code: 20ms)
+ GET /api/auth/session 200 in 43ms (next.js: 20ms, proxy.ts: 5ms, application-code: 17ms)
+ GET /api/auth/session 200 in 20ms (next.js: 6ms, proxy.ts: 3ms, application-code: 11ms)
+ GET /api/cart 200 in 29ms (next.js: 8ms, proxy.ts: 8ms, application-code: 14ms)
+ GET /api/auth/session 200 in 24ms (next.js: 11ms, proxy.ts: 3ms, application-code: 9ms)
+[MySQL ERROR] Error: Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)
+    at query (src/lib/db.ts:17:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  15 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  16 |   try {
+> 17 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  18 |     return results as any[];
+  19 |   } catch (error) {
+  20 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '2XL', 1)"
+}
+Cart DB Write Error: Error: Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)
+    at query (src/lib/db.ts:17:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  15 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  16 |   try {
+> 17 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  18 |     return results as any[];
+  19 |   } catch (error) {
+  20 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '2XL', 1)"
+}
+ POST /api/cart 500 in 39ms (next.js: 4ms, proxy.ts: 9ms, application-code: 26ms)
+[MySQL ERROR] Error: Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)
+    at query (src/lib/db.ts:17:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  15 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  16 |   try {
+> 17 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  18 |     return results as any[];
+  19 |   } catch (error) {
+  20 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '3XL', 1)"
+}
+Cart DB Write Error: Error: Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)
+    at query (src/lib/db.ts:17:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  15 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  16 |   try {
+> 17 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  18 |     return results as any[];
+  19 |   } catch (error) {
+  20 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '3XL', 1)"
+}
+ POST /api/cart 500 in 30ms (next.js: 6ms, proxy.ts: 3ms, application-code: 21ms)
+ GET /account 200 in 16ms (next.js: 5ms, proxy.ts: 5ms, application-code: 6ms)
+ GET /account 200 in 38ms (next.js: 3ms, proxy.ts: 3ms, application-code: 32ms)
+ GET /api/account/vault 404 in 26ms (next.js: 3ms, proxy.ts: 5ms, application-code: 18ms)
+ GET /api/auth/session 200 in 26ms (next.js: 12ms, proxy.ts: 2ms, application-code: 13ms)
+ GET /api/auth/session 200 in 16ms (next.js: 5ms, proxy.ts: 2ms, application-code: 8ms)
+ GET /api/cart 200 in 18ms (next.js: 1.4ms, proxy.ts: 5ms, application-code: 11ms)
+ GET /api/auth/session 200 in 16ms (next.js: 6ms, proxy.ts: 3ms, application-code: 7ms)
+[MySQL ERROR] Error: Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)
+    at query (src/lib/db.ts:17:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  15 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  16 |   try {
+> 17 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  18 |     return results as any[];
+  19 |   } catch (error) {
+  20 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '2XL', 1)"
+}
+Cart DB Write Error: Error: Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)
+    at query (src/lib/db.ts:17:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  15 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  16 |   try {
+> 17 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  18 |     return results as any[];
+  19 |   } catch (error) {
+  20 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '2XL', 1)"
+}
+ POST /api/cart 500 in 22ms (next.js: 3ms, proxy.ts: 7ms, application-code: 11ms)
+[MySQL ERROR] Error: Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)
+    at query (src/lib/db.ts:17:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  15 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  16 |   try {
+> 17 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  18 |     return results as any[];
+  19 |   } catch (error) {
+  20 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '3XL', 1)"
+}
+Cart DB Write Error: Error: Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)
+    at query (src/lib/db.ts:17:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  15 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  16 |   try {
+> 17 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  18 |     return results as any[];
+  19 |   } catch (error) {
+  20 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '3XL', 1)"
+}
+ POST /api/cart 500 in 13ms (next.js: 1.2ms, proxy.ts: 2.0ms, application-code: 9ms)
+ GET /api/auth/csrf 200 in 21ms (next.js: 9ms, proxy.ts: 4ms, application-code: 8ms)
+ POST /api/auth/signout 200 in 17ms (next.js: 4ms, proxy.ts: 3ms, application-code: 10ms)
+ GET /api/auth/session 200 in 14ms (next.js: 4ms, proxy.ts: 3ms, application-code: 7ms)
+ GET / 200 in 37ms (next.js: 4ms, proxy.ts: 2ms, application-code: 31ms)
+[browser] Image with src "/assets/grid-2.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+ GET /api/auth/session 200 in 20ms (next.js: 7ms, proxy.ts: 3ms, application-code: 10ms)
+[browser] Image with src "/assets/grid-1.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+ GET /api/auth/session 200 in 12ms (next.js: 5ms, proxy.ts: 3ms, application-code: 4ms)
+ GET /api/auth/session 200 in 10ms (next.js: 2ms, proxy.ts: 1.9ms, application-code: 6ms)
+ GET /login 200 in 58ms (next.js: 37ms, proxy.ts: 4ms, application-code: 18ms)
+[browser] Image with src "/assets/menswear-tuxedo.jpg" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+ GET /api/auth/providers 200 in 20ms (next.js: 10ms, proxy.ts: 4ms, application-code: 6ms)
+ GET /api/auth/csrf 200 in 12ms (next.js: 4ms, proxy.ts: 2ms, application-code: 6ms)
+ POST /api/auth/signin/google 200 in 278ms (next.js: 3ms, proxy.ts: 2ms, application-code: 273ms)
+ GET /api/auth/callback/google?state=aQHaldrn1Y4xg4t0Th-5dof2WUiljjCHb08Lf8qVFx8&iss=https%3A%2F%2Faccounts.google.com&code=4%2F0AXlqoi75Cyv-jLPJiGRVLpP-EfRRDFtqog5l6v1Bj_Jsp6kHkxt49pFy5fxwQ6i_u6DUiA&scope=email+profile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.profile+openid&authuser=0&prompt=none 302 in 561ms (next.js: 10ms, proxy.ts: 4ms, application-code: 547ms)
+ GET / 200 in 30ms (next.js: 1.3ms, proxy.ts: 1.7ms, application-code: 27ms)
+ GET /api/auth/session 200 in 25ms (next.js: 7ms, proxy.ts: 3ms, application-code: 15ms)
+[browser] Image with src "/assets/grid-2.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[browser] Image with src "/assets/grid-1.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+ GET /api/auth/session 200 in 20ms (next.js: 4ms, proxy.ts: 4ms, application-code: 12ms)
+ GET /api/cart 200 in 24ms (next.js: 4ms, proxy.ts: 6ms, application-code: 13ms)
+ GET /api/auth/session 200 in 20ms (next.js: 12ms, proxy.ts: 2ms, application-code: 6ms)
+ POST /api/cart 200 in 31ms (next.js: 3ms, proxy.ts: 5ms, application-code: 24ms)
+ GET /api/cart 200 in 46ms (next.js: 4ms, proxy.ts: 4ms, application-code: 38ms)
+ GET /account 200 in 36ms (next.js: 8ms, proxy.ts: 6ms, application-code: 22ms)
+ GET /api/account/vault 200 in 34ms (next.js: 2ms, proxy.ts: 7ms, application-code: 25ms)
+ GET /api/auth/session 200 in 65ms (next.js: 23ms, proxy.ts: 30ms, application-code: 12ms)
+ GET /api/account/vault 200 in 65ms (next.js: 7ms, proxy.ts: 18ms, application-code: 40ms)
+ GET /api/auth/session 200 in 24ms (next.js: 11ms, proxy.ts: 5ms, application-code: 7ms)
+ GET /api/auth/session 200 in 55ms (next.js: 37ms, proxy.ts: 11ms, application-code: 7ms)
+ GET /api/account/vault 200 in 69ms (next.js: 12ms, proxy.ts: 16ms, application-code: 40ms)
+ GET /api/auth/session 200 in 19ms (next.js: 4ms, proxy.ts: 5ms, application-code: 10ms)
+ GET /api/auth/session 200 in 100ms (next.js: 78ms, proxy.ts: 4ms, application-code: 17ms)
+ GET /api/account/vault 200 in 115ms (next.js: 40ms, proxy.ts: 9ms, application-code: 66ms)
+ GET /api/auth/session 200 in 23ms (next.js: 10ms, proxy.ts: 5ms, application-code: 8ms)
+ GET /api/auth/session 200 in 91ms (next.js: 19ms, proxy.ts: 47ms, application-code: 25ms)
+ GET /api/account/vault 200 in 94ms (next.js: 34ms, proxy.ts: 20ms, application-code: 40ms)
+ GET /api/auth/session 200 in 24ms (next.js: 8ms, proxy.ts: 4ms, application-code: 12ms)
+ GET /api/auth/session 200 in 87ms (next.js: 53ms, proxy.ts: 19ms, application-code: 15ms)
+ GET /api/account/vault 200 in 90ms (next.js: 16ms, proxy.ts: 34ms, application-code: 40ms)
+ GET /api/auth/session 200 in 13ms (next.js: 4ms, proxy.ts: 2ms, application-code: 7ms)
+✓ Compiled in 436ms
+ GET /account 200 in 54ms (next.js: 15ms, proxy.ts: 12ms, application-code: 27ms)
+ GET /admin-login?callbackUrl=http%3A%2F%2Flocalhost%3A3000%2Fadmin 200 in 44ms (next.js: 19ms, proxy.ts: 6ms, application-code: 19ms)
+ GET /api/auth/session 200 in 135ms (next.js: 78ms, proxy.ts: 24ms, application-code: 33ms)
+ GET /api/auth/session 200 in 22ms (next.js: 13ms, proxy.ts: 2ms, application-code: 7ms)
+ GET /api/account/vault 200 in 203ms (next.js: 17ms, proxy.ts: 43ms, application-code: 143ms)
+ GET /api/auth/session 200 in 21ms (next.js: 8ms, proxy.ts: 5ms, application-code: 8ms)
+ GET /api/auth/session 200 in 15ms (next.js: 3ms, proxy.ts: 3ms, application-code: 9ms)
+ GET /api/auth/session 200 in 22ms (next.js: 9ms, proxy.ts: 5ms, application-code: 7ms)
+ GET /api/auth/session 200 in 19ms (next.js: 6ms, proxy.ts: 4ms, application-code: 8ms)
+ GET /api/auth/session 200 in 32ms (next.js: 17ms, proxy.ts: 8ms, application-code: 7ms)
+ GET /api/account/vault 200 in 38ms (next.js: 4ms, proxy.ts: 9ms, application-code: 25ms)
+ GET /api/auth/session 200 in 16ms (next.js: 6ms, proxy.ts: 4ms, application-code: 6ms)
+ GET /api/auth/session 200 in 27ms (next.js: 16ms, proxy.ts: 4ms, application-code: 7ms)
+ GET /api/account/vault 200 in 30ms (next.js: 5ms, proxy.ts: 8ms, application-code: 17ms)
+ GET /api/auth/session 200 in 15ms (next.js: 4ms, proxy.ts: 4ms, application-code: 8ms)
+ GET /api/auth/session 200 in 162ms (next.js: 87ms, proxy.ts: 14ms, application-code: 61ms)
+ GET /api/auth/session 200 in 20ms (next.js: 8ms, proxy.ts: 1.4ms, application-code: 10ms)
+ GET /api/account/vault 200 in 229ms (next.js: 11ms, proxy.ts: 36ms, application-code: 181ms)
+ GET / 200 in 34ms (next.js: 6ms, proxy.ts: 6ms, application-code: 21ms)
+ GET /api/auth/session 200 in 20ms (next.js: 11ms, proxy.ts: 3ms, application-code: 6ms)
+ GET /api/auth/session 200 in 11ms (next.js: 3ms, proxy.ts: 1.3ms, application-code: 7ms)
+ GET /api/auth/session 200 in 327ms (next.js: 121ms, proxy.ts: 73ms, application-code: 133ms)
+ GET /api/auth/session 200 in 28ms (next.js: 11ms, proxy.ts: 4ms, application-code: 13ms)
+ GET /api/auth/session 200 in 52ms (next.js: 22ms, proxy.ts: 11ms, application-code: 19ms)
+ GET /api/auth/session 200 in 61ms (next.js: 19ms, proxy.ts: 9ms, application-code: 32ms)
+✓ Compiled in 2.6s
+ GET / 200 in 167ms (next.js: 39ms, proxy.ts: 18ms, application-code: 110ms)
+ GET /admin-login?callbackUrl=http%3A%2F%2Flocalhost%3A3000%2Fadmin 200 in 165ms (next.js: 70ms, proxy.ts: 15ms, application-code: 80ms)
+✓ Compiled in 789ms
+ GET / 200 in 89ms (next.js: 23ms, proxy.ts: 12ms, application-code: 54ms)
+ GET /admin-login?callbackUrl=http%3A%2F%2Flocalhost%3A3000%2Fadmin 200 in 103ms (next.js: 52ms, proxy.ts: 27ms, application-code: 24ms)
+ GET /api/auth/session 200 in 179ms (next.js: 106ms, proxy.ts: 27ms, application-code: 46ms)
+ GET /api/auth/session 200 in 19ms (next.js: 9ms, proxy.ts: 1.8ms, application-code: 8ms)
+ GET /api/auth/session 200 in 47ms (next.js: 27ms, proxy.ts: 5ms, application-code: 15ms)
+ GET /api/auth/session 200 in 31ms (next.js: 10ms, proxy.ts: 8ms, application-code: 13ms)
+✓ Compiled in 336ms
+ GET /admin-login?callbackUrl=http%3A%2F%2Flocalhost%3A3000%2Fadmin 200 in 76ms (next.js: 13ms, proxy.ts: 13ms, application-code: 50ms)
+ GET / 200 in 93ms (next.js: 19ms, proxy.ts: 5ms, application-code: 69ms)
+✓ Compiled in 688ms
+ GET /admin-login?callbackUrl=http%3A%2F%2Flocalhost%3A3000%2Fadmin 200 in 69ms (next.js: 15ms, proxy.ts: 13ms, application-code: 41ms)
+ GET / 200 in 66ms (next.js: 32ms, proxy.ts: 9ms, application-code: 25ms)
+ GET / 200 in 98ms (next.js: 12ms, proxy.ts: 9ms, application-code: 77ms)
+ GET /api/auth/session 200 in 31ms (next.js: 16ms, proxy.ts: 5ms, application-code: 10ms)
+ GET /api/auth/session 200 in 12ms (next.js: 3ms, proxy.ts: 3ms, application-code: 6ms)
+[browser] Image with src "/assets/grid-1.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[browser] Image with src "/assets/grid-2.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+ GET /api/auth/session 200 in 545ms (next.js: 106ms, proxy.ts: 149ms, application-code: 290ms)
+ GET /api/auth/session 200 in 119ms (next.js: 39ms, proxy.ts: 14ms, application-code: 65ms)
+ GET /api/auth/session 200 in 75ms (next.js: 32ms, proxy.ts: 17ms, application-code: 26ms)
+ GET /api/auth/session 200 in 115ms (next.js: 68ms, proxy.ts: 11ms, application-code: 36ms)
+ GET /api/auth/session 200 in 240ms (next.js: 112ms, proxy.ts: 31ms, application-code: 97ms)
+ GET /api/auth/session 200 in 47ms (next.js: 18ms, proxy.ts: 6ms, application-code: 23ms)
+ GET /account 200 in 121ms (next.js: 70ms, proxy.ts: 22ms, application-code: 29ms)
+ GET /api/account/vault 200 in 167ms (next.js: 60ms, proxy.ts: 6ms, application-code: 102ms)
+ GET /api/auth/session 200 in 164ms (next.js: 77ms, proxy.ts: 22ms, application-code: 65ms)
+ GET /api/account/vault 200 in 217ms (next.js: 17ms, proxy.ts: 35ms, application-code: 165ms)
+ GET /api/auth/session 200 in 50ms (next.js: 15ms, proxy.ts: 19ms, application-code: 16ms)
+ GET / 200 in 39ms (next.js: 9ms, proxy.ts: 8ms, application-code: 21ms)
+ GET /api/auth/session 200 in 64ms (next.js: 43ms, proxy.ts: 8ms, application-code: 13ms)
+ GET /api/auth/session 200 in 28ms (next.js: 11ms, proxy.ts: 3ms, application-code: 14ms)
+ GET /api/auth/session 200 in 64ms (next.js: 36ms, proxy.ts: 16ms, application-code: 12ms)
+ GET /api/auth/session 200 in 33ms (next.js: 10ms, proxy.ts: 9ms, application-code: 14ms)
+ GET /catalog?category=Best+Men 200 in 130ms (next.js: 81ms, proxy.ts: 11ms, application-code: 38ms)
+ GET / 200 in 43ms (next.js: 13ms, proxy.ts: 9ms, application-code: 21ms)
+ GET /api/auth/session 200 in 114ms (next.js: 41ms, proxy.ts: 24ms, application-code: 49ms)
+ GET /api/auth/session 200 in 17ms (next.js: 2ms, proxy.ts: 2.0ms, application-code: 13ms)
+✓ Compiled in 282ms
+ GET / 200 in 159ms (next.js: 51ms, proxy.ts: 8ms, application-code: 100ms)
+ GET /admin-login?callbackUrl=http%3A%2F%2Flocalhost%3A3000%2Fadmin 200 in 165ms (next.js: 31ms, proxy.ts: 8ms, application-code: 127ms)
+ GET /api/auth/session 200 in 111ms (next.js: 34ms, proxy.ts: 37ms, application-code: 40ms)
+ GET /api/auth/session 200 in 16ms (next.js: 6ms, proxy.ts: 3ms, application-code: 7ms)
+ GET /api/auth/session 200 in 19ms (next.js: 9ms, proxy.ts: 3ms, application-code: 7ms)
+ GET /api/auth/session 200 in 11ms (next.js: 4ms, proxy.ts: 2ms, application-code: 5ms)
+ GET /api/auth/session 200 in 21ms (next.js: 8ms, proxy.ts: 5ms, application-code: 8ms)
+ GET /api/auth/session 200 in 11ms (next.js: 3ms, proxy.ts: 1.7ms, application-code: 6ms)
+ GET /api/auth/session 200 in 23ms (next.js: 9ms, proxy.ts: 6ms, application-code: 8ms)
+ GET /api/auth/session 200 in 11ms (next.js: 3ms, proxy.ts: 1.6ms, application-code: 7ms)
+ GET /api/auth/session 200 in 21ms (next.js: 9ms, proxy.ts: 5ms, application-code: 7ms)
+ GET /api/auth/session 200 in 10ms (next.js: 3ms, proxy.ts: 1.8ms, application-code: 6ms)
+ GET /api/auth/session 200 in 20ms (next.js: 8ms, proxy.ts: 5ms, application-code: 7ms)
+ GET /api/auth/session 200 in 12ms (next.js: 4ms, proxy.ts: 1.7ms, application-code: 7ms)
+ GET /api/auth/session 200 in 190ms (next.js: 91ms, proxy.ts: 29ms, application-code: 70ms)
+ GET /api/auth/session 200 in 20ms (next.js: 11ms, proxy.ts: 3ms, application-code: 6ms)
+✓ Compiled in 1021ms
+ GET /admin-login?callbackUrl=http%3A%2F%2Flocalhost%3A3000%2Fadmin 200 in 67ms (next.js: 34ms, proxy.ts: 16ms, application-code: 16ms)
+ GET / 200 in 59ms (next.js: 16ms, proxy.ts: 7ms, application-code: 36ms)
+ GET /api/auth/session 200 in 295ms (next.js: 205ms, proxy.ts: 27ms, application-code: 64ms)
+ GET /api/auth/session 200 in 34ms (next.js: 17ms, proxy.ts: 6ms, application-code: 11ms)
+ GET /api/auth/session 200 in 111ms (next.js: 42ms, proxy.ts: 16ms, application-code: 53ms)
+ GET /api/auth/session 200 in 17ms (next.js: 5ms, proxy.ts: 4ms, application-code: 8ms)
+ GET /api/auth/session 200 in 89ms (next.js: 29ms, proxy.ts: 13ms, application-code: 47ms)
+ GET /api/auth/session 200 in 17ms (next.js: 6ms, proxy.ts: 3ms, application-code: 9ms)
+ GET /api/auth/session 200 in 63ms (next.js: 30ms, proxy.ts: 16ms, application-code: 16ms)
+ GET /api/auth/session 200 in 50ms (next.js: 30ms, proxy.ts: 5ms, application-code: 15ms)
+ GET / 200 in 240ms (next.js: 165ms, proxy.ts: 19ms, application-code: 55ms)
+[browser] Image with src "/assets/grid-2.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[browser] Image with src "/assets/grid-1.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+ GET /api/auth/session 200 in 39ms (next.js: 11ms, proxy.ts: 11ms, application-code: 17ms)
+[browser] Image with src "/assets/grid-2.png" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+ GET /api/auth/session 200 in 22ms (next.js: 9ms, proxy.ts: 3ms, application-code: 10ms)
+ GET /api/auth/session 200 in 19ms (next.js: 6ms, proxy.ts: 3ms, application-code: 10ms)
+ GET /api/cart 200 in 98ms (next.js: 27ms, proxy.ts: 8ms, application-code: 64ms)
+ GET /api/auth/session 200 in 21ms (next.js: 7ms, proxy.ts: 6ms, application-code: 8ms)
+ GET /api/auth/session 200 in 10ms (next.js: 2.0ms, proxy.ts: 1.6ms, application-code: 6ms)
+ GET /api/auth/session 200 in 100ms (next.js: 34ms, proxy.ts: 29ms, application-code: 38ms)
+ GET /api/auth/session 200 in 11ms (next.js: 3ms, proxy.ts: 1.6ms, application-code: 7ms)
+ GET /api/auth/session 200 in 111ms (next.js: 29ms, proxy.ts: 23ms, application-code: 59ms)
+ GET /api/auth/session 200 in 13ms (next.js: 4ms, proxy.ts: 1.6ms, application-code: 7ms)
+ GET /api/auth/session 200 in 51ms (next.js: 21ms, proxy.ts: 11ms, application-code: 19ms)
+ GET /api/auth/session 200 in 24ms (next.js: 8ms, proxy.ts: 5ms, application-code: 11ms)
+✓ Compiled in 700ms
+ GET /admin-login?callbackUrl=http%3A%2F%2Flocalhost%3A3000%2Fadmin 200 in 97ms (next.js: 24ms, proxy.ts: 22ms, application-code: 51ms)
+ GET / 200 in 95ms (next.js: 50ms, proxy.ts: 21ms, application-code: 24ms)
+ GET / 200 in 114ms (next.js: 23ms, proxy.ts: 18ms, application-code: 73ms)
+ GET /api/auth/session 200 in 150ms (next.js: 21ms, proxy.ts: 60ms, application-code: 69ms)
+ GET /api/auth/session 200 in 235ms (next.js: 75ms, proxy.ts: 67ms, application-code: 93ms)
+ GET /api/auth/session 200 in 108ms (next.js: 35ms, proxy.ts: 16ms, application-code: 57ms)
+ GET /api/auth/session 200 in 12ms (next.js: 3ms, proxy.ts: 3ms, application-code: 7ms)
+ GET /api/auth/session 200 in 28ms (next.js: 10ms, proxy.ts: 7ms, application-code: 11ms)
+ GET /api/auth/session 200 in 52ms (next.js: 25ms, proxy.ts: 10ms, application-code: 17ms)
+ GET /api/auth/session 200 in 28ms (next.js: 11ms, proxy.ts: 7ms, application-code: 10ms)
+ GET /api/auth/session 200 in 29ms (next.js: 9ms, proxy.ts: 4ms, application-code: 17ms)
+ GET /api/auth/session 200 in 31ms (next.js: 16ms, proxy.ts: 2ms, application-code: 13ms)
+ GET /api/auth/session 200 in 15ms (next.js: 6ms, proxy.ts: 3ms, application-code: 6ms)
+ GET /api/auth/session 200 in 653ms (next.js: 86ms, proxy.ts: 173ms, application-code: 393ms)
+ GET /api/auth/session 200 in 16ms (next.js: 7ms, proxy.ts: 2ms, application-code: 7ms)
+ GET /api/auth/session 200 in 187ms (next.js: 44ms, proxy.ts: 41ms, application-code: 102ms)
+ GET /api/auth/session 200 in 65ms (next.js: 23ms, proxy.ts: 23ms, application-code: 20ms)
+ GET /api/auth/session 200 in 152ms (next.js: 42ms, proxy.ts: 23ms, application-code: 87ms)
+ GET /api/auth/session 200 in 32ms (next.js: 7ms, proxy.ts: 12ms, application-code: 13ms)
+ GET / 200 in 121ms (next.js: 12ms, proxy.ts: 19ms, application-code: 91ms)
+ GET /api/auth/session 200 in 21ms (next.js: 6ms, proxy.ts: 6ms, application-code: 9ms)
+ GET /api/auth/session 200 in 18ms (next.js: 9ms, proxy.ts: 3ms, application-code: 6ms)
+ GET /api/auth/session 200 in 24ms (next.js: 13ms, proxy.ts: 3ms, application-code: 7ms)
+ GET /api/cart 200 in 86ms (next.js: 8ms, proxy.ts: 10ms, application-code: 68ms)
+ GET /catalog 200 in 138ms (next.js: 109ms, proxy.ts: 6ms, application-code: 23ms)
+[browser] Image with src "/assets/grid-2.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[browser] Image with src "/assets/grid-1.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+✓ Compiled in 508ms
+ GET / 200 in 133ms (next.js: 26ms, proxy.ts: 20ms, application-code: 87ms)
+ GET / 200 in 143ms (next.js: 53ms, proxy.ts: 47ms, application-code: 43ms)
+ GET /admin-login?callbackUrl=http%3A%2F%2Flocalhost%3A3000%2Fadmin 200 in 143ms (next.js: 66ms, proxy.ts: 31ms, application-code: 46ms)
+[browser] Image with src "/assets/grid-1.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[browser] Image with src "/assets/grid-2.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+ GET /api/auth/session 200 in 230ms (next.js: 134ms, proxy.ts: 45ms, application-code: 51ms)
+ GET /api/auth/session 200 in 16ms (next.js: 6ms, proxy.ts: 3ms, application-code: 7ms)
+ GET / 200 in 57ms (next.js: 6ms, proxy.ts: 8ms, application-code: 43ms)
+ GET / 200 in 52ms (next.js: 23ms, proxy.ts: 3ms, application-code: 27ms)
+ GET /admin-login?callbackUrl=http%3A%2F%2Flocalhost%3A3000%2Fadmin 200 in 54ms (next.js: 30ms, proxy.ts: 4ms, application-code: 20ms)
+ GET /api/auth/session 200 in 77ms (next.js: 30ms, proxy.ts: 29ms, application-code: 18ms)
+ GET /api/auth/session 200 in 13ms (next.js: 4ms, proxy.ts: 2ms, application-code: 6ms)
+ GET /account 200 in 62ms (next.js: 39ms, proxy.ts: 6ms, application-code: 16ms)
+ GET /api/account/vault 200 in 124ms (next.js: 42ms, proxy.ts: 3ms, application-code: 78ms)
+ GET /account 200 in 34ms (next.js: 5ms, proxy.ts: 6ms, application-code: 22ms)
+ GET /api/auth/session 200 in 19ms (next.js: 6ms, proxy.ts: 5ms, application-code: 8ms)
+ GET /api/auth/session 200 in 11ms (next.js: 3ms, proxy.ts: 1.3ms, application-code: 7ms)
+ GET /api/auth/session 200 in 158ms (next.js: 55ms, proxy.ts: 31ms, application-code: 71ms)
+ GET /api/auth/session 200 in 21ms (next.js: 7ms, proxy.ts: 3ms, application-code: 10ms)
+ GET /api/auth/session 200 in 104ms (next.js: 59ms, proxy.ts: 33ms, application-code: 12ms)
+ GET /api/auth/session 200 in 16ms (next.js: 4ms, proxy.ts: 1.8ms, application-code: 11ms)
+ GET /api/account/vault 200 in 176ms (next.js: 22ms, proxy.ts: 42ms, application-code: 112ms)
+ GET /api/auth/session 200 in 23ms (next.js: 9ms, proxy.ts: 5ms, application-code: 9ms)
+ GET /api/auth/session 200 in 12ms (next.js: 4ms, proxy.ts: 2ms, application-code: 6ms)
+ GET /api/auth/session 200 in 48ms (next.js: 16ms, proxy.ts: 8ms, application-code: 23ms)
+ GET /api/auth/session 200 in 28ms (next.js: 9ms, proxy.ts: 3ms, application-code: 16ms)
+ GET /api/auth/providers 200 in 21ms (next.js: 8ms, proxy.ts: 5ms, application-code: 8ms)
+ GET /api/auth/csrf 200 in 11ms (next.js: 4ms, proxy.ts: 1.3ms, application-code: 6ms)
+ POST /api/auth/callback/admin-login 200 in 11ms (next.js: 1.9ms, proxy.ts: 2.0ms, application-code: 7ms)
+ GET /api/auth/session 200 in 8ms (next.js: 1.9ms, proxy.ts: 1.4ms, application-code: 4ms)
+ GET /admin 200 in 83ms (next.js: 67ms, proxy.ts: 3ms, application-code: 13ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+ GET /admin/orders 200 in 59ms (next.js: 21ms, proxy.ts: 6ms, application-code: 31ms)
+ GET /admin/products 200 in 63ms (next.js: 14ms, proxy.ts: 7ms, application-code: 42ms)
+ GET /admin/customers 200 in 122ms (next.js: 46ms, proxy.ts: 14ms, application-code: 63ms)
+ GET /api/auth/session 200 in 180ms (next.js: 78ms, proxy.ts: 24ms, application-code: 78ms)
+ GET /api/auth/session 200 in 49ms (next.js: 21ms, proxy.ts: 9ms, application-code: 19ms)
+ GET /admin/orders 200 in 81ms (next.js: 33ms, proxy.ts: 18ms, application-code: 30ms)
+ GET /api/auth/session 200 in 76ms (next.js: 20ms, proxy.ts: 32ms, application-code: 25ms)
+ GET /api/auth/session 200 in 10ms (next.js: 3ms, proxy.ts: 1.6ms, application-code: 6ms)
+ GET /admin/shop 404 in 91ms (next.js: 52ms, proxy.ts: 16ms, application-code: 23ms)
+ GET /admin/shop 404 in 41ms (next.js: 4ms, proxy.ts: 3ms, application-code: 34ms)
+ GET /api/auth/session 200 in 20ms (next.js: 6ms, proxy.ts: 4ms, application-code: 9ms)
+ GET /api/auth/session 200 in 21ms (next.js: 10ms, proxy.ts: 2ms, application-code: 9ms)
+ GET /api/cart 200 in 23ms (next.js: 4ms, proxy.ts: 4ms, application-code: 15ms)
+ GET /api/auth/session 200 in 17ms (next.js: 5ms, proxy.ts: 3ms, application-code: 9ms)
+[MySQL ERROR] Error: Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)
+    at query (src/lib/db.ts:17:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  15 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  16 |   try {
+> 17 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  18 |     return results as any[];
+  19 |   } catch (error) {
+  20 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '2XL', 1)"
+}
+Cart DB Write Error: Error: Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)
+    at query (src/lib/db.ts:17:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  15 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  16 |   try {
+> 17 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  18 |     return results as any[];
+  19 |   } catch (error) {
+  20 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '2XL', 1)"
+}
+ POST /api/cart 500 in 37ms (next.js: 6ms, proxy.ts: 3ms, application-code: 28ms)
+[MySQL ERROR] Error: Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)
+    at query (src/lib/db.ts:17:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  15 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  16 |   try {
+> 17 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  18 |     return results as any[];
+  19 |   } catch (error) {
+  20 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '3XL', 1)"
+}
+Cart DB Write Error: Error: Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)
+    at query (src/lib/db.ts:17:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  15 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  16 |   try {
+> 17 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  18 |     return results as any[];
+  19 |   } catch (error) {
+  20 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '3XL', 1)"
+}
+ POST /api/cart 500 in 13ms (next.js: 1.2ms, proxy.ts: 2ms, application-code: 10ms)
+ GET /api/auth/session 200 in 27ms (next.js: 15ms, proxy.ts: 4ms, application-code: 8ms)
+ GET /api/auth/session 200 in 15ms (next.js: 4ms, proxy.ts: 4ms, application-code: 8ms)
+ GET /api/auth/session 200 in 12ms (next.js: 3ms, proxy.ts: 1.9ms, application-code: 7ms)
+ GET /admin/pos 404 in 16ms (next.js: 3ms, proxy.ts: 3ms, application-code: 9ms)
+ GET /admin/pos 404 in 27ms (next.js: 2ms, proxy.ts: 2ms, application-code: 22ms)
+ GET /api/auth/session 200 in 13ms (next.js: 5ms, proxy.ts: 1.7ms, application-code: 6ms)
+ GET /api/auth/session 200 in 21ms (next.js: 8ms, proxy.ts: 2ms, application-code: 10ms)
+ GET /api/cart 200 in 21ms (next.js: 3ms, proxy.ts: 2ms, application-code: 16ms)
+ GET /api/auth/session 200 in 11ms (next.js: 3ms, proxy.ts: 1.5ms, application-code: 6ms)
+[MySQL ERROR] Error: Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)
+    at query (src/lib/db.ts:17:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  15 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  16 |   try {
+> 17 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  18 |     return results as any[];
+  19 |   } catch (error) {
+  20 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '2XL', 1)"
+}
+Cart DB Write Error: Error: Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)
+    at query (src/lib/db.ts:17:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  15 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  16 |   try {
+> 17 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  18 |     return results as any[];
+  19 |   } catch (error) {
+  20 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '2XL', 1)"
+}
+ POST /api/cart 500 in 16ms (next.js: 1.9ms, proxy.ts: 4ms, application-code: 10ms)
+[MySQL ERROR] Error: Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)
+    at query (src/lib/db.ts:17:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  15 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  16 |   try {
+> 17 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  18 |     return results as any[];
+  19 |   } catch (error) {
+  20 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '3XL', 1)"
+}
+Cart DB Write Error: Error: Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)
+    at query (src/lib/db.ts:17:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  15 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  16 |   try {
+> 17 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  18 |     return results as any[];
+  19 |   } catch (error) {
+  20 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '3XL', 1)"
+}
+ POST /api/cart 500 in 13ms (next.js: 1.9ms, proxy.ts: 1.9ms, application-code: 9ms)
+ GET /api/auth/session 200 in 22ms (next.js: 8ms, proxy.ts: 7ms, application-code: 7ms)
+ GET /api/auth/session 200 in 12ms (next.js: 3ms, proxy.ts: 2.0ms, application-code: 7ms)
+ GET /api/auth/session 200 in 12ms (next.js: 3ms, proxy.ts: 1.9ms, application-code: 7ms)
+ GET / 200 in 33ms (next.js: 6ms, proxy.ts: 6ms, application-code: 21ms)
+[browser] Image with src "/assets/grid-2.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[browser] Image with src "/assets/grid-1.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+ GET /api/auth/session 200 in 85ms (next.js: 23ms, proxy.ts: 23ms, application-code: 40ms)
+ GET /api/auth/session 200 in 12ms (next.js: 5ms, proxy.ts: 1.7ms, application-code: 5ms)
+ GET / 200 in 152ms (next.js: 31ms, proxy.ts: 8ms, application-code: 113ms)
+ GET /account 200 in 153ms (next.js: 52ms, proxy.ts: 29ms, application-code: 73ms)
+ GET /admin/orders 200 in 506ms (next.js: 80ms, proxy.ts: 29ms, application-code: 397ms)
+ GET / 200 in 110ms (next.js: 15ms, proxy.ts: 5ms, application-code: 89ms)
+ GET /account 200 in 111ms (next.js: 29ms, proxy.ts: 14ms, application-code: 68ms)
+ GET /admin/orders 200 in 518ms (next.js: 54ms, proxy.ts: 14ms, application-code: 450ms)
+ GET /api/auth/session 200 in 129ms (next.js: 51ms, proxy.ts: 8ms, application-code: 69ms)
+ GET /api/auth/session 200 in 25ms (next.js: 13ms, proxy.ts: 4ms, application-code: 8ms)
+ GET /admin/customers 200 in 434ms (next.js: 19ms, proxy.ts: 4ms, application-code: 411ms)
+ GET /api/auth/session 200 in 120ms (next.js: 54ms, proxy.ts: 20ms, application-code: 46ms)
+ GET /api/auth/session 200 in 12ms (next.js: 4ms, proxy.ts: 1.9ms, application-code: 7ms)
+ GET /admin/finances 404 in 85ms (next.js: 60ms, proxy.ts: 8ms, application-code: 17ms)
+ GET /admin/finances 404 in 38ms (next.js: 4ms, proxy.ts: 2ms, application-code: 32ms)
+ GET /api/auth/session 200 in 18ms (next.js: 8ms, proxy.ts: 1.7ms, application-code: 8ms)
+ GET /api/auth/session 200 in 19ms (next.js: 7ms, proxy.ts: 5ms, application-code: 7ms)
+ GET /api/auth/session 200 in 21ms (next.js: 6ms, proxy.ts: 10ms, application-code: 6ms)
+ GET /api/cart 200 in 403ms (next.js: 21ms, proxy.ts: 5ms, application-code: 377ms)
+[MySQL ERROR] Error: Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)
+    at query (src/lib/db.ts:19:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  17 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  18 |   try {
+> 19 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  20 |     return results as any[];
+  21 |   } catch (error) {
+  22 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '2XL', 1)"
+}
+Cart DB Write Error: Error: Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)
+    at query (src/lib/db.ts:19:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  17 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  18 |   try {
+> 19 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  20 |     return results as any[];
+  21 |   } catch (error) {
+  22 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '2XL', 1)"
+}
+ POST /api/cart 500 in 162ms (next.js: 2ms, proxy.ts: 6ms, application-code: 154ms)
+[MySQL ERROR] Error: Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)
+    at query (src/lib/db.ts:19:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  17 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  18 |   try {
+> 19 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  20 |     return results as any[];
+  21 |   } catch (error) {
+  22 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '3XL', 1)"
+}
+Cart DB Write Error: Error: Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)
+    at query (src/lib/db.ts:19:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  17 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  18 |   try {
+> 19 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  20 |     return results as any[];
+  21 |   } catch (error) {
+  22 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '3XL', 1)"
+}
+ POST /api/cart 500 in 160ms (next.js: 1.5ms, proxy.ts: 3ms, application-code: 156ms)
+ GET /api/auth/session 200 in 17ms (next.js: 9ms, proxy.ts: 3ms, application-code: 6ms)
+ GET /api/auth/session 200 in 11ms (next.js: 3ms, proxy.ts: 1.9ms, application-code: 6ms)
+ GET /api/auth/session 200 in 11ms (next.js: 3ms, proxy.ts: 1.7ms, application-code: 7ms)
+ GET /admin/content 404 in 19ms (next.js: 4ms, proxy.ts: 3ms, application-code: 12ms)
+ GET /admin/content 404 in 30ms (next.js: 4ms, proxy.ts: 3ms, application-code: 23ms)
+ GET /api/auth/session 200 in 13ms (next.js: 4ms, proxy.ts: 1.8ms, application-code: 7ms)
+ GET /api/auth/session 200 in 21ms (next.js: 13ms, proxy.ts: 2.0ms, application-code: 6ms)
+ GET /api/auth/session 200 in 13ms (next.js: 4ms, proxy.ts: 1.9ms, application-code: 7ms)
+ GET /api/cart 200 in 116ms (next.js: 4ms, proxy.ts: 5ms, application-code: 106ms)
+[MySQL ERROR] Error: Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)
+    at query (src/lib/db.ts:19:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  17 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  18 |   try {
+> 19 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  20 |     return results as any[];
+  21 |   } catch (error) {
+  22 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '2XL', 1)"
+}
+Cart DB Write Error: Error: Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)
+    at query (src/lib/db.ts:19:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  17 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  18 |   try {
+> 19 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  20 |     return results as any[];
+  21 |   } catch (error) {
+  22 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '2XL', 1)"
+}
+ POST /api/cart 500 in 152ms (next.js: 1.1ms, proxy.ts: 1.9ms, application-code: 149ms)
+[MySQL ERROR] Error: Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)
+    at query (src/lib/db.ts:19:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  17 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  18 |   try {
+> 19 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  20 |     return results as any[];
+  21 |   } catch (error) {
+  22 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '3XL', 1)"
+}
+Cart DB Write Error: Error: Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)
+    at query (src/lib/db.ts:19:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  17 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  18 |   try {
+> 19 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  20 |     return results as any[];
+  21 |   } catch (error) {
+  22 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '3XL', 1)"
+}
+ POST /api/cart 500 in 165ms (next.js: 2.0ms, proxy.ts: 3ms, application-code: 160ms)
+ GET /api/auth/session 200 in 19ms (next.js: 9ms, proxy.ts: 3ms, application-code: 7ms)
+ GET /api/auth/session 200 in 13ms (next.js: 3ms, proxy.ts: 4ms, application-code: 6ms)
+ GET /admin/marketing 200 in 55ms (next.js: 32ms, proxy.ts: 5ms, application-code: 17ms)
+ GET /admin-login?callbackUrl=http%3A%2F%2Flocalhost%3A3000%2Fadmin 200 in 35ms (next.js: 6ms, proxy.ts: 2ms, application-code: 27ms)
+ GET /api/auth/session 200 in 27ms (next.js: 8ms, proxy.ts: 7ms, application-code: 13ms)
+ GET /api/auth/session 200 in 33ms (next.js: 11ms, proxy.ts: 1.6ms, application-code: 20ms)
+ GET /api/auth/session 200 in 41ms (next.js: 19ms, proxy.ts: 16ms, application-code: 6ms)
+ GET /api/auth/session 200 in 56ms (next.js: 17ms, proxy.ts: 23ms, application-code: 16ms)
+ GET /api/auth/session 200 in 27ms (next.js: 10ms, proxy.ts: 4ms, application-code: 13ms)
+ GET /api/auth/providers 200 in 31ms (next.js: 11ms, proxy.ts: 7ms, application-code: 12ms)
+ GET /api/auth/csrf 200 in 26ms (next.js: 9ms, proxy.ts: 11ms, application-code: 6ms)
+ POST /api/auth/callback/admin-login 401 in 10ms (next.js: 3ms, proxy.ts: 1.7ms, application-code: 6ms)
+ GET /api/auth/providers 200 in 22ms (next.js: 8ms, proxy.ts: 7ms, application-code: 8ms)
+ GET /api/auth/csrf 200 in 19ms (next.js: 5ms, proxy.ts: 6ms, application-code: 7ms)
+ POST /api/auth/callback/admin-login 401 in 15ms (next.js: 4ms, proxy.ts: 2ms, application-code: 8ms)
+Validating Matrix Architecture...
+Validating Matrix Architecture...
+ GET /admin 200 in 1927ms (next.js: 35ms, proxy.ts: 14ms, application-code: 1879ms)
+ GET /admin 200 in 1994ms (next.js: 17ms, proxy.ts: 4ms, application-code: 1972ms)
+ GET /admin/orders 200 in 92ms (next.js: 5ms, proxy.ts: 6ms, application-code: 82ms)
+ GET /api/auth/session 200 in 61ms (next.js: 32ms, proxy.ts: 9ms, application-code: 21ms)
+ GET /api/auth/session 200 in 48ms (next.js: 15ms, proxy.ts: 6ms, application-code: 27ms)
+ GET /admin/customers 200 in 120ms (next.js: 6ms, proxy.ts: 6ms, application-code: 107ms)
+ GET /api/auth/providers 200 in 25ms (next.js: 11ms, proxy.ts: 6ms, application-code: 9ms)
+ GET /api/auth/csrf 200 in 17ms (next.js: 3ms, proxy.ts: 1.4ms, application-code: 12ms)
+ POST /api/auth/callback/admin-login 200 in 14ms (next.js: 4ms, proxy.ts: 2ms, application-code: 8ms)
+ GET /api/auth/session 200 in 16ms (next.js: 5ms, proxy.ts: 3ms, application-code: 9ms)
+Validating Matrix Architecture...
+ GET /api/cart 200 in 118ms (next.js: 7ms, proxy.ts: 9ms, application-code: 102ms)
+ GET /admin 200 in 2.5s (next.js: 9ms, proxy.ts: 8ms, application-code: 2.5s)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+ GET /admin/orders 200 in 109ms (next.js: 4ms, proxy.ts: 4ms, application-code: 101ms)
+ GET /api/auth/session 200 in 105ms (next.js: 19ms, proxy.ts: 20ms, application-code: 66ms)
+ GET /api/auth/session 200 in 14ms (next.js: 6ms, proxy.ts: 2ms, application-code: 6ms)
+ GET /admin/products 200 in 296ms (next.js: 73ms, proxy.ts: 8ms, application-code: 215ms)
+ GET /admin/customers 200 in 157ms (next.js: 10ms, proxy.ts: 18ms, application-code: 130ms)
+ GET /api/auth/session 200 in 114ms (next.js: 45ms, proxy.ts: 38ms, application-code: 32ms)
+ GET /api/auth/session 200 in 10ms (next.js: 3ms, proxy.ts: 1.9ms, application-code: 5ms)
+ GET /admin/content 404 in 43ms (next.js: 10ms, proxy.ts: 9ms, application-code: 25ms)
+ GET /admin/content 404 in 33ms (next.js: 3ms, proxy.ts: 3ms, application-code: 27ms)
+ GET /api/auth/session 200 in 11ms (next.js: 4ms, proxy.ts: 2ms, application-code: 5ms)
+ GET /api/auth/session 200 in 18ms (next.js: 6ms, proxy.ts: 3ms, application-code: 9ms)
+ GET /api/auth/session 200 in 9ms (next.js: 2ms, proxy.ts: 3ms, application-code: 4ms)
+ GET /api/cart 200 in 91ms (next.js: 5ms, proxy.ts: 2ms, application-code: 83ms)
+[MySQL ERROR] Error: Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)
+    at query (src/lib/db.ts:19:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  17 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  18 |   try {
+> 19 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  20 |     return results as any[];
+  21 |   } catch (error) {
+  22 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '2XL', 1)"
+}
+Cart DB Write Error: Error: Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)
+    at query (src/lib/db.ts:19:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  17 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  18 |   try {
+> 19 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  20 |     return results as any[];
+  21 |   } catch (error) {
+  22 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '2XL', 1)"
+}
+ POST /api/cart 500 in 156ms (next.js: 1.1ms, proxy.ts: 4ms, application-code: 151ms)
+[MySQL ERROR] Error: Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)
+    at query (src/lib/db.ts:19:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  17 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  18 |   try {
+> 19 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  20 |     return results as any[];
+  21 |   } catch (error) {
+  22 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '3XL', 1)"
+}
+Cart DB Write Error: Error: Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)
+    at query (src/lib/db.ts:19:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  17 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  18 |   try {
+> 19 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  20 |     return results as any[];
+  21 |   } catch (error) {
+  22 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '3XL', 1)"
+}
+ POST /api/cart 500 in 163ms (next.js: 1.8ms, proxy.ts: 2ms, application-code: 159ms)
+ GET /api/auth/session 200 in 20ms (next.js: 9ms, proxy.ts: 4ms, application-code: 7ms)
+ GET /api/auth/session 200 in 11ms (next.js: 2ms, proxy.ts: 1.8ms, application-code: 7ms)
+ GET /api/auth/session 200 in 11ms (next.js: 3ms, proxy.ts: 1.6ms, application-code: 7ms)
+ GET /api/auth/session 200 in 32ms (next.js: 11ms, proxy.ts: 8ms, application-code: 13ms)
+ GET /api/auth/session 200 in 13ms (next.js: 4ms, proxy.ts: 2ms, application-code: 7ms)
+ GET /admin/orders 200 in 136ms (next.js: 8ms, proxy.ts: 18ms, application-code: 110ms)
+ GET /api/auth/session 200 in 33ms (next.js: 13ms, proxy.ts: 12ms, application-code: 8ms)
+ GET /api/auth/session 200 in 18ms (next.js: 8ms, proxy.ts: 3ms, application-code: 7ms)
+ GET /api/account/vault 404 in 163ms (next.js: 64ms, proxy.ts: 11ms, application-code: 88ms)
+ GET /api/auth/session 200 in 21ms (next.js: 9ms, proxy.ts: 4ms, application-code: 8ms)
+ GET /api/auth/session 200 in 14ms (next.js: 5ms, proxy.ts: 2ms, application-code: 7ms)
+ GET /api/auth/session 200 in 30ms (next.js: 13ms, proxy.ts: 9ms, application-code: 8ms)
+ GET /api/auth/session 200 in 14ms (next.js: 5ms, proxy.ts: 2ms, application-code: 6ms)
+ GET /api/account/vault 404 in 111ms (next.js: 3ms, proxy.ts: 10ms, application-code: 98ms)
+Validating Matrix Architecture...
+ GET /api/account/vault 404 in 125ms (next.js: 30ms, proxy.ts: 6ms, application-code: 90ms)
+ GET /admin 200 in 660ms (next.js: 7ms, proxy.ts: 8ms, application-code: 645ms)
+ GET /api/auth/session 200 in 14ms (next.js: 6ms, proxy.ts: 1.6ms, application-code: 6ms)
+ GET /api/auth/session 200 in 20ms (next.js: 11ms, proxy.ts: 3ms, application-code: 5ms)
+ GET /api/auth/session 200 in 10ms (next.js: 2ms, proxy.ts: 1.9ms, application-code: 5ms)
+ GET /api/cart 200 in 101ms (next.js: 4ms, proxy.ts: 5ms, application-code: 92ms)
+[MySQL ERROR] Error: Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)
+    at query (src/lib/db.ts:19:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  17 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  18 |   try {
+> 19 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  20 |     return results as any[];
+  21 |   } catch (error) {
+  22 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '2XL', 1)"
+}
+Cart DB Write Error: Error: Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)
+    at query (src/lib/db.ts:19:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  17 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  18 |   try {
+> 19 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  20 |     return results as any[];
+  21 |   } catch (error) {
+  22 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '2XL', 1)"
+}
+ POST /api/cart 500 in 163ms (next.js: 1.3ms, proxy.ts: 5ms, application-code: 157ms)
+[MySQL ERROR] Error: Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)
+    at query (src/lib/db.ts:19:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  17 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  18 |   try {
+> 19 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  20 |     return results as any[];
+  21 |   } catch (error) {
+  22 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '3XL', 1)"
+}
+Cart DB Write Error: Error: Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)
+    at query (src/lib/db.ts:19:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  17 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  18 |   try {
+> 19 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  20 |     return results as any[];
+  21 |   } catch (error) {
+  22 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails ("defaultdb"."cart_items", CONSTRAINT "cart_items_ibfk_1" FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '3XL', 1)"
+}
+ POST /api/cart 500 in 166ms (next.js: 1.8ms, proxy.ts: 3ms, application-code: 161ms)
+ GET /api/auth/session 200 in 28ms (next.js: 7ms, proxy.ts: 4ms, application-code: 18ms)
+ GET /api/auth/session 200 in 11ms (next.js: 4ms, proxy.ts: 2ms, application-code: 5ms)
+ GET /api/auth/session 200 in 11ms (next.js: 4ms, proxy.ts: 1.8ms, application-code: 5ms)
+ GET /api/auth/csrf 200 in 27ms (next.js: 13ms, proxy.ts: 7ms, application-code: 8ms)
+ POST /api/auth/signout 200 in 15ms (next.js: 4ms, proxy.ts: 3ms, application-code: 7ms)
+ GET /api/auth/session 200 in 64ms (next.js: 47ms, proxy.ts: 4ms, application-code: 13ms)
+ GET / 200 in 60ms (next.js: 5ms, proxy.ts: 4ms, application-code: 51ms)
+[browser] Image with src "/assets/grid-2.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[browser] Image with src "/assets/grid-1.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+ GET /api/auth/session 200 in 26ms (next.js: 11ms, proxy.ts: 7ms, application-code: 8ms)
+ GET /api/auth/session 200 in 10ms (next.js: 3ms, proxy.ts: 3ms, application-code: 4ms)
+ GET /api/auth/session 200 in 9ms (next.js: 2ms, proxy.ts: 1.3ms, application-code: 5ms)
+ GET /login 200 in 43ms (next.js: 23ms, proxy.ts: 3ms, application-code: 16ms)
+[browser] Image with src "/assets/menswear-tuxedo.jpg" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+ GET /api/auth/providers 200 in 20ms (next.js: 9ms, proxy.ts: 3ms, application-code: 7ms)
+ GET /api/auth/csrf 200 in 12ms (next.js: 4ms, proxy.ts: 2ms, application-code: 6ms)
+ POST /api/auth/signin/google 200 in 373ms (next.js: 6ms, proxy.ts: 3ms, application-code: 364ms)
+ GET /api/auth/callback/google?state=dulwQlHJ2VsyskHqbndbCHc7H0K7gR__5tQLpHbrut0&iss=https%3A%2F%2Faccounts.google.com&code=4%2F0AXlqoi4-e3KKFQGEGPPiRWpuHLBWqyoqVhWUaDnnq5A_1Mwc55fGkmRErrljJqz00OSB8w&scope=email+profile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.profile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email+openid&authuser=0&prompt=none 302 in 1073ms (next.js: 10ms, proxy.ts: 5ms, application-code: 1058ms)
+ GET / 200 in 55ms (next.js: 4ms, proxy.ts: 6ms, application-code: 45ms)
+ GET /api/auth/session 200 in 23ms (next.js: 9ms, proxy.ts: 3ms, application-code: 11ms)
+[browser] Image with src "/assets/grid-2.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[browser] Image with src "/assets/grid-1.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+ GET /api/auth/session 200 in 31ms (next.js: 15ms, proxy.ts: 5ms, application-code: 11ms)
+ GET /api/auth/session 200 in 13ms (next.js: 2ms, proxy.ts: 4ms, application-code: 7ms)
+ GET /api/cart 200 in 92ms (next.js: 6ms, proxy.ts: 5ms, application-code: 81ms)
+ GET /api/cart 200 in 88ms (next.js: 4ms, proxy.ts: 7ms, application-code: 78ms)
+ POST /api/cart 200 in 152ms (next.js: 1.2ms, proxy.ts: 2ms, application-code: 149ms)
+ POST /api/cart 200 in 163ms (next.js: 3ms, proxy.ts: 5ms, application-code: 155ms)
+ POST /api/cart 200 in 572ms (next.js: 5ms, proxy.ts: 7ms, application-code: 561ms)
+ POST /api/cart 200 in 119ms (next.js: 3ms, proxy.ts: 4ms, application-code: 112ms)
+ GET /catalog?category=Jodhpuri 200 in 149ms (next.js: 17ms, proxy.ts: 8ms, application-code: 124ms)
+ GET /catalog/architectural-velvet-bandhgala 200 in 256ms (next.js: 20ms, proxy.ts: 5ms, application-code: 231ms)
+ DELETE /api/cart?id=prod_a8c4c69b58a1&size=XL 200 in 100ms (next.js: 4ms, proxy.ts: 5ms, application-code: 92ms)
+ DELETE /api/cart?id=prod_01&size=2XL 200 in 98ms (next.js: 4ms, proxy.ts: 6ms, application-code: 88ms)
+ GET /checkout 200 in 37ms (next.js: 14ms, proxy.ts: 9ms, application-code: 15ms)
+ POST /api/cart 200 in 138ms (next.js: 5ms, proxy.ts: 6ms, application-code: 128ms)
+ GET /api/account/vault 200 in 426ms (next.js: 3ms, proxy.ts: 3ms, application-code: 420ms)
+ POST /api/checkout 200 in 873ms (next.js: 90ms, proxy.ts: 6ms, application-code: 777ms)
+ GET /api/auth/session 200 in 30ms (next.js: 9ms, proxy.ts: 11ms, application-code: 10ms)
+ GET /api/auth/session 200 in 11ms (next.js: 3ms, proxy.ts: 1.8ms, application-code: 6ms)
+ GET /admin/orders 200 in 134ms (next.js: 7ms, proxy.ts: 9ms, application-code: 118ms)
+ GET /api/auth/session 200 in 31ms (next.js: 14ms, proxy.ts: 6ms, application-code: 11ms)
+ GET /api/auth/session 200 in 15ms (next.js: 6ms, proxy.ts: 1.8ms, application-code: 7ms)
+ GET /api/auth/session 200 in 9ms (next.js: 1.7ms, proxy.ts: 1.1ms, application-code: 6ms)
+ GET /api/cart 200 in 86ms (next.js: 1.7ms, proxy.ts: 1.8ms, application-code: 82ms)
+ POST /api/cart 200 in 153ms (next.js: 1.6ms, proxy.ts: 4ms, application-code: 147ms)
+ GET /api/auth/session 200 in 26ms (next.js: 7ms, proxy.ts: 9ms, application-code: 10ms)
+ GET /api/auth/session 200 in 13ms (next.js: 4ms, proxy.ts: 2ms, application-code: 6ms)
+ GET /admin/products 200 in 281ms (next.js: 31ms, proxy.ts: 40ms, application-code: 210ms)
+ GET /admin/orders 200 in 115ms (next.js: 11ms, proxy.ts: 5ms, application-code: 98ms)
+ GET /admin/orders 200 in 123ms (next.js: 5ms, proxy.ts: 3ms, application-code: 115ms)
+ GET /api/auth/session 200 in 25ms (next.js: 12ms, proxy.ts: 4ms, application-code: 9ms)
+ GET /api/auth/session 200 in 13ms (next.js: 5ms, proxy.ts: 1.2ms, application-code: 7ms)
+ GET /api/auth/session 200 in 16ms (next.js: 7ms, proxy.ts: 2ms, application-code: 6ms)
+ GET /api/cart 200 in 93ms (next.js: 6ms, proxy.ts: 2ms, application-code: 84ms)
+ GET /api/cart 200 in 78ms (next.js: 1.2ms, proxy.ts: 4ms, application-code: 72ms)
+ GET /checkout 200 in 156ms (next.js: 31ms, proxy.ts: 10ms, application-code: 115ms)
+ GET / 200 in 168ms (next.js: 113ms, proxy.ts: 22ms, application-code: 33ms)
+ GET /admin/orders 200 in 174ms (next.js: 81ms, proxy.ts: 8ms, application-code: 85ms)
+ GET /admin/orders 200 in 197ms (next.js: 95ms, proxy.ts: 19ms, application-code: 82ms)
+ GET /checkout 200 in 88ms (next.js: 10ms, proxy.ts: 10ms, application-code: 68ms)
+ GET / 200 in 82ms (next.js: 46ms, proxy.ts: 6ms, application-code: 30ms)
+ GET /admin/orders 200 in 132ms (next.js: 27ms, proxy.ts: 9ms, application-code: 96ms)
+ GET /admin/orders 200 in 198ms (next.js: 54ms, proxy.ts: 6ms, application-code: 138ms)
+ GET /admin/orders 200 in 172ms (next.js: 13ms, proxy.ts: 21ms, application-code: 139ms)
+ GET /api/auth/session 200 in 26ms (next.js: 8ms, proxy.ts: 1.5ms, application-code: 17ms)
+ GET /api/auth/session 200 in 33ms (next.js: 21ms, proxy.ts: 5ms, application-code: 8ms)
+ GET /api/auth/session 200 in 12ms (next.js: 4ms, proxy.ts: 2ms, application-code: 6ms)
+ GET /api/cart 200 in 127ms (next.js: 8ms, proxy.ts: 10ms, application-code: 109ms)
+ GET /admin/orders 200 in 151ms (next.js: 6ms, proxy.ts: 7ms, application-code: 139ms)
+ GET /api/auth/session 200 in 14ms (next.js: 7ms, proxy.ts: 1.4ms, application-code: 5ms)
+ GET /api/auth/session 200 in 16ms (next.js: 7ms, proxy.ts: 3ms, application-code: 5ms)
+ GET /api/auth/session 200 in 8ms (next.js: 1.9ms, proxy.ts: 1.7ms, application-code: 5ms)
+ GET /api/cart 200 in 109ms (next.js: 3ms, proxy.ts: 4ms, application-code: 103ms)
+ GET /admin/orders 200 in 121ms (next.js: 1.7ms, proxy.ts: 2ms, application-code: 116ms)
+ GET /api/auth/session 200 in 15ms (next.js: 7ms, proxy.ts: 3ms, application-code: 5ms)
+ GET /api/auth/session 200 in 8ms (next.js: 2ms, proxy.ts: 1.2ms, application-code: 5ms)
+ GET /api/auth/session 200 in 28ms (next.js: 20ms, proxy.ts: 3ms, application-code: 5ms)
+ GET /admin/orders 200 in 145ms (next.js: 5ms, proxy.ts: 4ms, application-code: 135ms)
+ GET /api/cart 200 in 100ms (next.js: 4ms, proxy.ts: 13ms, application-code: 83ms)
+ GET /admin/orders 200 in 116ms (next.js: 2.0ms, proxy.ts: 4ms, application-code: 110ms)
+ GET /admin/orders 200 in 115ms (next.js: 6ms, proxy.ts: 9ms, application-code: 100ms)
+ GET /api/auth/session 200 in 18ms (next.js: 9ms, proxy.ts: 5ms, application-code: 5ms)
+ GET /api/auth/session 200 in 8ms (next.js: 2ms, proxy.ts: 1.4ms, application-code: 5ms)
+ POST /api/auth/_log 200 in 45ms (next.js: 28ms, proxy.ts: 5ms, application-code: 12ms)
+ POST /api/auth/_log 200 in 45ms (next.js: 29ms, proxy.ts: 5ms, application-code: 11ms)
+ GET /admin/orders 200 in 124ms (next.js: 7ms, proxy.ts: 12ms, application-code: 105ms)
+ GET /api/auth/session 200 in 13ms (next.js: 4ms, proxy.ts: 3ms, application-code: 5ms)
+ GET /api/auth/session 200 in 10ms (next.js: 4ms, proxy.ts: 1.1ms, application-code: 5ms)
+ POST /api/auth/_log 200 in 36ms (next.js: 19ms, proxy.ts: 11ms, application-code: 6ms)
+ POST /api/auth/_log 200 in 35ms (next.js: 20ms, proxy.ts: 11ms, application-code: 4ms)
+ GET /admin/orders 200 in 120ms (next.js: 5ms, proxy.ts: 3ms, application-code: 112ms)
+ GET /api/auth/session 200 in 12ms (next.js: 4ms, proxy.ts: 4ms, application-code: 5ms)
+ GET /api/auth/session 200 in 7ms (next.js: 1.7ms, proxy.ts: 1.1ms, application-code: 4ms)
+ POST /api/auth/_log 200 in 59ms (next.js: 42ms, proxy.ts: 4ms, application-code: 12ms)
+ POST /api/auth/_log 200 in 62ms (next.js: 45ms, proxy.ts: 4ms, application-code: 13ms)
+ GET /api/auth/session 200 in 67ms (next.js: 40ms, proxy.ts: 5ms, application-code: 22ms)
+ GET /admin/orders 200 in 150ms (next.js: 14ms, proxy.ts: 8ms, application-code: 129ms)
+ GET /api/auth/session 200 in 22ms (next.js: 13ms, proxy.ts: 4ms, application-code: 5ms)
+ GET /api/auth/session 200 in 8ms (next.js: 2ms, proxy.ts: 1.1ms, application-code: 5ms)
+ GET /admin/orders 200 in 109ms (next.js: 3ms, proxy.ts: 7ms, application-code: 100ms)
+ GET /api/cart 200 in 36ms (next.js: 1.6ms, proxy.ts: 2ms, application-code: 32ms)
+ GET /api/auth/session 200 in 13ms (next.js: 6ms, proxy.ts: 2.0ms, application-code: 4ms)
+ GET /api/auth/session 200 in 8ms (next.js: 2ms, proxy.ts: 1.5ms, application-code: 5ms)
+ GET /admin/orders 200 in 131ms (next.js: 8ms, proxy.ts: 5ms, application-code: 119ms)
+ GET /api/cart 200 in 91ms (next.js: 3ms, proxy.ts: 14ms, application-code: 74ms)
+ GET /admin/orders 200 in 112ms (next.js: 1.6ms, proxy.ts: 1.8ms, application-code: 108ms)
+ GET /admin/orders 200 in 123ms (next.js: 8ms, proxy.ts: 6ms, application-code: 109ms)
+ GET /api/auth/session 200 in 13ms (next.js: 5ms, proxy.ts: 3ms, application-code: 6ms)
+ GET /api/auth/session 200 in 9ms (next.js: 2ms, proxy.ts: 1.0ms, application-code: 6ms)
+ POST /api/auth/_log 200 in 51ms (next.js: 32ms, proxy.ts: 5ms, application-code: 14ms)
+ GET /api/auth/session 200 in 55ms (next.js: 31ms, proxy.ts: 4ms, application-code: 21ms)
+ POST /api/auth/_log 200 in 22ms (next.js: 10ms, proxy.ts: 3ms, application-code: 9ms)
+ GET /admin/orders 200 in 119ms (next.js: 8ms, proxy.ts: 10ms, application-code: 102ms)
+ GET /api/auth/session 200 in 13ms (next.js: 5ms, proxy.ts: 1.9ms, application-code: 7ms)
+ POST /api/auth/_log 200 in 25ms (next.js: 12ms, proxy.ts: 5ms, application-code: 8ms)
+ POST /api/auth/_log 200 in 25ms (next.js: 15ms, proxy.ts: 4ms, application-code: 6ms)
+ GET /api/auth/session 200 in 15ms (next.js: 8ms, proxy.ts: 2ms, application-code: 5ms)
+ GET /api/auth/session 200 in 13ms (next.js: 5ms, proxy.ts: 1.6ms, application-code: 6ms)
+ GET /api/cart 200 in 88ms (next.js: 3ms, proxy.ts: 3ms, application-code: 82ms)
+ GET /api/auth/session 200 in 69ms (next.js: 20ms, proxy.ts: 12ms, application-code: 36ms)
+ GET /api/auth/session 200 in 12ms (next.js: 3ms, proxy.ts: 3ms, application-code: 6ms)
+ GET /admin/orders 200 in 156ms (next.js: 6ms, proxy.ts: 5ms, application-code: 145ms)
+ GET /api/auth/session 200 in 15ms (next.js: 6ms, proxy.ts: 1.9ms, application-code: 7ms)
+ GET /api/auth/session 200 in 14ms (next.js: 4ms, proxy.ts: 1.8ms, application-code: 8ms)
+ GET /api/auth/session 200 in 10ms (next.js: 4ms, proxy.ts: 1.4ms, application-code: 5ms)
+ GET /api/cart 200 in 115ms (next.js: 6ms, proxy.ts: 2ms, application-code: 107ms)
+ POST /api/cart 200 in 271ms (next.js: 2ms, proxy.ts: 3ms, application-code: 266ms)
+ GET /admin/content 404 in 48ms (next.js: 13ms, proxy.ts: 11ms, application-code: 24ms)
+ GET /admin/content 404 in 37ms (next.js: 5ms, proxy.ts: 3ms, application-code: 29ms)
+ GET /api/auth/session 200 in 13ms (next.js: 6ms, proxy.ts: 1.4ms, application-code: 6ms)
+ GET /api/auth/session 200 in 16ms (next.js: 8ms, proxy.ts: 1.7ms, application-code: 6ms)
+ GET /api/auth/session 200 in 8ms (next.js: 3ms, proxy.ts: 1.5ms, application-code: 4ms)
+ GET /api/cart 200 in 93ms (next.js: 3ms, proxy.ts: 3ms, application-code: 88ms)
+ GET /api/auth/session 200 in 25ms (next.js: 6ms, proxy.ts: 5ms, application-code: 15ms)
+ GET /api/auth/session 200 in 10ms (next.js: 4ms, proxy.ts: 1.8ms, application-code: 4ms)
+ GET /api/auth/session 200 in 11ms (next.js: 3ms, proxy.ts: 2.0ms, application-code: 6ms)
+ GET /api/auth/session 200 in 82ms (next.js: 17ms, proxy.ts: 29ms, application-code: 36ms)
+ GET /api/auth/session 200 in 21ms (next.js: 10ms, proxy.ts: 1.7ms, application-code: 10ms)
+ GET /api/auth/session 200 in 80ms (next.js: 39ms, proxy.ts: 18ms, application-code: 23ms)
+ GET /api/auth/session 200 in 18ms (next.js: 7ms, proxy.ts: 3ms, application-code: 9ms)
+ GET /checkout 200 in 45ms (next.js: 14ms, proxy.ts: 8ms, application-code: 23ms)
+✓ Compiled in 264ms
+ GET /admin/orders 200 in 113ms (next.js: 10ms, proxy.ts: 21ms, application-code: 82ms)
+ GET /api/auth/session 200 in 59ms (next.js: 24ms, proxy.ts: 15ms, application-code: 20ms)
+ GET /api/auth/session 200 in 11ms (next.js: 4ms, proxy.ts: 1.8ms, application-code: 5ms)
+ GET /api/auth/session 200 in 49ms (next.js: 24ms, proxy.ts: 8ms, application-code: 17ms)
+ GET /api/auth/session 200 in 19ms (next.js: 8ms, proxy.ts: 4ms, application-code: 7ms)
+ GET /api/auth/session 200 in 61ms (next.js: 28ms, proxy.ts: 12ms, application-code: 21ms)
+ GET /api/auth/session 200 in 13ms (next.js: 4ms, proxy.ts: 1.8ms, application-code: 7ms)
+ GET /api/auth/session 200 in 49ms (next.js: 12ms, proxy.ts: 24ms, application-code: 14ms)
+ GET /api/auth/session 200 in 15ms (next.js: 3ms, proxy.ts: 2ms, application-code: 10ms)
+ GET /api/auth/session 200 in 180ms (next.js: 22ms, proxy.ts: 130ms, application-code: 28ms)
+ GET /api/auth/session 200 in 10ms (next.js: 4ms, proxy.ts: 1.6ms, application-code: 5ms)
+ GET /api/auth/session 200 in 89ms (next.js: 27ms, proxy.ts: 41ms, application-code: 21ms)
+ GET /api/auth/session 200 in 16ms (next.js: 6ms, proxy.ts: 3ms, application-code: 8ms)
+✓ Compiled in 211ms
+ GET /checkout 200 in 41ms (next.js: 5ms, proxy.ts: 4ms, application-code: 33ms)
+ GET /admin/orders 200 in 256ms (next.js: 11ms, proxy.ts: 8ms, application-code: 237ms)
+ GET /api/auth/session 200 in 58ms (next.js: 23ms, proxy.ts: 15ms, application-code: 20ms)
+ GET /api/auth/session 200 in 12ms (next.js: 5ms, proxy.ts: 2.0ms, application-code: 6ms)
+ GET /api/auth/session 200 in 66ms (next.js: 39ms, proxy.ts: 7ms, application-code: 19ms)
+ GET /api/auth/session 200 in 16ms (next.js: 4ms, proxy.ts: 2ms, application-code: 9ms)
+ GET /api/auth/session 200 in 73ms (next.js: 33ms, proxy.ts: 27ms, application-code: 12ms)
+ GET /api/auth/session 200 in 22ms (next.js: 8ms, proxy.ts: 3ms, application-code: 10ms)
+ GET /api/auth/session 200 in 84ms (next.js: 55ms, proxy.ts: 10ms, application-code: 18ms)
+ GET /api/auth/session 200 in 23ms (next.js: 10ms, proxy.ts: 3ms, application-code: 10ms)
+ GET /api/auth/session 200 in 101ms (next.js: 32ms, proxy.ts: 33ms, application-code: 36ms)
+ GET /api/auth/session 200 in 18ms (next.js: 7ms, proxy.ts: 3ms, application-code: 8ms)
+ GET /checkout 200 in 61ms (next.js: 31ms, proxy.ts: 5ms, application-code: 25ms)
+ GET /admin/orders 200 in 109ms (next.js: 10ms, proxy.ts: 6ms, application-code: 93ms)
+ GET /api/auth/session 200 in 25ms (next.js: 10ms, proxy.ts: 5ms, application-code: 11ms)
+ GET /api/auth/session 200 in 22ms (next.js: 12ms, proxy.ts: 4ms, application-code: 7ms)
+ GET /api/auth/session 200 in 11ms (next.js: 3ms, proxy.ts: 2ms, application-code: 6ms)
+ GET /api/cart 200 in 115ms (next.js: 6ms, proxy.ts: 5ms, application-code: 105ms)
+ GET /api/auth/session 200 in 19ms (next.js: 9ms, proxy.ts: 3ms, application-code: 8ms)
+ GET /api/auth/session 200 in 14ms (next.js: 4ms, proxy.ts: 1.6ms, application-code: 9ms)
+ GET /api/auth/session 200 in 10ms (next.js: 3ms, proxy.ts: 1.8ms, application-code: 5ms)
+ GET /api/auth/session 200 in 75ms (next.js: 45ms, proxy.ts: 10ms, application-code: 20ms)
+ GET /api/auth/session 200 in 37ms (next.js: 8ms, proxy.ts: 10ms, application-code: 19ms)
+✓ Compiled in 164ms
+ GET /checkout 200 in 79ms (next.js: 16ms, proxy.ts: 7ms, application-code: 56ms)
+ GET /admin/orders 200 in 136ms (next.js: 40ms, proxy.ts: 5ms, application-code: 92ms)
+ GET /api/auth/session 200 in 132ms (next.js: 48ms, proxy.ts: 31ms, application-code: 53ms)
+ GET /api/auth/session 200 in 21ms (next.js: 9ms, proxy.ts: 4ms, application-code: 8ms)
+Validating Matrix Architecture...
+ GET /admin 200 in 632ms (next.js: 24ms, proxy.ts: 23ms, application-code: 585ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+ GET /admin/products 200 in 180ms (next.js: 13ms, proxy.ts: 5ms, application-code: 162ms)
+ GET /admin/products/prod_03 200 in 2.2s (next.js: 676ms, proxy.ts: 19ms, application-code: 1469ms)
+ PUT /api/admin/products/prod_03 200 in 1203ms (next.js: 638ms, proxy.ts: 7ms, application-code: 559ms)
+ GET /products 404 in 24ms (next.js: 7ms, proxy.ts: 4ms, application-code: 13ms)
+ GET /products 404 in 18ms (next.js: 4ms, proxy.ts: 2ms, application-code: 12ms)
+ GET /products 404 in 36ms (next.js: 3ms, proxy.ts: 3ms, application-code: 29ms)
+ GET /api/auth/session 200 in 28ms (next.js: 10ms, proxy.ts: 3ms, application-code: 15ms)
+ GET /api/auth/session 200 in 23ms (next.js: 16ms, proxy.ts: 1.6ms, application-code: 6ms)
+ GET /api/auth/session 200 in 11ms (next.js: 3ms, proxy.ts: 1.9ms, application-code: 7ms)
+ GET /api/cart 200 in 88ms (next.js: 8ms, proxy.ts: 4ms, application-code: 77ms)
+ GET /api/auth/session 200 in 45ms (next.js: 9ms, proxy.ts: 7ms, application-code: 29ms)
+ GET /products 404 in 105ms (next.js: 10ms, proxy.ts: 11ms, application-code: 83ms)
+ GET /api/auth/session 200 in 73ms (next.js: 45ms, proxy.ts: 5ms, application-code: 23ms)
+ GET /api/auth/session 200 in 59ms (next.js: 29ms, proxy.ts: 8ms, application-code: 22ms)
+ GET /api/auth/session 200 in 20ms (next.js: 9ms, proxy.ts: 2ms, application-code: 9ms)
+ GET /api/auth/session 200 in 14ms (next.js: 6ms, proxy.ts: 1.7ms, application-code: 6ms)
+ GET /api/cart 200 in 77ms (next.js: 4ms, proxy.ts: 4ms, application-code: 70ms)
+ GET /api/auth/session 200 in 16ms (next.js: 7ms, proxy.ts: 3ms, application-code: 7ms)
+ GET /api/auth/session 200 in 13ms (next.js: 4ms, proxy.ts: 2ms, application-code: 7ms)
+ GET /api/auth/session 200 in 10ms (next.js: 3ms, proxy.ts: 1.7ms, application-code: 5ms)
+ GET /api/cart 200 in 83ms (next.js: 4ms, proxy.ts: 2ms, application-code: 78ms)
+ GET /admin/products 200 in 212ms (next.js: 11ms, proxy.ts: 5ms, application-code: 196ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+ GET /admin/products/prod_03 200 in 359ms (next.js: 23ms, proxy.ts: 16ms, application-code: 320ms)
+ GET /api/auth/session 200 in 53ms (next.js: 23ms, proxy.ts: 9ms, application-code: 21ms)
+ GET /api/auth/session 200 in 41ms (next.js: 17ms, proxy.ts: 5ms, application-code: 19ms)
+Validating Matrix Architecture...
+ GET /admin 200 in 695ms (next.js: 12ms, proxy.ts: 23ms, application-code: 660ms)
+Validating Matrix Architecture...
+ GET /admin 200 in 634ms (next.js: 3ms, proxy.ts: 6ms, application-code: 625ms)
+ GET /api/auth/session 200 in 15ms (next.js: 5ms, proxy.ts: 1.9ms, application-code: 9ms)
+ GET /api/auth/session 200 in 16ms (next.js: 6ms, proxy.ts: 3ms, application-code: 7ms)
+ GET /api/auth/session 200 in 8ms (next.js: 1.9ms, proxy.ts: 1.4ms, application-code: 5ms)
+ GET /api/cart 200 in 98ms (next.js: 1.9ms, proxy.ts: 3ms, application-code: 93ms)
+ GET /admin/orders 200 in 140ms (next.js: 7ms, proxy.ts: 6ms, application-code: 126ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+ GET /admin/customers 200 in 131ms (next.js: 17ms, proxy.ts: 5ms, application-code: 108ms)
+ GET /admin/content 404 in 33ms (next.js: 9ms, proxy.ts: 6ms, application-code: 18ms)
+ GET /admin/content 404 in 35ms (next.js: 5ms, proxy.ts: 3ms, application-code: 27ms)
+ GET /api/auth/session 200 in 10ms (next.js: 3ms, proxy.ts: 1.4ms, application-code: 5ms)
+ GET /api/auth/session 200 in 13ms (next.js: 5ms, proxy.ts: 2ms, application-code: 5ms)
+ GET /api/auth/session 200 in 8ms (next.js: 1.7ms, proxy.ts: 1.3ms, application-code: 5ms)
+ GET /api/cart 200 in 95ms (next.js: 1.8ms, proxy.ts: 2ms, application-code: 91ms)
+ GET /api/auth/session 200 in 16ms (next.js: 5ms, proxy.ts: 5ms, application-code: 7ms)
+ GET /api/auth/session 200 in 11ms (next.js: 3ms, proxy.ts: 3ms, application-code: 6ms)
+ GET /api/auth/session 200 in 12ms (next.js: 3ms, proxy.ts: 1.9ms, application-code: 8ms)
+✓ Compiled in 198ms
+ GET /checkout 200 in 61ms (next.js: 11ms, proxy.ts: 20ms, application-code: 29ms)
+ GET /admin/customers 200 in 250ms (next.js: 23ms, proxy.ts: 5ms, application-code: 222ms)
+[browser] Uncaught ReferenceError: signOut is not defined
+    at Sidebar (src/components/admin/Sidebar.tsx:110:10)
+    at DashboardLayout (src/app/admin/layout.tsx:13:7)
+  108 |       <div style={{ flexGrow: 1 }}></div>
+  109 |
+> 110 | import { signOut } from "next-auth/react";
+      |          ^
+  111 |
+  112 |       <nav style={{ display: 'flex', flexDirection: 'column' }}>
+  113 |          <NavItem 
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+✓ Compiled in 627ms
+ GET /api/auth/session 200 in 123ms (next.js: 80ms, proxy.ts: 8ms, application-code: 36ms)
+ GET /checkout 200 in 162ms (next.js: 10ms, proxy.ts: 25ms, application-code: 127ms)
+ GET /admin/customers 200 in 227ms (next.js: 39ms, proxy.ts: 10ms, application-code: 178ms)
+ GET /api/cart 200 in 97ms (next.js: 6ms, proxy.ts: 77ms, application-code: 15ms)
+ GET /api/auth/session 200 in 109ms (next.js: 79ms, proxy.ts: 16ms, application-code: 13ms)
+ POST /api/auth/_log 200 in 30ms (next.js: 18ms, proxy.ts: 5ms, application-code: 8ms)
+ GET /api/auth/session 200 in 52ms (next.js: 21ms, proxy.ts: 8ms, application-code: 22ms)
+ GET /api/auth/session 200 in 22ms (next.js: 11ms, proxy.ts: 2ms, application-code: 9ms)
+ GET /api/auth/session 200 in 55ms (next.js: 16ms, proxy.ts: 11ms, application-code: 28ms)
+ GET /api/cart 200 in 132ms (next.js: 5ms, proxy.ts: 14ms, application-code: 114ms)
+ GET /api/auth/session 200 in 87ms (next.js: 57ms, proxy.ts: 5ms, application-code: 24ms)
+ GET /api/auth/session 200 in 169ms (next.js: 82ms, proxy.ts: 60ms, application-code: 28ms)
+ GET /api/auth/session 200 in 11ms (next.js: 3ms, proxy.ts: 1.5ms, application-code: 6ms)
+ GET /admin/customers 200 in 196ms (next.js: 82ms, proxy.ts: 6ms, application-code: 109ms)
+ GET /api/auth/session 200 in 17ms (next.js: 5ms, proxy.ts: 5ms, application-code: 8ms)
+ GET /api/auth/session 200 in 13ms (next.js: 5ms, proxy.ts: 3ms, application-code: 5ms)
+ GET /api/auth/session 200 in 12ms (next.js: 4ms, proxy.ts: 1.4ms, application-code: 7ms)
+ GET /api/cart 200 in 100ms (next.js: 26ms, proxy.ts: 2ms, application-code: 72ms)
+ GET /admin/products 200 in 305ms (next.js: 46ms, proxy.ts: 12ms, application-code: 246ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+ GET /admin/orders 200 in 164ms (next.js: 62ms, proxy.ts: 11ms, application-code: 91ms)
+ GET /api/auth/session 200 in 130ms (next.js: 46ms, proxy.ts: 59ms, application-code: 26ms)
+ GET /api/auth/session 200 in 21ms (next.js: 8ms, proxy.ts: 4ms, application-code: 9ms)
+ GET /api/auth/session 200 in 69ms (next.js: 26ms, proxy.ts: 29ms, application-code: 14ms)
+ GET /api/auth/session 200 in 68ms (next.js: 12ms, proxy.ts: 37ms, application-code: 19ms)
+ GET /checkout 200 in 54ms (next.js: 34ms, proxy.ts: 6ms, application-code: 15ms)
+ GET /admin/orders 200 in 215ms (next.js: 13ms, proxy.ts: 7ms, application-code: 195ms)
+ GET /api/auth/session 200 in 50ms (next.js: 18ms, proxy.ts: 14ms, application-code: 18ms)
+ GET /api/auth/session 200 in 15ms (next.js: 5ms, proxy.ts: 4ms, application-code: 6ms)
+Validating Matrix Architecture...
+ GET /admin 200 in 704ms (next.js: 18ms, proxy.ts: 9ms, application-code: 677ms)
+ GET /api/auth/session 200 in 21ms (next.js: 10ms, proxy.ts: 4ms, application-code: 8ms)
+ GET /api/auth/session 200 in 24ms (next.js: 10ms, proxy.ts: 4ms, application-code: 10ms)
+ GET /admin/orders 200 in 116ms (next.js: 8ms, proxy.ts: 5ms, application-code: 103ms)
+ GET /admin/products 200 in 209ms (next.js: 15ms, proxy.ts: 5ms, application-code: 189ms)
+ GET /api/auth/session 200 in 142ms (next.js: 25ms, proxy.ts: 54ms, application-code: 63ms)
+ GET /api/auth/session 200 in 31ms (next.js: 13ms, proxy.ts: 4ms, application-code: 14ms)
+ GET / 200 in 110ms (next.js: 73ms, proxy.ts: 14ms, application-code: 22ms)
+[browser] Image with src "/assets/grid-1.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[browser] Image with src "/assets/grid-2.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+Validating Matrix Architecture...
+ GET /admin 200 in 614ms (next.js: 12ms, proxy.ts: 20ms, application-code: 583ms)
+ GET /admin/orders 200 in 155ms (next.js: 11ms, proxy.ts: 9ms, application-code: 136ms)
+ GET /admin/products 200 in 201ms (next.js: 6ms, proxy.ts: 4ms, application-code: 190ms)
+ GET /admin/products/prod_a8c4c69b58a1 200 in 361ms (next.js: 35ms, proxy.ts: 21ms, application-code: 306ms)
+ GET /api/auth/session 200 in 179ms (next.js: 39ms, proxy.ts: 79ms, application-code: 61ms)
+ GET /api/auth/session 200 in 15ms (next.js: 5ms, proxy.ts: 3ms, application-code: 7ms)
+ GET /admin/customers 200 in 133ms (next.js: 26ms, proxy.ts: 8ms, application-code: 100ms)
+ GET /api/auth/session 200 in 71ms (next.js: 33ms, proxy.ts: 12ms, application-code: 26ms)
+ GET /api/auth/session 200 in 17ms (next.js: 5ms, proxy.ts: 2ms, application-code: 9ms)
+Validating Matrix Architecture...
+ GET /admin 200 in 626ms (next.js: 8ms, proxy.ts: 8ms, application-code: 610ms)
+ GET /admin/orders 200 in 111ms (next.js: 7ms, proxy.ts: 6ms, application-code: 98ms)
+ GET /api/auth/session 200 in 103ms (next.js: 33ms, proxy.ts: 36ms, application-code: 34ms)
+ GET /api/auth/session 200 in 15ms (next.js: 5ms, proxy.ts: 1.9ms, application-code: 8ms)
+ GET /api/auth/session 200 in 73ms (next.js: 28ms, proxy.ts: 15ms, application-code: 30ms)
+ GET /api/auth/session 200 in 14ms (next.js: 4ms, proxy.ts: 1.9ms, application-code: 8ms)
+ GET /api/auth/session 200 in 57ms (next.js: 26ms, proxy.ts: 13ms, application-code: 18ms)
+ GET /api/auth/session 200 in 15ms (next.js: 5ms, proxy.ts: 4ms, application-code: 6ms)
+ GET /api/auth/session 200 in 77ms (next.js: 38ms, proxy.ts: 12ms, application-code: 27ms)
+ GET /api/auth/session 200 in 14ms (next.js: 5ms, proxy.ts: 1.9ms, application-code: 7ms)
+ GET /api/auth/session 200 in 61ms (next.js: 17ms, proxy.ts: 26ms, application-code: 17ms)
+ GET /api/auth/session 200 in 19ms (next.js: 6ms, proxy.ts: 5ms, application-code: 8ms)
+ GET /checkout 200 in 37ms (next.js: 8ms, proxy.ts: 4ms, application-code: 25ms)
+ GET /admin/orders 200 in 133ms (next.js: 20ms, proxy.ts: 6ms, application-code: 108ms)
+ GET /admin/discounts 404 in 49ms (next.js: 21ms, proxy.ts: 7ms, application-code: 21ms)
+ GET /admin/discounts 404 in 43ms (next.js: 7ms, proxy.ts: 3ms, application-code: 34ms)
+ GET /api/auth/session 200 in 19ms (next.js: 6ms, proxy.ts: 1.6ms, application-code: 12ms)
+ GET /api/auth/session 200 in 20ms (next.js: 8ms, proxy.ts: 5ms, application-code: 6ms)
+ GET /api/auth/session 200 in 8ms (next.js: 2ms, proxy.ts: 1.4ms, application-code: 5ms)
+ GET /api/cart 200 in 83ms (next.js: 1.9ms, proxy.ts: 3ms, application-code: 78ms)
+ GET /api/auth/session 200 in 23ms (next.js: 9ms, proxy.ts: 4ms, application-code: 9ms)
+ GET /api/auth/session 200 in 15ms (next.js: 5ms, proxy.ts: 3ms, application-code: 7ms)
+ GET /api/auth/session 200 in 10ms (next.js: 4ms, proxy.ts: 1.6ms, application-code: 5ms)
+ GET /admin/customers 200 in 119ms (next.js: 8ms, proxy.ts: 6ms, application-code: 105ms)
+ GET /api/auth/session 200 in 56ms (next.js: 24ms, proxy.ts: 19ms, application-code: 12ms)
+ GET /api/auth/session 200 in 22ms (next.js: 7ms, proxy.ts: 3ms, application-code: 12ms)
+ GET /admin/finances 404 in 57ms (next.js: 10ms, proxy.ts: 8ms, application-code: 38ms)
+ GET /admin/finances 404 in 75ms (next.js: 14ms, proxy.ts: 12ms, application-code: 49ms)
+ GET /api/auth/session 200 in 26ms (next.js: 14ms, proxy.ts: 4ms, application-code: 9ms)
+ GET /api/auth/session 200 in 736ms (next.js: 456ms, proxy.ts: 3ms, application-code: 277ms)
+ GET /api/cart 200 in 802ms (next.js: 595ms, proxy.ts: 16ms, application-code: 191ms)
+ GET /api/auth/session 200 in 237ms (next.js: 207ms, proxy.ts: 2ms, application-code: 28ms)
+⚠ Fast Refresh had to perform a full reload when ./node_modules/next/dist/client/image-component.js changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ GET /api/auth/session 200 in 194ms (next.js: 57ms, proxy.ts: 116ms, application-code: 21ms)
+ GET /checkout 200 in 965ms (next.js: 428ms, proxy.ts: 459ms, application-code: 79ms)
+✓ Compiled in 0ms
+ GET /checkout 200 in 235ms (next.js: 13ms, proxy.ts: 10ms, application-code: 212ms)
+ GET /checkout 200 in 228ms (next.js: 173ms, proxy.ts: 4ms, application-code: 51ms)
+ GET /checkout 200 in 250ms (next.js: 9ms, proxy.ts: 14ms, application-code: 226ms)
+ GET /checkout 200 in 46ms (next.js: 12ms, proxy.ts: 7ms, application-code: 27ms)
+ GET /api/auth/session 200 in 240ms (next.js: 186ms, proxy.ts: 13ms, application-code: 42ms)
+ POST /api/auth/_log 200 in 35ms (next.js: 23ms, proxy.ts: 6ms, application-code: 6ms)
+ GET /api/auth/session 200 in 53ms (next.js: 27ms, proxy.ts: 4ms, application-code: 22ms)
+ GET /api/auth/session 200 in 22ms (next.js: 5ms, proxy.ts: 3ms, application-code: 14ms)
+ GET /api/cart 200 in 164ms (next.js: 3ms, proxy.ts: 10ms, application-code: 152ms)
+ GET /admin/products 200 in 371ms (next.js: 69ms, proxy.ts: 9ms, application-code: 293ms)
+ GET /api/account/vault 200 in 542ms (next.js: 45ms, proxy.ts: 7ms, application-code: 490ms)
+ GET /admin/products 200 in 178ms (next.js: 6ms, proxy.ts: 6ms, application-code: 166ms)
+ GET /api/auth/session 200 in 164ms (next.js: 86ms, proxy.ts: 26ms, application-code: 53ms)
+ GET /api/auth/session 200 in 31ms (next.js: 3ms, proxy.ts: 16ms, application-code: 13ms)
+ GET /admin/products 200 in 208ms (next.js: 76ms, proxy.ts: 4ms, application-code: 128ms)
+ GET /admin/products 200 in 175ms (next.js: 4ms, proxy.ts: 9ms, application-code: 162ms)
+ GET /api/auth/session 200 in 160ms (next.js: 52ms, proxy.ts: 24ms, application-code: 84ms)
+ GET /api/auth/session 200 in 50ms (next.js: 4ms, proxy.ts: 2ms, application-code: 44ms)
+ GET /api/auth/session 200 in 91ms (next.js: 50ms, proxy.ts: 19ms, application-code: 22ms)
+ GET /api/auth/session 200 in 21ms (next.js: 9ms, proxy.ts: 3ms, application-code: 9ms)
+ GET /admin/products 200 in 184ms (next.js: 8ms, proxy.ts: 9ms, application-code: 167ms)
+ GET /api/auth/session 200 in 95ms (next.js: 10ms, proxy.ts: 58ms, application-code: 28ms)
+ GET /api/auth/session 200 in 15ms (next.js: 6ms, proxy.ts: 2ms, application-code: 7ms)
+ GET /admin/orders 200 in 289ms (next.js: 175ms, proxy.ts: 5ms, application-code: 109ms)
+ GET /api/auth/session 200 in 125ms (next.js: 43ms, proxy.ts: 47ms, application-code: 35ms)
+ GET /api/auth/session 200 in 36ms (next.js: 16ms, proxy.ts: 5ms, application-code: 14ms)
+ GET /api/cart 200 in 705ms (next.js: 30ms, proxy.ts: 8ms, application-code: 667ms)
+Error: Route "/admin/orders/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at OrderDetail (src/app/admin/orders/[id]/page.tsx:8:11)
+   6 |
+   7 | export default async function OrderDetail({ params }: { params: { id: string } }) {
+>  8 |   const { id } = params;
+     |           ^
+   9 |   
+  10 |   let order: any = null;
+  11 |   let items: any[] = [];
+ GET /admin/orders/ORD-BPLIUDN6 200 in 2.7s (next.js: 2.5s, proxy.ts: 26ms, application-code: 110ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+ GET /api/auth/session 200 in 255ms (next.js: 159ms, proxy.ts: 52ms, application-code: 45ms)
+ GET /api/auth/session 200 in 19ms (next.js: 7ms, proxy.ts: 4ms, application-code: 9ms)
+ GET /admin/products 200 in 299ms (next.js: 137ms, proxy.ts: 9ms, application-code: 153ms)
+ GET /admin/products 200 in 490ms (next.js: 7ms, proxy.ts: 5ms, application-code: 479ms)
+ GET /admin/products 200 in 243ms (next.js: 8ms, proxy.ts: 11ms, application-code: 224ms)
+ GET /api/auth/session 200 in 64ms (next.js: 35ms, proxy.ts: 5ms, application-code: 24ms)
+ GET /api/auth/session 200 in 38ms (next.js: 27ms, proxy.ts: 2ms, application-code: 9ms)
+ GET /api/auth/session 200 in 15ms (next.js: 4ms, proxy.ts: 4ms, application-code: 7ms)
+ GET /api/cart 200 in 380ms (next.js: 274ms, proxy.ts: 21ms, application-code: 85ms)
+ GET /admin/orders 200 in 282ms (next.js: 63ms, proxy.ts: 11ms, application-code: 208ms)
+ GET /admin/orders 200 in 147ms (next.js: 17ms, proxy.ts: 5ms, application-code: 125ms)
+ GET /api/auth/session 200 in 30ms (next.js: 9ms, proxy.ts: 7ms, application-code: 14ms)
+ GET /api/auth/session 200 in 30ms (next.js: 19ms, proxy.ts: 5ms, application-code: 6ms)
+ GET /api/auth/session 200 in 13ms (next.js: 3ms, proxy.ts: 3ms, application-code: 7ms)
+ GET /api/cart 200 in 112ms (next.js: 10ms, proxy.ts: 4ms, application-code: 97ms)
+Error: Route "/admin/orders/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at OrderDetail (src/app/admin/orders/[id]/page.tsx:8:11)
+   6 |
+   7 | export default async function OrderDetail({ params }: { params: { id: string } }) {
+>  8 |   const { id } = params;
+     |           ^
+   9 |   
+  10 |   let order: any = null;
+  11 |   let items: any[] = [];
+Error: Route "/admin/orders/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at OrderDetail (src/app/admin/orders/[id]/page.tsx:8:11)
+   6 |
+   7 | export default async function OrderDetail({ params }: { params: { id: string } }) {
+>  8 |   const { id } = params;
+     |           ^
+   9 |   
+  10 |   let order: any = null;
+  11 |   let items: any[] = [];
+ GET /admin/orders/ORD-BPLIUDN6 200 in 177ms (next.js: 46ms, proxy.ts: 5ms, application-code: 126ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+ GET /admin/orders/ORD-BPLIUDN6 200 in 94ms (next.js: 4ms, proxy.ts: 3ms, application-code: 87ms)
+Error: Route "/admin/orders/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at OrderDetail (src/app/admin/orders/[id]/page.tsx:8:11)
+   6 |
+   7 | export default async function OrderDetail({ params }: { params: { id: string } }) {
+>  8 |   const { id } = params;
+     |           ^
+   9 |   
+  10 |   let order: any = null;
+  11 |   let items: any[] = [];
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 88ms (next.js: 5ms, proxy.ts: 4ms, application-code: 78ms)
+ GET /admin/orders 200 in 105ms (next.js: 2ms, proxy.ts: 4ms, application-code: 100ms)
+Error: Route "/admin/orders/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at OrderDetail (src/app/admin/orders/[id]/page.tsx:8:11)
+   6 |
+   7 | export default async function OrderDetail({ params }: { params: { id: string } }) {
+>  8 |   const { id } = params;
+     |           ^
+   9 |   
+  10 |   let order: any = null;
+  11 |   let items: any[] = [];
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 84ms (next.js: 8ms, proxy.ts: 3ms, application-code: 74ms)
+ GET /api/auth/session 200 in 155ms (next.js: 49ms, proxy.ts: 69ms, application-code: 37ms)
+ GET /api/auth/session 200 in 15ms (next.js: 5ms, proxy.ts: 3ms, application-code: 6ms)
+ GET /api/auth/session 200 in 31ms (next.js: 11ms, proxy.ts: 6ms, application-code: 14ms)
+ GET /api/auth/session 200 in 64ms (next.js: 18ms, proxy.ts: 27ms, application-code: 19ms)
+ GET /api/account/vault 200 in 641ms (next.js: 158ms, proxy.ts: 9ms, application-code: 474ms)
+ POST /api/cart 200 in 182ms (next.js: 12ms, proxy.ts: 8ms, application-code: 162ms)
+ GET /api/auth/session 200 in 21ms (next.js: 11ms, proxy.ts: 4ms, application-code: 5ms)
+ GET /api/auth/session 200 in 15ms (next.js: 5ms, proxy.ts: 1.4ms, application-code: 8ms)
+ GET /api/admin/orders 200 in 226ms (next.js: 105ms, proxy.ts: 15ms, application-code: 106ms)
+Error: Route "/admin/orders/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at OrderDetail (src/app/admin/orders/[id]/page.tsx:8:11)
+   6 |
+   7 | export default async function OrderDetail({ params }: { params: { id: string } }) {
+>  8 |   const { id } = params;
+     |           ^
+   9 |   
+  10 |   let order: any = null;
+  11 |   let items: any[] = [];
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 252ms (next.js: 57ms, proxy.ts: 24ms, application-code: 171ms)
+ GET /api/auth/session 200 in 54ms (next.js: 27ms, proxy.ts: 11ms, application-code: 16ms)
+ GET /api/auth/session 200 in 47ms (next.js: 33ms, proxy.ts: 5ms, application-code: 9ms)
+ GET /api/cart 200 in 123ms (next.js: 11ms, proxy.ts: 12ms, application-code: 100ms)
+ GET /api/admin/orders/1 404 in 142ms (next.js: 83ms, proxy.ts: 10ms, application-code: 48ms)
+ GET /api/auth/session 200 in 61ms (next.js: 20ms, proxy.ts: 12ms, application-code: 28ms)
+ GET /api/auth/session 200 in 181ms (next.js: 69ms, proxy.ts: 8ms, application-code: 104ms)
+ GET /api/cart 200 in 223ms (next.js: 35ms, proxy.ts: 15ms, application-code: 174ms)
+ GET /admin/orders 200 in 200ms (next.js: 26ms, proxy.ts: 48ms, application-code: 126ms)
+ GET /api/auth/session 200 in 77ms (next.js: 39ms, proxy.ts: 18ms, application-code: 20ms)
+ GET /api/auth/session 200 in 64ms (next.js: 20ms, proxy.ts: 4ms, application-code: 39ms)
+ GET /api/cart 200 in 92ms (next.js: 9ms, proxy.ts: 15ms, application-code: 69ms)
+ GET /api/auth/session 200 in 102ms (next.js: 38ms, proxy.ts: 25ms, application-code: 40ms)
+ GET /api/auth/session 200 in 30ms (next.js: 7ms, proxy.ts: 15ms, application-code: 8ms)
+Error: Route "/admin/orders/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at OrderDetail (src/app/admin/orders/[id]/page.tsx:8:11)
+   6 |
+   7 | export default async function OrderDetail({ params }: { params: { id: string } }) {
+>  8 |   const { id } = params;
+     |           ^
+   9 |   
+  10 |   let order: any = null;
+  11 |   let items: any[] = [];
+ GET /admin/orders/ORD-72YGBVDJ 200 in 471ms (next.js: 252ms, proxy.ts: 42ms, application-code: 177ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+ GET /api/auth/session 200 in 149ms (next.js: 57ms, proxy.ts: 41ms, application-code: 52ms)
+ GET /api/auth/session 200 in 36ms (next.js: 14ms, proxy.ts: 10ms, application-code: 12ms)
+ GET /api/auth/session 200 in 95ms (next.js: 23ms, proxy.ts: 50ms, application-code: 22ms)
+ GET /api/auth/session 200 in 17ms (next.js: 6ms, proxy.ts: 3ms, application-code: 8ms)
+ GET /checkout 200 in 257ms (next.js: 12ms, proxy.ts: 12ms, application-code: 233ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 446ms (next.js: 160ms, proxy.ts: 13ms, application-code: 274ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 469ms (next.js: 223ms, proxy.ts: 9ms, application-code: 237ms)
+ GET /api/auth/session 200 in 198ms (next.js: 132ms, proxy.ts: 26ms, application-code: 39ms)
+ GET /api/auth/session 200 in 16ms (next.js: 6ms, proxy.ts: 2ms, application-code: 8ms)
+ GET /checkout 200 in 122ms (next.js: 12ms, proxy.ts: 15ms, application-code: 95ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 544ms (next.js: 83ms, proxy.ts: 6ms, application-code: 455ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 551ms (next.js: 51ms, proxy.ts: 12ms, application-code: 488ms)
+ GET /checkout 200 in 222ms (next.js: 17ms, proxy.ts: 32ms, application-code: 173ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 333ms (next.js: 88ms, proxy.ts: 27ms, application-code: 218ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 355ms (next.js: 128ms, proxy.ts: 11ms, application-code: 216ms)
+ GET /checkout 200 in 229ms (next.js: 10ms, proxy.ts: 17ms, application-code: 202ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 389ms (next.js: 75ms, proxy.ts: 15ms, application-code: 298ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 385ms (next.js: 161ms, proxy.ts: 14ms, application-code: 210ms)
+ GET /api/auth/session 200 in 332ms (next.js: 138ms, proxy.ts: 78ms, application-code: 117ms)
+ GET /api/auth/session 200 in 39ms (next.js: 15ms, proxy.ts: 6ms, application-code: 18ms)
+ GET /api/auth/session 200 in 119ms (next.js: 48ms, proxy.ts: 30ms, application-code: 40ms)
+ GET /api/auth/session 200 in 12ms (next.js: 3ms, proxy.ts: 3ms, application-code: 6ms)
+ GET /api/auth/session 200 in 68ms (next.js: 33ms, proxy.ts: 8ms, application-code: 27ms)
+ GET /api/auth/session 200 in 21ms (next.js: 7ms, proxy.ts: 6ms, application-code: 8ms)
+ GET /api/auth/session 200 in 144ms (next.js: 54ms, proxy.ts: 68ms, application-code: 23ms)
+ GET /api/auth/session 200 in 16ms (next.js: 6ms, proxy.ts: 2ms, application-code: 8ms)
+ GET /checkout 200 in 91ms (next.js: 63ms, proxy.ts: 8ms, application-code: 20ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 266ms (next.js: 52ms, proxy.ts: 14ms, application-code: 199ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 255ms (next.js: 16ms, proxy.ts: 6ms, application-code: 234ms)
+ GET /checkout 200 in 789ms (next.js: 342ms, proxy.ts: 177ms, application-code: 270ms)
+ GET /checkout 200 in 294ms (next.js: 49ms, proxy.ts: 167ms, application-code: 78ms)
+ GET /checkout 200 in 84ms (next.js: 23ms, proxy.ts: 4ms, application-code: 57ms)
+ GET /checkout 200 in 90ms (next.js: 5ms, proxy.ts: 9ms, application-code: 76ms)
+ GET /checkout 200 in 121ms (next.js: 40ms, proxy.ts: 11ms, application-code: 70ms)
+ GET /checkout 200 in 63ms (next.js: 36ms, proxy.ts: 3ms, application-code: 24ms)
+ GET /checkout 200 in 51ms (next.js: 15ms, proxy.ts: 8ms, application-code: 29ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 1174ms (next.js: 458ms, proxy.ts: 171ms, application-code: 545ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 434ms (next.js: 12ms, proxy.ts: 55ms, application-code: 367ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 1069ms (next.js: 511ms, proxy.ts: 48ms, application-code: 510ms)
+ GET /checkout 200 in 12ms (next.js: 1.8ms, proxy.ts: 3ms, application-code: 8ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 396ms (next.js: 28ms, proxy.ts: 5ms, application-code: 363ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 199ms (next.js: 3ms, proxy.ts: 2ms, application-code: 194ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 247ms (next.js: 19ms, proxy.ts: 15ms, application-code: 214ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 533ms (next.js: 41ms, proxy.ts: 47ms, application-code: 444ms)
+ GET /checkout 200 in 58ms (next.js: 3ms, proxy.ts: 8ms, application-code: 47ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 488ms (next.js: 43ms, proxy.ts: 4ms, application-code: 440ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 423ms (next.js: 9ms, proxy.ts: 17ms, application-code: 397ms)
+ GET /checkout 200 in 68ms (next.js: 8ms, proxy.ts: 8ms, application-code: 52ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 239ms (next.js: 4ms, proxy.ts: 2ms, application-code: 233ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 412ms (next.js: 28ms, proxy.ts: 4ms, application-code: 380ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 225ms (next.js: 3ms, proxy.ts: 1.9ms, application-code: 221ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 481ms (next.js: 7ms, proxy.ts: 6ms, application-code: 469ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 556ms (next.js: 21ms, proxy.ts: 18ms, application-code: 517ms)
+ GET /checkout 200 in 68ms (next.js: 4ms, proxy.ts: 6ms, application-code: 58ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 259ms (next.js: 2ms, proxy.ts: 1.8ms, application-code: 255ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 240ms (next.js: 6ms, proxy.ts: 2ms, application-code: 232ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 228ms (next.js: 15ms, proxy.ts: 8ms, application-code: 205ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 267ms (next.js: 25ms, proxy.ts: 8ms, application-code: 234ms)
+ GET /checkout 200 in 76ms (next.js: 17ms, proxy.ts: 7ms, application-code: 53ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 229ms (next.js: 18ms, proxy.ts: 7ms, application-code: 205ms)
+ GET /checkout 200 in 58ms (next.js: 18ms, proxy.ts: 6ms, application-code: 35ms)
+ GET /checkout 200 in 74ms (next.js: 5ms, proxy.ts: 5ms, application-code: 65ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 301ms (next.js: 28ms, proxy.ts: 6ms, application-code: 267ms)
+ GET /checkout 200 in 96ms (next.js: 24ms, proxy.ts: 5ms, application-code: 67ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 303ms (next.js: 32ms, proxy.ts: 6ms, application-code: 265ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 304ms (next.js: 23ms, proxy.ts: 6ms, application-code: 276ms)
+ GET /checkout 200 in 67ms (next.js: 30ms, proxy.ts: 21ms, application-code: 16ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 358ms (next.js: 20ms, proxy.ts: 12ms, application-code: 327ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 339ms (next.js: 39ms, proxy.ts: 6ms, application-code: 294ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 310ms (next.js: 33ms, proxy.ts: 9ms, application-code: 268ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 272ms (next.js: 18ms, proxy.ts: 14ms, application-code: 240ms)
+ GET /checkout 200 in 144ms (next.js: 77ms, proxy.ts: 5ms, application-code: 62ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 309ms (next.js: 38ms, proxy.ts: 8ms, application-code: 263ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 351ms (next.js: 36ms, proxy.ts: 3ms, application-code: 311ms)
+ GET /checkout 200 in 182ms (next.js: 44ms, proxy.ts: 11ms, application-code: 127ms)
+ GET /checkout 200 in 161ms (next.js: 26ms, proxy.ts: 11ms, application-code: 124ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 538ms (next.js: 29ms, proxy.ts: 17ms, application-code: 492ms)
+ GET /checkout 200 in 218ms (next.js: 14ms, proxy.ts: 36ms, application-code: 168ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 675ms (next.js: 21ms, proxy.ts: 3ms, application-code: 650ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 700ms (next.js: 47ms, proxy.ts: 21ms, application-code: 631ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 689ms (next.js: 38ms, proxy.ts: 11ms, application-code: 641ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 628ms (next.js: 59ms, proxy.ts: 24ms, application-code: 544ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 713ms (next.js: 24ms, proxy.ts: 31ms, application-code: 657ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 635ms (next.js: 75ms, proxy.ts: 29ms, application-code: 532ms)
+ GET /checkout 200 in 471ms (next.js: 78ms, proxy.ts: 79ms, application-code: 314ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 543ms (next.js: 62ms, proxy.ts: 10ms, application-code: 471ms)
+ GET /checkout 200 in 196ms (next.js: 39ms, proxy.ts: 111ms, application-code: 46ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 600ms (next.js: 97ms, proxy.ts: 10ms, application-code: 494ms)
+ GET /checkout 200 in 85ms (next.js: 20ms, proxy.ts: 4ms, application-code: 61ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 505ms (next.js: 212ms, proxy.ts: 32ms, application-code: 261ms)
+ GET /checkout 200 in 73ms (next.js: 15ms, proxy.ts: 10ms, application-code: 48ms)
+ GET /checkout 200 in 67ms (next.js: 17ms, proxy.ts: 6ms, application-code: 43ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 540ms (next.js: 138ms, proxy.ts: 181ms, application-code: 220ms)
+ GET /checkout 200 in 67ms (next.js: 4ms, proxy.ts: 5ms, application-code: 57ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 269ms (next.js: 37ms, proxy.ts: 20ms, application-code: 212ms)
+ GET /checkout 200 in 75ms (next.js: 20ms, proxy.ts: 9ms, application-code: 46ms)
+ GET /checkout 200 in 57ms (next.js: 14ms, proxy.ts: 8ms, application-code: 34ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 322ms (next.js: 34ms, proxy.ts: 7ms, application-code: 281ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 264ms (next.js: 36ms, proxy.ts: 4ms, application-code: 224ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 299ms (next.js: 30ms, proxy.ts: 12ms, application-code: 257ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 238ms (next.js: 32ms, proxy.ts: 8ms, application-code: 198ms)
+ GET /checkout 200 in 66ms (next.js: 3ms, proxy.ts: 5ms, application-code: 57ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 277ms (next.js: 33ms, proxy.ts: 12ms, application-code: 232ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 296ms (next.js: 32ms, proxy.ts: 4ms, application-code: 259ms)
+ GET /checkout 200 in 114ms (next.js: 11ms, proxy.ts: 31ms, application-code: 72ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 254ms (next.js: 25ms, proxy.ts: 7ms, application-code: 222ms)
+ GET /checkout 200 in 70ms (next.js: 33ms, proxy.ts: 9ms, application-code: 28ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 322ms (next.js: 32ms, proxy.ts: 8ms, application-code: 283ms)
+ GET /checkout 200 in 93ms (next.js: 20ms, proxy.ts: 18ms, application-code: 55ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 313ms (next.js: 19ms, proxy.ts: 19ms, application-code: 275ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 274ms (next.js: 14ms, proxy.ts: 22ms, application-code: 237ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 267ms (next.js: 26ms, proxy.ts: 16ms, application-code: 225ms)
+ GET /checkout 200 in 69ms (next.js: 8ms, proxy.ts: 11ms, application-code: 51ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 280ms (next.js: 29ms, proxy.ts: 22ms, application-code: 229ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 266ms (next.js: 42ms, proxy.ts: 8ms, application-code: 215ms)
+ GET /checkout 200 in 62ms (next.js: 10ms, proxy.ts: 16ms, application-code: 36ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 253ms (next.js: 12ms, proxy.ts: 19ms, application-code: 222ms)
+ GET /checkout 200 in 83ms (next.js: 8ms, proxy.ts: 16ms, application-code: 59ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 279ms (next.js: 23ms, proxy.ts: 9ms, application-code: 247ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 234ms (next.js: 21ms, proxy.ts: 6ms, application-code: 208ms)
+ GET /checkout 200 in 58ms (next.js: 14ms, proxy.ts: 4ms, application-code: 41ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 244ms (next.js: 35ms, proxy.ts: 8ms, application-code: 201ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 251ms (next.js: 20ms, proxy.ts: 11ms, application-code: 220ms)
+ GET /checkout 200 in 112ms (next.js: 22ms, proxy.ts: 18ms, application-code: 72ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 346ms (next.js: 31ms, proxy.ts: 6ms, application-code: 310ms)
+ GET /checkout 200 in 74ms (next.js: 38ms, proxy.ts: 6ms, application-code: 31ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 295ms (next.js: 24ms, proxy.ts: 15ms, application-code: 256ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 268ms (next.js: 32ms, proxy.ts: 4ms, application-code: 232ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 248ms (next.js: 31ms, proxy.ts: 5ms, application-code: 212ms)
+ GET /checkout 200 in 64ms (next.js: 27ms, proxy.ts: 10ms, application-code: 27ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 249ms (next.js: 22ms, proxy.ts: 13ms, application-code: 215ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 259ms (next.js: 10ms, proxy.ts: 20ms, application-code: 229ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 232ms (next.js: 23ms, proxy.ts: 6ms, application-code: 203ms)
+ GET /checkout 200 in 78ms (next.js: 8ms, proxy.ts: 24ms, application-code: 46ms)
+ GET /checkout 200 in 98ms (next.js: 6ms, proxy.ts: 29ms, application-code: 63ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 310ms (next.js: 31ms, proxy.ts: 12ms, application-code: 266ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 240ms (next.js: 26ms, proxy.ts: 7ms, application-code: 206ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 242ms (next.js: 17ms, proxy.ts: 8ms, application-code: 218ms)
+ GET /checkout 200 in 82ms (next.js: 36ms, proxy.ts: 6ms, application-code: 39ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 260ms (next.js: 18ms, proxy.ts: 11ms, application-code: 231ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 272ms (next.js: 6ms, proxy.ts: 11ms, application-code: 254ms)
+ GET /checkout 200 in 76ms (next.js: 19ms, proxy.ts: 7ms, application-code: 50ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 290ms (next.js: 21ms, proxy.ts: 12ms, application-code: 257ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 304ms (next.js: 32ms, proxy.ts: 12ms, application-code: 260ms)
+ GET /checkout 200 in 97ms (next.js: 26ms, proxy.ts: 18ms, application-code: 53ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 286ms (next.js: 21ms, proxy.ts: 4ms, application-code: 262ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 293ms (next.js: 31ms, proxy.ts: 5ms, application-code: 257ms)
+ GET /checkout 200 in 69ms (next.js: 19ms, proxy.ts: 18ms, application-code: 32ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 279ms (next.js: 22ms, proxy.ts: 4ms, application-code: 253ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 314ms (next.js: 13ms, proxy.ts: 20ms, application-code: 280ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 271ms (next.js: 21ms, proxy.ts: 20ms, application-code: 230ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 252ms (next.js: 31ms, proxy.ts: 11ms, application-code: 210ms)
+ GET /checkout 200 in 117ms (next.js: 20ms, proxy.ts: 34ms, application-code: 63ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 265ms (next.js: 25ms, proxy.ts: 16ms, application-code: 224ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 244ms (next.js: 44ms, proxy.ts: 17ms, application-code: 183ms)
+ GET /checkout 200 in 95ms (next.js: 35ms, proxy.ts: 8ms, application-code: 52ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 274ms (next.js: 27ms, proxy.ts: 18ms, application-code: 229ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 241ms (next.js: 16ms, proxy.ts: 10ms, application-code: 216ms)
+ GET /checkout 200 in 122ms (next.js: 29ms, proxy.ts: 19ms, application-code: 74ms)
+ GET /checkout 200 in 72ms (next.js: 22ms, proxy.ts: 7ms, application-code: 44ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 274ms (next.js: 29ms, proxy.ts: 9ms, application-code: 235ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 286ms (next.js: 24ms, proxy.ts: 19ms, application-code: 243ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 293ms (next.js: 37ms, proxy.ts: 15ms, application-code: 241ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 231ms (next.js: 17ms, proxy.ts: 9ms, application-code: 205ms)
+ GET /checkout 200 in 116ms (next.js: 30ms, proxy.ts: 4ms, application-code: 81ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 292ms (next.js: 26ms, proxy.ts: 14ms, application-code: 251ms)
+ GET /checkout 200 in 93ms (next.js: 6ms, proxy.ts: 12ms, application-code: 75ms)
+ GET /checkout 200 in 93ms (next.js: 7ms, proxy.ts: 23ms, application-code: 63ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 299ms (next.js: 41ms, proxy.ts: 24ms, application-code: 233ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 306ms (next.js: 30ms, proxy.ts: 14ms, application-code: 262ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 282ms (next.js: 14ms, proxy.ts: 25ms, application-code: 244ms)
+ GET /checkout 200 in 115ms (next.js: 11ms, proxy.ts: 24ms, application-code: 79ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 259ms (next.js: 32ms, proxy.ts: 26ms, application-code: 200ms)
+ GET /checkout 200 in 112ms (next.js: 41ms, proxy.ts: 6ms, application-code: 65ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 322ms (next.js: 43ms, proxy.ts: 30ms, application-code: 249ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 233ms (next.js: 21ms, proxy.ts: 9ms, application-code: 204ms)
+ GET /checkout 200 in 142ms (next.js: 43ms, proxy.ts: 4ms, application-code: 95ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 309ms (next.js: 33ms, proxy.ts: 7ms, application-code: 270ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 256ms (next.js: 27ms, proxy.ts: 16ms, application-code: 214ms)
+ GET /checkout 200 in 94ms (next.js: 7ms, proxy.ts: 11ms, application-code: 76ms)
+ GET /checkout 200 in 57ms (next.js: 6ms, proxy.ts: 5ms, application-code: 46ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 335ms (next.js: 40ms, proxy.ts: 11ms, application-code: 284ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 267ms (next.js: 26ms, proxy.ts: 9ms, application-code: 232ms)
+ GET /checkout 200 in 65ms (next.js: 4ms, proxy.ts: 7ms, application-code: 54ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 299ms (next.js: 31ms, proxy.ts: 18ms, application-code: 250ms)
+ GET /checkout 200 in 96ms (next.js: 11ms, proxy.ts: 14ms, application-code: 71ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 306ms (next.js: 33ms, proxy.ts: 21ms, application-code: 251ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 301ms (next.js: 53ms, proxy.ts: 21ms, application-code: 227ms)
+ GET /checkout 200 in 86ms (next.js: 19ms, proxy.ts: 11ms, application-code: 56ms)
+ GET /checkout 200 in 74ms (next.js: 5ms, proxy.ts: 12ms, application-code: 57ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 277ms (next.js: 20ms, proxy.ts: 14ms, application-code: 243ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 254ms (next.js: 21ms, proxy.ts: 29ms, application-code: 205ms)
+ GET /checkout 200 in 108ms (next.js: 23ms, proxy.ts: 6ms, application-code: 79ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 289ms (next.js: 35ms, proxy.ts: 5ms, application-code: 249ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 248ms (next.js: 29ms, proxy.ts: 10ms, application-code: 210ms)
+ GET /checkout 200 in 111ms (next.js: 23ms, proxy.ts: 6ms, application-code: 82ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 281ms (next.js: 38ms, proxy.ts: 24ms, application-code: 219ms)
+ GET /checkout 200 in 80ms (next.js: 11ms, proxy.ts: 10ms, application-code: 58ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 273ms (next.js: 21ms, proxy.ts: 26ms, application-code: 226ms)
+ GET /checkout 200 in 87ms (next.js: 21ms, proxy.ts: 5ms, application-code: 62ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 287ms (next.js: 38ms, proxy.ts: 6ms, application-code: 243ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 265ms (next.js: 42ms, proxy.ts: 6ms, application-code: 216ms)
+ GET /checkout 200 in 75ms (next.js: 4ms, proxy.ts: 16ms, application-code: 56ms)
+ GET /checkout 200 in 81ms (next.js: 9ms, proxy.ts: 16ms, application-code: 56ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 310ms (next.js: 40ms, proxy.ts: 19ms, application-code: 251ms)
+ GET /checkout 200 in 54ms (next.js: 15ms, proxy.ts: 4ms, application-code: 35ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 325ms (next.js: 53ms, proxy.ts: 16ms, application-code: 255ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 279ms (next.js: 43ms, proxy.ts: 8ms, application-code: 227ms)
+ GET /checkout 200 in 78ms (next.js: 27ms, proxy.ts: 3ms, application-code: 48ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 272ms (next.js: 36ms, proxy.ts: 7ms, application-code: 229ms)
+ GET /checkout 200 in 62ms (next.js: 9ms, proxy.ts: 5ms, application-code: 48ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 300ms (next.js: 31ms, proxy.ts: 15ms, application-code: 253ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 269ms (next.js: 40ms, proxy.ts: 4ms, application-code: 226ms)
+ GET /checkout 200 in 63ms (next.js: 20ms, proxy.ts: 5ms, application-code: 38ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 277ms (next.js: 20ms, proxy.ts: 7ms, application-code: 250ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 216ms (next.js: 10ms, proxy.ts: 4ms, application-code: 202ms)
+ GET /checkout 200 in 62ms (next.js: 13ms, proxy.ts: 5ms, application-code: 43ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 278ms (next.js: 27ms, proxy.ts: 15ms, application-code: 236ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 278ms (next.js: 40ms, proxy.ts: 4ms, application-code: 233ms)
+ GET /checkout 200 in 73ms (next.js: 20ms, proxy.ts: 16ms, application-code: 37ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 267ms (next.js: 25ms, proxy.ts: 25ms, application-code: 217ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 285ms (next.js: 22ms, proxy.ts: 15ms, application-code: 247ms)
+ GET /checkout 200 in 67ms (next.js: 3ms, proxy.ts: 16ms, application-code: 47ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 257ms (next.js: 37ms, proxy.ts: 4ms, application-code: 217ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 263ms (next.js: 25ms, proxy.ts: 5ms, application-code: 234ms)
+ GET /checkout 200 in 72ms (next.js: 18ms, proxy.ts: 8ms, application-code: 47ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 290ms (next.js: 31ms, proxy.ts: 9ms, application-code: 250ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 232ms (next.js: 22ms, proxy.ts: 5ms, application-code: 205ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 274ms (next.js: 28ms, proxy.ts: 9ms, application-code: 236ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 224ms (next.js: 33ms, proxy.ts: 4ms, application-code: 187ms)
+ GET /checkout 200 in 47ms (next.js: 14ms, proxy.ts: 10ms, application-code: 23ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 248ms (next.js: 23ms, proxy.ts: 7ms, application-code: 217ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 259ms (next.js: 20ms, proxy.ts: 5ms, application-code: 235ms)
+ GET /checkout 200 in 108ms (next.js: 7ms, proxy.ts: 32ms, application-code: 69ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 224ms (next.js: 13ms, proxy.ts: 5ms, application-code: 207ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 275ms (next.js: 32ms, proxy.ts: 3ms, application-code: 240ms)
+ GET /checkout 200 in 82ms (next.js: 35ms, proxy.ts: 6ms, application-code: 41ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 246ms (next.js: 27ms, proxy.ts: 12ms, application-code: 207ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 270ms (next.js: 29ms, proxy.ts: 8ms, application-code: 232ms)
+ GET /checkout 200 in 84ms (next.js: 19ms, proxy.ts: 8ms, application-code: 57ms)
+ GET /checkout 200 in 49ms (next.js: 3ms, proxy.ts: 6ms, application-code: 40ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 247ms (next.js: 7ms, proxy.ts: 10ms, application-code: 229ms)
+ GET /checkout 200 in 81ms (next.js: 5ms, proxy.ts: 11ms, application-code: 65ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 253ms (next.js: 26ms, proxy.ts: 7ms, application-code: 220ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 265ms (next.js: 38ms, proxy.ts: 6ms, application-code: 221ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 308ms (next.js: 15ms, proxy.ts: 9ms, application-code: 284ms)
+ GET /checkout 200 in 94ms (next.js: 13ms, proxy.ts: 18ms, application-code: 63ms)
+ GET /checkout 200 in 108ms (next.js: 33ms, proxy.ts: 14ms, application-code: 60ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 310ms (next.js: 15ms, proxy.ts: 18ms, application-code: 277ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 296ms (next.js: 39ms, proxy.ts: 5ms, application-code: 251ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 267ms (next.js: 18ms, proxy.ts: 31ms, application-code: 219ms)
+ GET /checkout 200 in 66ms (next.js: 15ms, proxy.ts: 4ms, application-code: 47ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 227ms (next.js: 23ms, proxy.ts: 15ms, application-code: 188ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 262ms (next.js: 32ms, proxy.ts: 7ms, application-code: 222ms)
+ GET /checkout 200 in 117ms (next.js: 22ms, proxy.ts: 19ms, application-code: 77ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 277ms (next.js: 36ms, proxy.ts: 8ms, application-code: 233ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 220ms (next.js: 17ms, proxy.ts: 16ms, application-code: 187ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 298ms (next.js: 31ms, proxy.ts: 17ms, application-code: 250ms)
+ GET /checkout 200 in 81ms (next.js: 15ms, proxy.ts: 6ms, application-code: 59ms)
+ GET /checkout 200 in 56ms (next.js: 9ms, proxy.ts: 4ms, application-code: 44ms)
+ GET /checkout 200 in 69ms (next.js: 3ms, proxy.ts: 7ms, application-code: 59ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 315ms (next.js: 34ms, proxy.ts: 20ms, application-code: 262ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 279ms (next.js: 15ms, proxy.ts: 11ms, application-code: 253ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 273ms (next.js: 26ms, proxy.ts: 7ms, application-code: 240ms)
+ GET /checkout 200 in 83ms (next.js: 7ms, proxy.ts: 17ms, application-code: 59ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 273ms (next.js: 23ms, proxy.ts: 19ms, application-code: 231ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 258ms (next.js: 29ms, proxy.ts: 19ms, application-code: 209ms)
+ GET /checkout 200 in 87ms (next.js: 16ms, proxy.ts: 26ms, application-code: 45ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 246ms (next.js: 24ms, proxy.ts: 17ms, application-code: 206ms)
+ GET /checkout 200 in 66ms (next.js: 3ms, proxy.ts: 4ms, application-code: 59ms)
+ GET /checkout 200 in 66ms (next.js: 4ms, proxy.ts: 21ms, application-code: 41ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 291ms (next.js: 13ms, proxy.ts: 32ms, application-code: 246ms)
+ GET /checkout 200 in 64ms (next.js: 3ms, proxy.ts: 15ms, application-code: 46ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 308ms (next.js: 28ms, proxy.ts: 6ms, application-code: 273ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 283ms (next.js: 35ms, proxy.ts: 6ms, application-code: 241ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 287ms (next.js: 25ms, proxy.ts: 9ms, application-code: 253ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 274ms (next.js: 14ms, proxy.ts: 28ms, application-code: 232ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 251ms (next.js: 29ms, proxy.ts: 6ms, application-code: 215ms)
+ GET /checkout 200 in 118ms (next.js: 9ms, proxy.ts: 37ms, application-code: 71ms)
+ GET /checkout 200 in 80ms (next.js: 4ms, proxy.ts: 20ms, application-code: 56ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 271ms (next.js: 17ms, proxy.ts: 7ms, application-code: 247ms)
+ GET /checkout 200 in 89ms (next.js: 9ms, proxy.ts: 20ms, application-code: 60ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 268ms (next.js: 21ms, proxy.ts: 4ms, application-code: 243ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 311ms (next.js: 28ms, proxy.ts: 4ms, application-code: 278ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 254ms (next.js: 30ms, proxy.ts: 7ms, application-code: 217ms)
+ GET /checkout 200 in 59ms (next.js: 24ms, proxy.ts: 3ms, application-code: 33ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 296ms (next.js: 39ms, proxy.ts: 29ms, application-code: 228ms)
+ GET /checkout 200 in 81ms (next.js: 14ms, proxy.ts: 19ms, application-code: 47ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 314ms (next.js: 51ms, proxy.ts: 14ms, application-code: 248ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 271ms (next.js: 22ms, proxy.ts: 20ms, application-code: 230ms)
+ GET /checkout 200 in 86ms (next.js: 16ms, proxy.ts: 7ms, application-code: 63ms)
+ GET /checkout 200 in 46ms (next.js: 4ms, proxy.ts: 8ms, application-code: 34ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 281ms (next.js: 30ms, proxy.ts: 10ms, application-code: 241ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 304ms (next.js: 40ms, proxy.ts: 6ms, application-code: 257ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 238ms (next.js: 11ms, proxy.ts: 14ms, application-code: 213ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 259ms (next.js: 33ms, proxy.ts: 7ms, application-code: 219ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 281ms (next.js: 25ms, proxy.ts: 4ms, application-code: 252ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 275ms (next.js: 36ms, proxy.ts: 17ms, application-code: 222ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 302ms (next.js: 35ms, proxy.ts: 8ms, application-code: 259ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 211ms (next.js: 18ms, proxy.ts: 6ms, application-code: 186ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 212ms (next.js: 6ms, proxy.ts: 7ms, application-code: 199ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 244ms (next.js: 21ms, proxy.ts: 14ms, application-code: 209ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 256ms (next.js: 10ms, proxy.ts: 24ms, application-code: 221ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 242ms (next.js: 5ms, proxy.ts: 8ms, application-code: 230ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 241ms (next.js: 14ms, proxy.ts: 3ms, application-code: 223ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 241ms (next.js: 34ms, proxy.ts: 5ms, application-code: 202ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 259ms (next.js: 20ms, proxy.ts: 12ms, application-code: 227ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 228ms (next.js: 14ms, proxy.ts: 14ms, application-code: 200ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 221ms (next.js: 21ms, proxy.ts: 12ms, application-code: 188ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 200ms (next.js: 22ms, proxy.ts: 3ms, application-code: 175ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 238ms (next.js: 5ms, proxy.ts: 4ms, application-code: 228ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 220ms (next.js: 9ms, proxy.ts: 7ms, application-code: 203ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 216ms (next.js: 24ms, proxy.ts: 4ms, application-code: 188ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 208ms (next.js: 5ms, proxy.ts: 24ms, application-code: 179ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 194ms (next.js: 3ms, proxy.ts: 2ms, application-code: 189ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 228ms (next.js: 6ms, proxy.ts: 3ms, application-code: 220ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 237ms (next.js: 5ms, proxy.ts: 3ms, application-code: 229ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 206ms (next.js: 3ms, proxy.ts: 1.8ms, application-code: 201ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 187ms (next.js: 3ms, proxy.ts: 1.8ms, application-code: 182ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 260ms (next.js: 2ms, proxy.ts: 1.9ms, application-code: 255ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 225ms (next.js: 2ms, proxy.ts: 1.9ms, application-code: 220ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 190ms (next.js: 3ms, proxy.ts: 1.9ms, application-code: 186ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 226ms (next.js: 2ms, proxy.ts: 1.8ms, application-code: 222ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 168ms (next.js: 4ms, proxy.ts: 1.9ms, application-code: 163ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 171ms (next.js: 3ms, proxy.ts: 1.7ms, application-code: 167ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 165ms (next.js: 3ms, proxy.ts: 3ms, application-code: 159ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 222ms (next.js: 3ms, proxy.ts: 4ms, application-code: 215ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 201ms (next.js: 3ms, proxy.ts: 3ms, application-code: 196ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 227ms (next.js: 2ms, proxy.ts: 1.9ms, application-code: 223ms)
+✓ Compiled in 885ms
+ GET /api/auth/session 200 in 353ms (next.js: 245ms, proxy.ts: 38ms, application-code: 70ms)
+ GET /api/auth/session 200 in 15ms (next.js: 5ms, proxy.ts: 1.8ms, application-code: 8ms)
+ GET /checkout 200 in 350ms (next.js: 160ms, proxy.ts: 16ms, application-code: 174ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 560ms (next.js: 50ms, proxy.ts: 29ms, application-code: 481ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 547ms (next.js: 193ms, proxy.ts: 17ms, application-code: 337ms)
+ GET /checkout 200 in 296ms (next.js: 153ms, proxy.ts: 19ms, application-code: 124ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 524ms (next.js: 229ms, proxy.ts: 24ms, application-code: 272ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 541ms (next.js: 208ms, proxy.ts: 8ms, application-code: 325ms)
+✓ Compiled in 473ms
+ GET /checkout 200 in 1060ms (next.js: 108ms, proxy.ts: 123ms, application-code: 829ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 1209ms (next.js: 798ms, proxy.ts: 112ms, application-code: 299ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 1375ms (next.js: 590ms, proxy.ts: 156ms, application-code: 629ms)
+ GET /checkout 200 in 274ms (next.js: 22ms, proxy.ts: 27ms, application-code: 225ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 476ms (next.js: 202ms, proxy.ts: 40ms, application-code: 235ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 516ms (next.js: 151ms, proxy.ts: 61ms, application-code: 305ms)
+ POST /api/admin/orders/ORD-72YGBVDJ 200 in 3.5s (next.js: 2.8s, proxy.ts: 71ms, application-code: 705ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 377ms (next.js: 29ms, proxy.ts: 25ms, application-code: 323ms)
+ GET /api/auth/session 200 in 69ms (next.js: 40ms, proxy.ts: 9ms, application-code: 21ms)
+ GET /api/auth/session 200 in 135ms (next.js: 13ms, proxy.ts: 2ms, application-code: 120ms)
+ GET /api/account/vault 200 in 597ms (next.js: 125ms, proxy.ts: 15ms, application-code: 458ms)
+ GET /account 200 in 115ms (next.js: 84ms, proxy.ts: 12ms, application-code: 19ms)
+ GET /api/account/vault 200 in 496ms (next.js: 2ms, proxy.ts: 4ms, application-code: 490ms)
+ POST /api/admin/orders/ORD-72YGBVDJ 200 in 133ms (next.js: 24ms, proxy.ts: 11ms, application-code: 99ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 335ms (next.js: 44ms, proxy.ts: 4ms, application-code: 286ms)
+ GET /api/account/vault 200 in 491ms (next.js: 6ms, proxy.ts: 8ms, application-code: 476ms)
+ POST /api/admin/orders/ORD-72YGBVDJ 200 in 121ms (next.js: 8ms, proxy.ts: 15ms, application-code: 98ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 298ms (next.js: 8ms, proxy.ts: 3ms, application-code: 286ms)
+ GET /api/account/vault 200 in 522ms (next.js: 3ms, proxy.ts: 5ms, application-code: 515ms)
+ GET /api/account/vault 200 in 477ms (next.js: 7ms, proxy.ts: 17ms, application-code: 453ms)
+ GET /api/account/vault 200 in 499ms (next.js: 9ms, proxy.ts: 30ms, application-code: 460ms)
+ GET /admin/orders 200 in 237ms (next.js: 106ms, proxy.ts: 9ms, application-code: 121ms)
+ GET /api/account/vault 200 in 503ms (next.js: 16ms, proxy.ts: 4ms, application-code: 483ms)
+ POST /api/account/profile 200 in 160ms (next.js: 68ms, proxy.ts: 7ms, application-code: 84ms)
+ GET /api/auth/csrf 200 in 18ms (next.js: 10ms, proxy.ts: 3ms, application-code: 5ms)
+ POST /api/auth/session 200 in 174ms (next.js: 164ms, proxy.ts: 4ms, application-code: 7ms)
+ GET /account 200 in 178ms (next.js: 6ms, proxy.ts: 4ms, application-code: 168ms)
+ POST /api/auth/_log 200 in 18ms (next.js: 4ms, proxy.ts: 4ms, application-code: 9ms)
+ GET /api/auth/session 200 in 55ms (next.js: 34ms, proxy.ts: 13ms, application-code: 9ms)
+ GET /api/auth/session 200 in 64ms (next.js: 9ms, proxy.ts: 4ms, application-code: 51ms)
+ GET /api/auth/session 200 in 24ms (next.js: 3ms, proxy.ts: 7ms, application-code: 14ms)
+ GET /api/cart 200 in 746ms (next.js: 46ms, proxy.ts: 4ms, application-code: 697ms)
+ GET /api/account/vault 200 in 816ms (next.js: 8ms, proxy.ts: 28ms, application-code: 779ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 369ms (next.js: 20ms, proxy.ts: 15ms, application-code: 334ms)
+ GET /api/auth/session 200 in 83ms (next.js: 44ms, proxy.ts: 30ms, application-code: 9ms)
+ GET /api/auth/session 200 in 15ms (next.js: 6ms, proxy.ts: 3ms, application-code: 6ms)
+ GET /api/account/vault 200 in 541ms (next.js: 19ms, proxy.ts: 32ms, application-code: 490ms)
+ GET /api/auth/session 200 in 67ms (next.js: 34ms, proxy.ts: 15ms, application-code: 19ms)
+ GET /api/auth/session 200 in 46ms (next.js: 5ms, proxy.ts: 33ms, application-code: 9ms)
+ GET /api/account/vault 200 in 534ms (next.js: 13ms, proxy.ts: 13ms, application-code: 508ms)
+ GET /api/auth/session 200 in 29ms (next.js: 13ms, proxy.ts: 4ms, application-code: 13ms)
+ GET /api/auth/session 200 in 30ms (next.js: 6ms, proxy.ts: 3ms, application-code: 21ms)
+ GET /api/account/vault 200 in 562ms (next.js: 4ms, proxy.ts: 6ms, application-code: 552ms)
+ GET /account 200 in 202ms (next.js: 14ms, proxy.ts: 44ms, application-code: 143ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 379ms (next.js: 110ms, proxy.ts: 15ms, application-code: 254ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 404ms (next.js: 62ms, proxy.ts: 18ms, application-code: 324ms)
+ GET / 200 in 58ms (next.js: 31ms, proxy.ts: 7ms, application-code: 20ms)
+[browser] Image with src "/assets/grid-2.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[browser] Image with src "/assets/grid-1.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+ GET /account 200 in 52ms (next.js: 12ms, proxy.ts: 15ms, application-code: 26ms)
+ GET /api/account/vault 200 in 493ms (next.js: 6ms, proxy.ts: 9ms, application-code: 478ms)
+ GET /api/auth/session 200 in 41ms (next.js: 16ms, proxy.ts: 7ms, application-code: 18ms)
+ GET /api/auth/session 200 in 28ms (next.js: 11ms, proxy.ts: 7ms, application-code: 11ms)
+ GET /api/auth/session 200 in 39ms (next.js: 19ms, proxy.ts: 10ms, application-code: 11ms)
+ GET /api/auth/session 200 in 19ms (next.js: 8ms, proxy.ts: 3ms, application-code: 8ms)
+ GET /api/account/vault 200 in 558ms (next.js: 5ms, proxy.ts: 10ms, application-code: 543ms)
+ GET /account 200 in 136ms (next.js: 55ms, proxy.ts: 36ms, application-code: 45ms)
+✓ Compiled in 432ms
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 454ms (next.js: 88ms, proxy.ts: 40ms, application-code: 326ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 503ms (next.js: 190ms, proxy.ts: 31ms, application-code: 282ms)
+ GET /api/auth/session 200 in 65ms (next.js: 42ms, proxy.ts: 14ms, application-code: 9ms)
+ GET /api/auth/session 200 in 21ms (next.js: 8ms, proxy.ts: 2ms, application-code: 11ms)
+ GET /api/account/vault 200 in 1950ms (next.js: 10ms, proxy.ts: 23ms, application-code: 1917ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 398ms (next.js: 70ms, proxy.ts: 22ms, application-code: 306ms)
+ GET /api/auth/session 200 in 23ms (next.js: 9ms, proxy.ts: 6ms, application-code: 8ms)
+ GET /api/auth/session 200 in 47ms (next.js: 33ms, proxy.ts: 1.3ms, application-code: 13ms)
+ GET /api/cart 200 in 108ms (next.js: 14ms, proxy.ts: 6ms, application-code: 89ms)
+ GET /api/auth/session 200 in 37ms (next.js: 19ms, proxy.ts: 5ms, application-code: 12ms)
+ GET /api/auth/session 200 in 18ms (next.js: 6ms, proxy.ts: 3ms, application-code: 9ms)
+ GET /api/account/vault 200 in 563ms (next.js: 7ms, proxy.ts: 6ms, application-code: 550ms)
+ GET /api/auth/session 200 in 50ms (next.js: 30ms, proxy.ts: 10ms, application-code: 10ms)
+ GET /api/auth/session 200 in 16ms (next.js: 7ms, proxy.ts: 3ms, application-code: 6ms)
+ GET /api/account/vault 200 in 495ms (next.js: 11ms, proxy.ts: 14ms, application-code: 470ms)
+ GET /account 200 in 45ms (next.js: 9ms, proxy.ts: 8ms, application-code: 27ms)
+ GET /catalog/crystal-embellished-sherwani 200 in 177ms (next.js: 66ms, proxy.ts: 7ms, application-code: 104ms)
+ GET /api/account/vault 200 in 454ms (next.js: 4ms, proxy.ts: 5ms, application-code: 445ms)
+ GET /catalog/crystal-embellished-sherwani 200 in 111ms (next.js: 17ms, proxy.ts: 5ms, application-code: 89ms)
+ GET /account 200 in 57ms (next.js: 4ms, proxy.ts: 6ms, application-code: 47ms)
+ GET /api/auth/session 200 in 24ms (next.js: 15ms, proxy.ts: 5ms, application-code: 4ms)
+ GET /api/auth/session 200 in 19ms (next.js: 9ms, proxy.ts: 3ms, application-code: 7ms)
+ GET /api/auth/session 200 in 10ms (next.js: 3ms, proxy.ts: 2ms, application-code: 5ms)
+ GET /api/cart 200 in 81ms (next.js: 4ms, proxy.ts: 3ms, application-code: 74ms)
+ GET /api/account/vault 200 in 481ms (next.js: 6ms, proxy.ts: 8ms, application-code: 466ms)
+[browser] Image with src "/assets/menswear-sherwani.jpg" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+ GET /catalog/architectural-velvet-bandhgala 200 in 261ms (next.js: 10ms, proxy.ts: 6ms, application-code: 246ms)
+ GET / 200 in 39ms (next.js: 7ms, proxy.ts: 13ms, application-code: 19ms)
+[browser] Image with src "/assets/grid-2.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[browser] Image with src "/assets/grid-1.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+ GET /api/auth/session 200 in 73ms (next.js: 12ms, proxy.ts: 7ms, application-code: 54ms)
+ GET /api/auth/session 200 in 16ms (next.js: 6ms, proxy.ts: 3ms, application-code: 8ms)
+ GET /api/auth/session 200 in 53ms (next.js: 32ms, proxy.ts: 6ms, application-code: 15ms)
+ GET /api/auth/session 200 in 26ms (next.js: 10ms, proxy.ts: 4ms, application-code: 12ms)
+ GET /admin/orders 200 in 150ms (next.js: 22ms, proxy.ts: 7ms, application-code: 122ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+ GET /admin/orders/ORD-BPLIUDN6 200 in 287ms (next.js: 16ms, proxy.ts: 6ms, application-code: 266ms)
+ GET /admin/orders/ORD-BPLIUDN6 200 in 233ms (next.js: 16ms, proxy.ts: 7ms, application-code: 210ms)
+ GET /api/auth/session 200 in 26ms (next.js: 10ms, proxy.ts: 4ms, application-code: 12ms)
+ GET /api/auth/session 200 in 20ms (next.js: 7ms, proxy.ts: 4ms, application-code: 9ms)
+ GET /api/auth/session 200 in 78ms (next.js: 25ms, proxy.ts: 14ms, application-code: 40ms)
+ GET /api/auth/session 200 in 21ms (next.js: 10ms, proxy.ts: 1.9ms, application-code: 9ms)
+✓ Compiled in 263ms
+ GET / 200 in 189ms (next.js: 22ms, proxy.ts: 14ms, application-code: 153ms)
+ GET /admin/orders/ORD-2SVUMPHQ 200 in 469ms (next.js: 115ms, proxy.ts: 13ms, application-code: 341ms)
+ GET /admin/orders/ORD-BPLIUDN6 200 in 504ms (next.js: 139ms, proxy.ts: 14ms, application-code: 351ms)
+ GET /api/auth/session 200 in 55ms (next.js: 25ms, proxy.ts: 13ms, application-code: 18ms)
+ GET /api/auth/session 200 in 47ms (next.js: 23ms, proxy.ts: 5ms, application-code: 19ms)
+ DELETE /api/admin/orders/ORD-BPLIUDN6 200 in 243ms (next.js: 25ms, proxy.ts: 21ms, application-code: 196ms)
+ GET /admin/orders 200 in 152ms (next.js: 7ms, proxy.ts: 14ms, application-code: 131ms)
+ GET /admin/orders/ORD-8XD9D0Q9 200 in 317ms (next.js: 18ms, proxy.ts: 7ms, application-code: 292ms)
+ DELETE /api/admin/orders/ORD-8XD9D0Q9 200 in 194ms (next.js: 15ms, proxy.ts: 6ms, application-code: 174ms)
+ GET /admin/orders 200 in 112ms (next.js: 3ms, proxy.ts: 4ms, application-code: 105ms)
+ GET /admin/orders/ORD-PK3L9T8A 200 in 338ms (next.js: 11ms, proxy.ts: 6ms, application-code: 321ms)
+ DELETE /api/admin/orders/ORD-PK3L9T8A 200 in 201ms (next.js: 9ms, proxy.ts: 8ms, application-code: 185ms)
+ GET /admin/orders 200 in 112ms (next.js: 6ms, proxy.ts: 5ms, application-code: 101ms)
+ GET /api/auth/session 200 in 22ms (next.js: 9ms, proxy.ts: 4ms, application-code: 9ms)
+ GET /api/auth/session 200 in 23ms (next.js: 5ms, proxy.ts: 2ms, application-code: 15ms)
+ GET /account 200 in 57ms (next.js: 11ms, proxy.ts: 15ms, application-code: 31ms)
+ GET /api/account/vault 200 in 514ms (next.js: 4ms, proxy.ts: 7ms, application-code: 503ms)
+ GET /account 200 in 58ms (next.js: 4ms, proxy.ts: 8ms, application-code: 46ms)
+ GET /api/auth/session 200 in 47ms (next.js: 31ms, proxy.ts: 7ms, application-code: 9ms)
+ GET /api/auth/session 200 in 24ms (next.js: 8ms, proxy.ts: 6ms, application-code: 9ms)
+ GET /api/auth/session 200 in 14ms (next.js: 7ms, proxy.ts: 3ms, application-code: 5ms)
+ GET /api/cart 200 in 122ms (next.js: 4ms, proxy.ts: 3ms, application-code: 115ms)
+ GET /api/account/vault 200 in 432ms (next.js: 8ms, proxy.ts: 12ms, application-code: 412ms)
+ GET /admin/orders/ORD-72YGBVDJ 200 in 708ms (next.js: 16ms, proxy.ts: 12ms, application-code: 680ms)
+ DELETE /api/admin/orders/ORD-72YGBVDJ 200 in 191ms (next.js: 14ms, proxy.ts: 6ms, application-code: 171ms)
+ GET /admin/orders 200 in 85ms (next.js: 2ms, proxy.ts: 5ms, application-code: 78ms)
+ GET /api/auth/session 200 in 41ms (next.js: 19ms, proxy.ts: 7ms, application-code: 14ms)
+ GET /api/auth/session 200 in 16ms (next.js: 6ms, proxy.ts: 3ms, application-code: 7ms)
+ GET /api/account/vault 200 in 492ms (next.js: 6ms, proxy.ts: 9ms, application-code: 478ms)
+ GET /account 200 in 65ms (next.js: 7ms, proxy.ts: 7ms, application-code: 51ms)
+ GET /api/auth/session 200 in 26ms (next.js: 16ms, proxy.ts: 3ms, application-code: 7ms)
+ GET /api/auth/session 200 in 20ms (next.js: 4ms, proxy.ts: 2ms, application-code: 14ms)
+ GET /api/auth/session 200 in 11ms (next.js: 2ms, proxy.ts: 1.8ms, application-code: 6ms)
+ GET /api/cart 200 in 87ms (next.js: 5ms, proxy.ts: 2ms, application-code: 80ms)
+ GET /api/account/vault 200 in 467ms (next.js: 6ms, proxy.ts: 6ms, application-code: 455ms)
+ GET /api/auth/session 200 in 51ms (next.js: 28ms, proxy.ts: 11ms, application-code: 12ms)
+ GET /api/auth/session 200 in 63ms (next.js: 39ms, proxy.ts: 13ms, application-code: 12ms)
+ GET /api/account/vault 200 in 468ms (next.js: 9ms, proxy.ts: 12ms, application-code: 447ms)
+ GET /account 200 in 43ms (next.js: 8ms, proxy.ts: 14ms, application-code: 20ms)
+ GET /api/account/vault 200 in 495ms (next.js: 9ms, proxy.ts: 11ms, application-code: 475ms)

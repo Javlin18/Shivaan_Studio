@@ -89,13 +89,31 @@ export default function OrderActionTable({ orders }: { orders: any[] }) {
               
               const isSelected = selectedIds.has(order.id);
 
+              let textColorClass = 'text-ink';
+              let pointerClass = 'bg-ink';
+
+              if (order.status === 'Pending Payment') {
+                textColorClass = 'text-[#d9534f]';
+                pointerClass = 'bg-[#d9534f]';
+              } else if (order.status === 'Processing' || order.status === 'Paid') {
+                textColorClass = 'text-orange-800';
+                pointerClass = 'bg-orange-600';
+              } else if (order.status === 'Delivered') {
+                textColorClass = 'text-emerald-800';
+                pointerClass = 'bg-emerald-600';
+              }
+
               return (
-                <tr key={order.id} className={`transition-colors group cursor-pointer ${isSelected ? 'bg-gray-100' : 'hover:bg-[#fafafa]'}`}>
-                  <td className="p-5">
+                <tr 
+                  key={order.id} 
+                  onClick={() => router.push('/admin/orders/' + order.id)}
+                  className={`transition-colors group cursor-pointer ${isSelected ? 'bg-gray-100' : 'hover:bg-[#fafafa]'}`}
+                >
+                  <td className="p-5" onClick={(e) => e.stopPropagation()}>
                     <input 
                       type="checkbox"
                       checked={isSelected}
-                      onChange={() => toggleRow(order.id)}
+                      onChange={(e) => toggleRow(order.id)}
                       className="appearance-none w-3 h-3 border border-line checked:bg-ink cursor-pointer" 
                     />
                   </td>
@@ -108,8 +126,8 @@ export default function OrderActionTable({ orders }: { orders: any[] }) {
                   <td className="p-5 text-[11px] font-display text-ink tracking-wide font-medium">INR {order.total_amount?.toLocaleString() || "0"}</td>
                   <td className="p-5">
                     <div className="flex flex-col gap-1.5">
-                      <span className={`text-[9px] font-display uppercase tracking-widest flex items-center gap-2 ${isProcessing ? 'text-orange-600' : 'text-ink'}`}>
-                        <span className={`w-1 h-1 ${isProcessing ? 'border border-orange-600' : 'bg-ink'}`}></span> {order.status}
+                      <span className={`text-[9px] font-display uppercase tracking-widest flex items-center gap-2 ${textColorClass}`}>
+                        <span className={`w-1 h-1 ${pointerClass}`}></span> {order.status}
                       </span>
                     </div>
                   </td>

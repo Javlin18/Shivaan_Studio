@@ -9,13 +9,13 @@ export default async function DashboardLayout({
 }) {
 
   return (
-    <main className="mobile-p-16 admin-font-scope" style={{ minHeight: '100vh', padding: '64px 48px', maxWidth: '1400px', margin: '0 auto', background: 'var(--color-canvas)' }}>
-      <div className="flex-adaptive" style={{ display: 'flex', gap: '96px' }}>
-        <Sidebar />
-        <section style={{ flex: 1, minHeight: '500px' }}>
+    <main className="admin-font-scope flex" style={{ height: '100vh', overflow: 'hidden', background: 'var(--color-canvas)', width: '100%' }}>
+      <Sidebar />
+      <section style={{ flex: 1, padding: '48px 48px', height: '100vh', overflowY: 'auto', overflowX: 'hidden', display: 'flex', flexDirection: 'column' }}>
+        <div style={{ maxWidth: '1600px', width: '100%', margin: '0 auto' }}>
           {children}
-        </section>
-      </div>
+        </div>
+      </section>
     </main>
   );
 }

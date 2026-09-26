@@ -25,13 +25,13 @@ export default async function CustomersModule() {
       <div className="flex justify-between items-end border-b border-ink/10 pb-8">
         <div>
           <h1 className="text-2xl font-display uppercase tracking-widest text-ink font-medium">Client Directory</h1>
-          <p className="text-sm font-sans text-ink/70 mt-3 tracking-wide">Identity management, loyalty thresholds, and lifetime valuations.</p>
+          <p className="text-sm font-display text-ink/70 mt-3 tracking-wide">Identity management, loyalty thresholds, and lifetime valuations.</p>
         </div>
       </div>
 
       {/* Stark Filters */}
       <div className="flex flex-wrap gap-4 items-center">
-        <select className="px-4 py-3 text-xs font-sans font-medium uppercase tracking-wider bg-transparent border border-ink/30 text-ink outline-none appearance-none cursor-pointer focus:border-ink transition-colors">
+        <select className="px-4 py-3 text-xs font-display font-medium uppercase tracking-wider bg-transparent border border-ink/30 text-ink outline-none appearance-none cursor-pointer focus:border-ink transition-colors">
           <option>All Clients</option>
           <option>High Net Worth (&gt;1L INR)</option>
           <option>Dormant (90d+)</option>
@@ -42,7 +42,7 @@ export default async function CustomersModule() {
         <input 
           type="text" 
           placeholder="SEARCH IDENTITY VAULT..." 
-          className="px-6 py-3 w-80 text-xs font-sans font-medium uppercase tracking-wider bg-transparent border border-ink/30 text-ink outline-none placeholder:text-ink/40 focus:border-ink transition-colors"
+          className="px-6 py-3 w-80 text-xs font-display font-medium uppercase tracking-wider bg-transparent border border-ink/30 text-ink outline-none placeholder:text-ink/40 focus:border-ink transition-colors"
         />
       </div>
 
@@ -51,18 +51,18 @@ export default async function CustomersModule() {
         <table className="w-full text-left border-collapse">
           <thead>
             <tr className="border-b-2 border-ink">
-              <th className="p-5 text-xs font-sans font-semibold uppercase tracking-wider text-ink w-12"><input type="checkbox" className="appearance-none w-4 h-4 border border-ink/40 checked:bg-ink cursor-pointer" /></th>
-              <th className="p-5 text-xs font-sans font-semibold uppercase tracking-wider text-ink">Entity Profile</th>
-              <th className="p-5 text-xs font-sans font-semibold uppercase tracking-wider text-ink">Registration</th>
-              <th className="p-5 text-xs font-sans font-semibold uppercase tracking-wider text-ink">Transaction Count</th>
-              <th className="p-5 text-xs font-sans font-semibold uppercase tracking-wider text-ink">Lifetime Value</th>
+              <th className="p-5 text-xs font-display font-semibold uppercase tracking-wider text-ink w-12"><input type="checkbox" className="appearance-none w-4 h-4 border border-ink/40 checked:bg-ink cursor-pointer" /></th>
+              <th className="p-5 text-xs font-display font-semibold uppercase tracking-wider text-ink">Entity Profile</th>
+              <th className="p-5 text-xs font-display font-semibold uppercase tracking-wider text-ink">Registration</th>
+              <th className="p-5 text-xs font-display font-semibold uppercase tracking-wider text-ink">Transaction Count</th>
+              <th className="p-5 text-xs font-display font-semibold uppercase tracking-wider text-ink">Lifetime Value</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-line">
             
             {users.length === 0 ? (
                <tr>
-                 <td colSpan={5} className="p-10 text-center text-sm font-sans uppercase tracking-widest text-ink/50">
+                 <td colSpan={5} className="p-10 text-center text-sm font-display uppercase tracking-widest text-ink/50">
                     Identity vault is currently empty.
                  </td>
                </tr>
@@ -75,12 +75,12 @@ export default async function CustomersModule() {
                   <tr key={user.id} className="hover:bg-[#fafafa] transition-colors group cursor-pointer">
                     <td className="p-5"><input type="checkbox" className="appearance-none w-3 h-3 border border-line checked:bg-ink cursor-pointer" /></td>
                     <td className="p-5">
-                      <p className="text-[12px] font-sans text-ink tracking-wide uppercase font-semibold">{user.name || "Guest Entity"}</p>
-                      <p className="text-[10px] font-sans text-ink/40 tracking-wider lowercase">{user.email || "N/A"}</p>
+                      <p className="text-[12px] font-display text-ink tracking-wide uppercase font-semibold">{user.name || "Guest Entity"}</p>
+                      <p className="text-[10px] font-display text-ink/40 tracking-wider lowercase">{user.email || "N/A"}</p>
                     </td>
-                    <td className="p-5 text-[11px] font-sans text-ink/60">{dateStr}</td>
-                    <td className="p-5 text-[11px] font-sans text-ink tracking-wide">{user.order_count} ORDERS</td>
-                    <td className="p-5 text-[12px] font-sans font-medium text-ink tracking-wide">
+                    <td className="p-5 text-[11px] font-display text-ink/60">{dateStr}</td>
+                    <td className="p-5 text-[11px] font-display text-ink tracking-wide">{user.order_count} ORDERS</td>
+                    <td className="p-5 text-[12px] font-display font-medium text-ink tracking-wide">
                         INR {parseInt(user.lifetime_value).toLocaleString()}
                     </td>
                   </tr>
@@ -92,10 +92,10 @@ export default async function CustomersModule() {
         
         {/* Bulk Action Strip */}
         <div className="border-t border-line p-5 flex justify-between items-center bg-gray-50/50">
-          <span className="text-[11px] font-sans font-medium uppercase tracking-widest text-ink/60">0 Clients Selected</span>
+          <span className="text-[11px] font-display font-medium uppercase tracking-widest text-ink/60">0 Clients Selected</span>
           <div className="flex gap-4">
-             <button className="text-[11px] font-sans font-semibold uppercase tracking-widest text-ink hover:text-ink/60 transition-colors">Export Cohort</button>
-             <button className="text-[11px] font-sans font-semibold uppercase tracking-widest text-red-600 hover:text-red-400 transition-colors">Revoke Access</button>
+             <button className="text-[11px] font-display font-semibold uppercase tracking-widest text-ink hover:text-ink/60 transition-colors">Export Cohort</button>
+             <button className="text-[11px] font-display font-semibold uppercase tracking-widest text-red-600 hover:text-red-400 transition-colors">Revoke Access</button>
           </div>
         </div>
       </div>

@@ -20,7 +20,9 @@ export default function Header() {
   const [lastScrollY, setLastScrollY] = useState(0);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isOverLightBg, setIsOverLightBg] = useState(false);
+  const [searchPlaceholder, setSearchPlaceholder] = useState("Search...");
+  const [isFadingOut, setIsFadingOut] = useState(false);
+  const [searchValue, setSearchValue] = useState("");
 
   // Megamenu Engine State
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -46,30 +48,43 @@ export default function Header() {
         setHideHeader(false);
       }
       setLastScrollY(currentScrollY);
-
-      // Analyze collision with the bright canvas section
-      const lightSection = document.getElementById('light-section');
-      if (lightSection && isHome) {
-         const rect = lightSection.getBoundingClientRect();
-         // If the top edge rolls up past the header's height (60px) and bottom edge isn't scrolled past
-         if (rect.top <= 60 && rect.bottom >= 20) {
-            setIsOverLightBg(true);
-         } else {
-            setIsOverLightBg(false);
-         }
-      }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, [lastScrollY]);
 
+  // Search Placeholder Typewriter Effect
+  useEffect(() => {
+    const keywords = ["Search Kurtas...", "Search Western...", "Search Sherwanis...", "Search Tuxedos...", "Search Blazers...", "Search..."];
+    let i = 0;
+    const interval = setInterval(() => {
+      setIsFadingOut(true);
+      setTimeout(() => {
+        i = (i + 1) % keywords.length;
+        setSearchPlaceholder(keywords[i]);
+        setIsFadingOut(false);
+      }, 400); // Wait for CSS opacity scale animation
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
+  // Force Desktop Search Open
+  useEffect(() => {
+    const handleResize = () => {
+       if (window.innerWidth >= 768) setIsSearchOpen(true);
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   const linkStyle = {};
 
   return (
     <>
       <header 
-        className={`${(isHome && !activeDropdown && !isMobileMenuOpen) ? "header-transparent" : "header-light"} ${isOverLightBg ? "header-dark-text" : ""}`}
+        className={(isHome && !activeDropdown && !isMobileMenuOpen) ? "header-transparent" : "header-light"}
         onMouseLeave={handleMouseLeave}
         style={{
           position: 'fixed',
@@ -111,7 +126,7 @@ export default function Header() {
           <div style={{
             display: 'flex',
             alignItems: 'center',
-            background: isSearchOpen ? (isHome && !hideHeader && window.scrollY <= 120 ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.06)') : 'transparent',
+            background: isSearchOpen ? (isHome && !hideHeader && lastScrollY <= 120 ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.06)') : 'transparent',
             borderRadius: '24px',
             width: isSearchOpen ? (typeof window !== 'undefined' && window.innerWidth < 400 ? '160px' : '200px') : '24px',
             height: '36px',
@@ -122,17 +137,36 @@ export default function Header() {
             <button onClick={() => setIsSearchOpen(!isSearchOpen)} style={{ padding: 0, height: '24px', background: 'transparent', border: 'none', cursor: 'pointer', flexShrink: 0 }}>
               <svg style={{ width: '24px', height: '24px' }} viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
             </button>
-            <form onSubmit={(e) => { e.preventDefault(); const val = (e.target as any).elements.q.value; if(val) window.location.href = `/catalog?q=${val}`; }} style={{ flexGrow: 1, height: '100%', display: 'flex' }}>
+            <form onSubmit={(e) => { e.preventDefault(); const val = (e.target as any).elements.q.value; if(val) window.location.href = `/catalog?q=${val}`; }} style={{ position: 'relative', flexGrow: 1, height: '100%', display: 'flex' }}>
+              {/* Cinematic Animated Placeholder */}
+              {searchValue === "" && (
+                 <span style={{
+                    position: 'absolute',
+                    left: '8px',
+                    top: '50%',
+                    transform: isFadingOut ? 'translateY(-10px)' : 'translateY(-50%)',
+                    opacity: isFadingOut || !isSearchOpen ? 0 : 1,
+                    color: isHome && !hideHeader && lastScrollY <= 120 ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.4)',
+                    pointerEvents: 'none',
+                    fontSize: '13px',
+                    transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+                    whiteSpace: 'nowrap'
+                 }}>
+                    {searchPlaceholder}
+                 </span>
+              )}
               <input 
                 name="q"
                 type="text" 
-                placeholder="Search..."
+                value={searchValue}
+                onChange={(e) => setSearchValue(e.target.value)}
                 autoFocus={isSearchOpen}
                 onBlur={() => { /* optional close if empty */ }}
                 style={{ 
                   background: 'transparent', border: 'none', outline: 'none', width: '100%', height: '100%', paddingLeft: '8px',
                   opacity: isSearchOpen ? 1 : 0, transition: 'opacity 0.2s 0.1s',
-                  fontSize: '13px'
+                  fontSize: '13px',
+                  color: isHome && !hideHeader && lastScrollY <= 120 ? 'var(--color-canvas)' : 'var(--color-dark)'
                 }} 
               />
             </form>
@@ -160,11 +194,11 @@ export default function Header() {
             {session && accountHover && (
               <div style={{ position: 'absolute', top: '100%', right: '-20px', background: 'var(--color-canvas)', border: '1px solid var(--color-lines)', borderRadius: '8px', padding: '24px', width: '250px', zIndex: 100, display: 'flex', flexDirection: 'column', gap: '16px', boxShadow: '0 10px 40px rgba(0,0,0,0.1)' }}>
                 <p style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 600, borderBottom: '1px solid var(--color-lines)', paddingBottom: '16px', marginBottom: '8px', color: 'var(--color-text-secondary)' }}>My Account</p>
-                <a href="/account#profile" style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-dark)', textDecoration: 'none' }}>My Profile</a>
-                <a href="/account#orders" style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-dark)', textDecoration: 'none' }}>Order History</a>
-                <a href="/account#wishlist" style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-dark)', textDecoration: 'none' }}>Wishlist</a>
-                <a href="/account#recommendations" style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-dark)', textDecoration: 'none' }}>Recommendations</a>
-                <a href="/account#returns" style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-dark)', textDecoration: 'none' }}>Returns</a>
+                <Link href="/account#profile" style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-dark)', textDecoration: 'none' }}>My Profile</Link>
+                <Link href="/account#orders" style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-dark)', textDecoration: 'none' }}>Order History</Link>
+                <Link href="/account#wishlist" style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-dark)', textDecoration: 'none' }}>Wishlist</Link>
+                <Link href="/account#recommendations" style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-dark)', textDecoration: 'none' }}>Recommendations</Link>
+                <Link href="/account#returns" style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-dark)', textDecoration: 'none' }}>Returns</Link>
                 <div style={{ marginTop: '8px', paddingTop: '16px', borderTop: '1px solid var(--color-lines)' }}>
                   <button onClick={() => signOut({ callbackUrl: '/' })} style={{ fontSize: '11px', color: 'var(--color-text-secondary)', background: 'none', border: 'none', cursor: 'pointer', padding: 0, textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 500 }}>
                     Sign Out

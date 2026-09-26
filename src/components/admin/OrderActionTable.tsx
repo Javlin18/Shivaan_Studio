@@ -57,7 +57,7 @@ export default function OrderActionTable({ orders }: { orders: any[] }) {
       <table className="w-full text-left border-collapse">
         <thead>
           <tr className="border-b-2 border-ink">
-            <th className="p-5 text-xs font-sans font-semibold uppercase tracking-wider text-ink w-12">
+            <th className="p-5 text-xs font-display font-semibold uppercase tracking-wider text-ink w-12">
               <input 
                 type="checkbox" 
                 checked={orders.length > 0 && selectedIds.size === orders.length}
@@ -65,18 +65,18 @@ export default function OrderActionTable({ orders }: { orders: any[] }) {
                 className="appearance-none w-4 h-4 border border-ink/40 checked:bg-ink cursor-pointer" 
               />
             </th>
-            <th className="p-5 text-xs font-sans font-semibold uppercase tracking-wider text-ink">Docket</th>
-            <th className="p-5 text-xs font-sans font-semibold uppercase tracking-wider text-ink">Timestamp</th>
-            <th className="p-5 text-xs font-sans font-semibold uppercase tracking-wider text-ink">Client Entity</th>
-            <th className="p-5 text-xs font-sans font-semibold uppercase tracking-wider text-ink">Valuation</th>
-            <th className="p-5 text-xs font-sans font-semibold uppercase tracking-wider text-ink">Status</th>
+            <th className="p-5 text-xs font-display font-semibold uppercase tracking-wider text-ink">Docket</th>
+            <th className="p-5 text-xs font-display font-semibold uppercase tracking-wider text-ink">Timestamp</th>
+            <th className="p-5 text-xs font-display font-semibold uppercase tracking-wider text-ink">Client Entity</th>
+            <th className="p-5 text-xs font-display font-semibold uppercase tracking-wider text-ink">Valuation</th>
+            <th className="p-5 text-xs font-display font-semibold uppercase tracking-wider text-ink">Status</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-line">
           
           {orders.length === 0 ? (
              <tr>
-               <td colSpan={6} className="p-10 text-center text-sm font-sans uppercase tracking-widest text-ink/50">
+               <td colSpan={6} className="p-10 text-center text-sm font-display uppercase tracking-widest text-ink/50">
                   No active transaction ledgers.
                </td>
              </tr>
@@ -99,16 +99,16 @@ export default function OrderActionTable({ orders }: { orders: any[] }) {
                       className="appearance-none w-3 h-3 border border-line checked:bg-ink cursor-pointer" 
                     />
                   </td>
-                  <td className="p-5 text-[11px] font-sans text-ink font-semibold tracking-widest">{order.id}</td>
-                  <td className="p-5 text-[11px] font-sans text-ink/60">{dateStr}, {timeStr}</td>
+                  <td className="p-5 text-[11px] font-display text-ink font-semibold tracking-widest">{order.id}</td>
+                  <td className="p-5 text-[11px] font-display text-ink/60">{dateStr}, {timeStr}</td>
                   <td className="p-5">
-                    <p className="text-[11px] font-sans text-ink tracking-wide uppercase font-semibold">{order.client_name || "Guest Entity"}</p>
-                    <p className="text-[9px] font-sans text-ink/40 tracking-wider lowercase">{order.client_email || "N/A"}</p>
+                    <p className="text-[11px] font-display text-ink tracking-wide uppercase font-semibold">{order.client_name || "Guest Entity"}</p>
+                    <p className="text-[9px] font-display text-ink/40 tracking-wider lowercase">{order.client_email || "N/A"}</p>
                   </td>
-                  <td className="p-5 text-[11px] font-sans text-ink tracking-wide font-medium">INR {order.total_amount?.toLocaleString() || "0"}</td>
+                  <td className="p-5 text-[11px] font-display text-ink tracking-wide font-medium">INR {order.total_amount?.toLocaleString() || "0"}</td>
                   <td className="p-5">
                     <div className="flex flex-col gap-1.5">
-                      <span className={`text-[9px] font-sans uppercase tracking-widest flex items-center gap-2 ${isProcessing ? 'text-orange-600' : 'text-ink'}`}>
+                      <span className={`text-[9px] font-display uppercase tracking-widest flex items-center gap-2 ${isProcessing ? 'text-orange-600' : 'text-ink'}`}>
                         <span className={`w-1 h-1 ${isProcessing ? 'border border-orange-600' : 'bg-ink'}`}></span> {order.status}
                       </span>
                     </div>
@@ -122,17 +122,17 @@ export default function OrderActionTable({ orders }: { orders: any[] }) {
       
       {/* Bulk Action Strip */}
       <div className="border-t border-line p-5 flex justify-between items-center bg-gray-50/50">
-        <span className="text-xs font-sans font-medium uppercase tracking-widest text-ink/60">{selectedIds.size} Nodes Selected</span>
+        <span className="text-xs font-display font-medium uppercase tracking-widest text-ink/60">{selectedIds.size} Nodes Selected</span>
         <div className="flex gap-4">
            <button 
-             className="text-xs font-sans font-semibold uppercase tracking-widest text-ink hover:text-ink/60 transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+             className="text-xs font-display font-semibold uppercase tracking-widest text-ink hover:text-ink/60 transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
              disabled={selectedIds.size === 0}
            >
              Generate Labels
            </button>
            <button 
              onClick={executeLedgerExport}
-             className="text-xs font-sans font-semibold uppercase tracking-widest text-ink hover:text-ink/60 transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+             className="text-xs font-display font-semibold uppercase tracking-widest text-ink hover:text-ink/60 transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
              disabled={selectedIds.size === 0}
            >
              Export Ledgers

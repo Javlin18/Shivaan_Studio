@@ -80,7 +80,7 @@ export default async function CMSModule() {
           
           <div className="bg-white border border-line rounded-lg p-5 shadow-sm space-y-4">
             <div>
-              <p className="text-[11px] font-sans tracking-widest uppercase mb-3 text-ink/60">Primary Header Definitions</p>
+              <p className="text-[11px] font-display tracking-widest uppercase mb-3 text-ink/60">Primary Header Definitions</p>
               <div className="space-y-2">
                 {navs.map((nav) => (
                   <div key={nav.id} className="flex gap-2 group relative">

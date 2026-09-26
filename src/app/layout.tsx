@@ -25,10 +25,10 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const headersList = await Promise.resolve(headers());
-  const isAdminDomain = headersList.get("x-admin-domain") === "true";
+  const isAdminDomain = headersList.get("x-is-admin") === "true";
 
   return (
-    <html lang="en">
+    <html lang="en" className={`scroll-smooth ${isAdminDomain ? 'admin-system' : ''}`}>
       <body className={`${inter.variable} ${shivaan.variable} antialiased`}>
         <NextAuthProvider>
           <CartProvider>

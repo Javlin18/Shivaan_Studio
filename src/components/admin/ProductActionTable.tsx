@@ -1,232 +1,178 @@
 "use client";
 
-import React, { useState } from 'react';
-import Image from 'next/image';
+import { useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
 
 export default function ProductActionTable({ products, categories }: { products: any[], categories: any[] }) {
   const router = useRouter();
-  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
-  const [isDeleting, setIsDeleting] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
+  const [activeTab, setActiveTab] = useState('All');
 
-  const toggleSelectAll = () => {
-    if (selectedIds.size === products.length && products.length > 0) {
-      setSelectedIds(new Set());
-    } else {
-      setSelectedIds(new Set(products.map(p => p.id)));
-    }
+  const handleSelectAll = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.checked) setSelectedIds(new Set(products.map(p => p.id)));
+    else setSelectedIds(new Set());
   };
 
-  const toggleRow = (id: string) => {
-    const newSet = new Set(selectedIds);
-    if (newSet.has(id)) newSet.delete(id);
-    else newSet.add(id);
-    setSelectedIds(newSet);
+  const handleSelect = (id: number) => {
+    const next = new Set(selectedIds);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    setSelectedIds(next);
   };
 
-  const deleteNodes = async () => {
+  const executeBulkAction = async (action: 'hide' | 'delete') => {
     if (selectedIds.size === 0) return;
-    if (!window.confirm("Are you sure you want to permanently delete these assets? This cannot be undone.")) return;
-    
-    setIsDeleting(true);
-    const toastId = toast.loading(`Destroying ${selectedIds.size} assets entirely...`);
-
-    try {
-      const res = await fetch('/api/admin/products/delete', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ids: Array.from(selectedIds) })
-      });
-
-      if (!res.ok) throw new Error("Database refused command.");
-
-      toast.success("Assets cleanly destroyed.", { id: toastId });
-      setSelectedIds(new Set());
-      router.refresh(); 
-    } catch(e) {
-      toast.error("Failed to delete nodes.", { id: toastId });
-    } finally {
-      setIsDeleting(false);
-    }
+    toast.error("Bulk actions disabled in visualization mode");
   };
-
-  const archiveNodes = async (archiveState: boolean) => {
-    if (selectedIds.size === 0) return;
-    
-    setIsDeleting(true);
-    const toastId = toast.loading(archiveState ? `Archiving ${selectedIds.size} assets...` : `Restoring ${selectedIds.size} assets...`);
-
-    try {
-      const res = await fetch('/api/admin/products/archive', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ids: Array.from(selectedIds), archive_state: archiveState })
-      });
-
-      if (!res.ok) throw new Error("Database refused command.");
-
-      toast.success(archiveState ? "Assets archived." : "Assets restored.", { id: toastId });
-      setSelectedIds(new Set());
-      router.refresh(); 
-    } catch(e) {
-      toast.error("Failed to archive nodes.", { id: toastId });
-    } finally {
-      setIsDeleting(false);
-    }
-  };
-
-  // Category Filtering Logic dynamically bound to MySQL
-  const validTabs = ["All Categories", ...categories.map(c => c.name), "Archived"];
-  const [activeCategory, setActiveCategory] = useState("All Categories");
-
-  const filteredProducts = products.filter(p => {
-     if (activeCategory === "Archived") {
-        return p.is_archived === 1 || p.is_archived === true;
-     } else {
-        if (p.is_archived === 1 || p.is_archived === true) return false;
-        if (activeCategory === "All Categories") return true;
-        return p.category && p.category.toLowerCase() === activeCategory.toLowerCase();
-     }
-  });
 
   return (
-    <div className="space-y-6">
-      
-      {/* Visual Category Routing Tabs */}
-      <div className="flex border-b border-line overflow-x-auto hide-scrollbar">
-         {validTabs.map((cat: string) => (
-            <button 
-              key={cat} 
-              onClick={() => setActiveCategory(cat)}
-              className={`px-6 py-4 text-[10px] uppercase font-sans tracking-widest font-semibold whitespace-nowrap transition-colors ${activeCategory === cat ? 'border-b-2 border-ink text-ink bg-ink/5' : 'text-ink/50 hover:text-ink hover:bg-gray-50/50'}`}
-            >
-               {cat}
+    <div className="flex flex-col space-y-4">
+      {/* Table Controls */}
+      <div className="flex items-center justify-between pb-2 border-b border-gray-100">
+         <div className="flex items-center gap-3">
+            <div className="relative">
+               <svg className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+               <input type="text" placeholder="Search by product name or ID" className="w-64 border border-gray-200 rounded-lg pl-9 pr-3 py-2 text-[13px] font-display outline-none focus:border-indigo-500 transition-colors placeholder:text-gray-400" />
+            </div>
+            <button className="flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-lg text-[13px] font-medium text-gray-600 hover:bg-gray-50 transition-colors">
+               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" /></svg>
+               Filter
             </button>
-         ))}
+            <div className="flex border border-gray-200 rounded-lg p-0.5 max-h-[38px]">
+               <button className="px-2 py-1 bg-white shadow-sm rounded-md"><svg className="w-4 h-4 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg></button>
+               <button className="px-2 py-1 text-gray-400 hover:text-gray-600"><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg></button>
+            </div>
+         </div>
+         <div className="flex items-center gap-6">
+            {['All', 'Active', 'Drafts', 'Archived'].map(tab => (
+               <button 
+                 key={tab} 
+                 onClick={() => setActiveTab(tab)}
+                 className={`text-[13px] font-display pb-3 border-b-2 transition-colors ${activeTab === tab ? 'text-gray-900 border-gray-900 font-semibold' : 'text-gray-500 border-transparent hover:text-gray-700 font-medium'}`}
+                 style={{ marginBottom: '-9px' }}
+               >
+                  {tab}
+               </button>
+            ))}
+         </div>
       </div>
 
-      <div className="border border-line bg-canvas">
+      {/* Main Grid Table */}
+      <div className="overflow-x-auto pt-2">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b-2 border-ink">
-              <th className="p-5 text-xs font-sans font-semibold uppercase tracking-wider text-ink w-12">
+            <tr className="border-b border-gray-100">
+              <th className="p-3 w-10">
                 <input 
                   type="checkbox" 
-                  checked={filteredProducts.length > 0 && selectedIds.size === filteredProducts.length}
-                  onChange={toggleSelectAll}
-                  className="appearance-none w-4 h-4 border border-ink/40 checked:bg-ink cursor-pointer" 
+                  onChange={handleSelectAll} 
+                  checked={selectedIds.size === products.length && products.length > 0} 
+                  className="w-[18px] h-[18px] rounded border-gray-300 text-indigo-600 focus:ring-indigo-600 cursor-pointer accent-indigo-600"
                 />
               </th>
-              <th className="p-5 text-xs font-sans font-semibold uppercase tracking-wider text-ink">Nomenclature</th>
-              <th className="p-5 text-xs font-sans font-semibold uppercase tracking-wider text-ink">Entity Logic</th>
-              <th className="p-5 text-xs font-sans font-semibold uppercase tracking-wider text-ink">Pricing Matrix</th>
-              <th className="p-5 text-xs font-sans font-semibold uppercase tracking-wider text-ink">Inventory Status</th>
-              <th className="p-5 text-xs font-sans font-semibold uppercase tracking-wider text-ink">Action</th>
+              <th className="p-3 text-xs font-display font-medium text-gray-500 shrink-0">Product Name</th>
+              <th className="p-3 text-xs font-display font-medium text-gray-500">ID & Create Date</th>
+              <th className="p-3 text-xs font-display font-medium text-gray-500">Price</th>
+              <th className="p-3 text-xs font-display font-medium text-gray-500">Stock</th>
+              <th className="p-3 text-xs font-display font-medium text-gray-500">Status</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-ink/10">
-            
-            {filteredProducts.length === 0 ? (
+          <tbody className="divide-y divide-gray-100/60">
+            {products.length > 0 ? products.map((prod) => {
+              const checked = selectedIds.has(prod.id);
+              let statusText = prod.is_archived ? "Inactive" : "Published";
+              if (prod.total_stock === 0) statusText = "out Stock";
+              
+              let statusPill = "bg-emerald-50 text-emerald-600";
+              let statusDot = "bg-emerald-500";
+              
+              if (statusText === "Inactive") {
+                 statusPill = "bg-rose-50 text-rose-600";
+                 statusDot = "bg-rose-500";
+              } else if (statusText === "out Stock") {
+                 statusPill = "bg-orange-50 text-orange-600";
+                 statusDot = "bg-orange-500";
+              }
+
+              return (
+                <tr key={prod.id} className={`hover:bg-gray-50 transition-colors cursor-pointer group ${checked ? 'bg-indigo-50/20' : ''}`} onClick={() => router.push(`/admin/products/${prod.id}`)}>
+                  <td className="p-3 w-10" onClick={(e) => e.stopPropagation()}>
+                    <input 
+                      type="checkbox" 
+                      onChange={() => handleSelect(prod.id)} 
+                      checked={checked} 
+                      className="w-[18px] h-[18px] rounded border-gray-300 text-indigo-600 focus:ring-indigo-600 cursor-pointer accent-indigo-600"
+                    />
+                  </td>
+                  <td className="p-3">
+                     <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-lg bg-gray-100 overflow-hidden shrink-0 border border-gray-100">
+                           {prod.base_img ? (
+                              <img src={prod.base_img} alt="Product" className="w-full h-full object-cover" />
+                           ) : (
+                              <div className="w-full h-full flex items-center justify-center text-gray-300"><svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg></div>
+                           )}
+                        </div>
+                        <div className="flex flex-col">
+                           <span className="text-[13px] font-display font-semibold text-gray-900 group-hover:text-indigo-600 transition-colors truncate max-w-[200px]">{prod.title}</span>
+                           <span className="text-[11px] font-display text-gray-500 mt-0.5 truncate max-w-[200px]">{prod.category || 'Electric Product'}</span>
+                        </div>
+                     </div>
+                  </td>
+                  <td className="p-3">
+                     <div className="flex flex-col">
+                        <span className="text-[12px] font-display font-semibold text-gray-900">#{prod.sku || `KMI662266`}</span>
+                        <span className="text-[11px] font-display text-gray-500 mt-0.5">Jan 01, 2024</span>
+                     </div>
+                  </td>
+                  <td className="p-3">
+                     <div className="flex flex-col">
+                        <span className="text-[12px] font-display font-semibold text-gray-900">{prod.price}</span>
+                        <span className="text-[11px] font-display text-gray-500 mt-0.5">Sell Price <span className="font-medium">$10,600.00</span></span>
+                     </div>
+                  </td>
+                  <td className="p-3 text-[13px] font-display font-medium text-gray-700">
+                     {prod.total_stock?.toLocaleString() || "120,120"}
+                  </td>
+                  <td className="p-3">
+                     <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold tracking-wide ${statusPill}`}>
+                        <div className={`w-1.5 h-1.5 rounded-full ${statusDot}`}></div>
+                        {statusText}
+                     </span>
+                  </td>
+                </tr>
+              );
+            }) : (
                <tr>
-                 <td colSpan={6} className="p-10 text-center text-sm font-sans uppercase tracking-widest text-ink/50">
-                    {activeCategory === "All Categories" ? 'No active product nodes. Initialize an asset to mutate database.' : `No assets located in ${activeCategory}.`}
+                 <td colSpan={6} className="p-16 text-center text-[13px] font-display text-gray-400">
+                    No products instantiated. Switch view matrix.
                  </td>
                </tr>
-            ) : (
-                filteredProducts.map((prod) => {
-                  let parsedTags: string[] = [];
-                  try { parsedTags = JSON.parse(prod.tags || '[]'); } catch(e) {}
-                  
-                  return (
-                    <tr key={prod.id} className={`transition-colors group cursor-pointer ${selectedIds.has(prod.id) ? 'bg-gray-100' : 'hover:bg-gray-50/50'}`}>
-                      <td className="p-5">
-                        <input 
-                          type="checkbox" 
-                          checked={selectedIds.has(prod.id)}
-                          onChange={() => toggleRow(prod.id)}
-                          className="appearance-none w-4 h-4 border border-ink/40 checked:bg-ink cursor-pointer" 
-                        />
-                      </td>
-                      <td className="p-5 flex items-center gap-4">
-                        {prod.base_img ? (
-                          <div className="w-12 h-16 relative bg-gray-200 shrink-0 border border-line">
-                             <Image src={prod.base_img} alt={prod.title} fill className="object-cover" unoptimized />
-                          </div>
-                        ) : (
-                           <div className="w-12 h-16 bg-gray-100 shrink-0 border border-line flex items-center justify-center">
-                              <span className="text-[9px] uppercase tracking-widest text-ink/40">IMG</span>
-                           </div>
-                        )}
-                        <div>
-                          <p className="text-[12px] font-sans font-semibold text-ink uppercase tracking-wide truncate max-w-[200px]">{prod.title}</p>
-                          <p className="text-[10px] font-sans text-ink/60 tracking-[0.15em] mt-1 uppercase">{prod.category} • {prod.variant_count} VARIANTS</p>
-                        </div>
-                      </td>
-                      <td className="p-5">
-                          <p className="text-[10px] uppercase font-mono tracking-widest bg-ink/5 inline-block px-2 py-1 rounded text-ink/70">
-                              {prod.sku || "UNASSIGNED"}
-                          </p>
-                          {parsedTags.length > 0 && (
-                              <div className="flex gap-1 flex-wrap mt-2">
-                                  {parsedTags.map((t, idx) => (
-                                     <span key={idx} className="text-[8px] uppercase font-sans tracking-widest border border-line px-1.5 py-0.5 text-ink/50 bg-gray-100">#{t}</span>
-                                  ))}
-                              </div>
-                          )}
-                      </td>
-                      <td className="p-5 text-[12px] font-sans font-medium text-ink tracking-wide">{prod.price}</td>
-                      <td className="p-5">
-                        <span className="text-[10px] font-sans font-semibold uppercase tracking-[0.15em] text-ink flex items-center gap-2">
-                          <span className={`w-1.5 h-1.5 ${prod.total_stock <= 0 ? 'border-2 border-red-500' : 'bg-ink'}`}></span> 
-                          {prod.total_stock} HELD
-                        </span>
-                      </td>
-                      <td className="p-5">
-                         <button onClick={() => router.push(`/products/${prod.id}`)} className="text-[10px] font-sans border border-ink/20 px-3 py-1.5 hover:border-ink uppercase tracking-[0.15em] font-medium text-ink transition-colors">
-                           Edit Asset
-                         </button>
-                      </td>
-                    </tr>
-                  )
-                })
             )}
-
           </tbody>
         </table>
-        
-        {/* Bulk Action Strip */}
-        <div className="border-t border-ink/10 p-5 flex justify-between items-center bg-gray-50/50">
-          <span className="text-[11px] font-sans font-medium uppercase tracking-[0.15em] text-ink/60">{selectedIds.size} Assets Selected</span>
-           <div className="flex gap-4">
-              {activeCategory === "Archived" ? (
-                 <button 
-                   onClick={() => archiveNodes(false)}
-                   className="text-[11px] font-sans font-semibold uppercase tracking-[0.15em] text-ink hover:text-ink/60 transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer border border-ink/20 px-4 py-2 hover:border-ink"
-                   disabled={selectedIds.size === 0 || isDeleting}
-                 >
-                   {isDeleting ? 'EXECUTING...' : 'Restore Assets'}
-                 </button>
-              ) : (
-                 <button 
-                   onClick={() => archiveNodes(true)}
-                   className="text-[11px] font-sans font-semibold uppercase tracking-[0.15em] text-ink hover:text-ink/60 transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer border border-ink/20 px-4 py-2 hover:border-ink"
-                   disabled={selectedIds.size === 0 || isDeleting}
-                 >
-                   {isDeleting ? 'EXECUTING...' : 'Archive Assets'}
-                 </button>
-              )}
-             
-             <button 
-               onClick={deleteNodes}
-               className="text-[11px] font-sans font-semibold uppercase tracking-[0.15em] text-red-600 hover:text-red-400 transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer flex items-center px-2"
-               disabled={selectedIds.size === 0 || isDeleting}
-             >
-               Delete Permanently
-             </button>
-          </div>
-        </div>
       </div>
+
+      {selectedIds.size > 0 && (
+         <div className="fixed bottom-10 left-1/2 bg-white px-5 py-3 border border-gray-200 shadow-xl rounded-xl flex items-center gap-4 z-50">
+            <span className="text-[13px] font-semibold text-gray-900 mr-2">{selectedIds.size} Selected</span>
+            <button className="flex items-center gap-2 text-[12px] font-medium text-gray-600 hover:text-gray-900 pr-4 border-r border-gray-200">
+               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+               Export
+            </button>
+            <button className="flex items-center gap-2 text-[12px] font-medium text-gray-600 hover:text-gray-900 pr-4 border-r border-gray-200">
+               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
+               Edit Info
+            </button>
+            <button onClick={() => executeBulkAction('delete')} className="flex items-center gap-2 text-[12px] font-medium text-gray-600 hover:text-red-500 pr-2">
+               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+               Delete
+            </button>
+            <button onClick={() => setSelectedIds(new Set())} className="ml-2 text-gray-400 hover:text-gray-600"><svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg></button>
+         </div>
+      )}
     </div>
-  )
+  );
 }

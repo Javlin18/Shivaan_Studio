@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useState } from "react";
+import Link from 'next/link';
 import { signIn } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
@@ -152,9 +153,9 @@ function LoginContent() {
               <hr style={{ flex: 1, border: 'none', borderTop: '1px solid var(--color-lines)' }} />
             </div>
 
-            <a href={`/register?callbackUrl=${encodeURIComponent(callbackUrl)}`} style={{ display: 'block', textAlign: 'center', width: '100%', padding: '16px 24px', border: '1px solid var(--color-lines)', background: 'transparent', cursor: 'pointer', borderRadius: 'var(--radius-sm)', textDecoration: 'none', color: 'var(--color-dark)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500 }}>
+            <Link href={`/register?callbackUrl=${encodeURIComponent(callbackUrl)}`} style={{ display: 'block', textAlign: 'center', width: '100%', padding: '16px 24px', border: '1px solid var(--color-lines)', background: 'transparent', cursor: 'pointer', borderRadius: 'var(--radius-sm)', textDecoration: 'none', color: 'var(--color-dark)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500 }}>
               Register
-            </a>
+            </Link>
 
           </form>
         ) : (

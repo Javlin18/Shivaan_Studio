@@ -98,24 +98,27 @@ export default function AccountDashboard() {
     }
   };
 
-  const NavItem = ({ label, id }: { label: string, id: string }) => (
-    <a 
-      href={`#${id}`}
-      style={{
-        display: 'block',
-        padding: '16px 0',
-        color: activeTab === id ? 'var(--color-dark)' : 'var(--color-secondary)',
-        textDecoration: 'none',
-        fontWeight: activeTab === id ? 600 : 400,
-        textTransform: 'uppercase',
-        letterSpacing: '0.1em',
-        fontSize: '11px',
-        borderBottom: '1px solid var(--color-lines)'
-      }}
-    >
-      {label}
-    </a>
-  );
+  const NavItem = ({ label, id }: { label: string, id: string }) => {
+    const isActive = activeTab === id;
+    return (
+      <Link 
+        href={`/account#${id}`}
+        style={{
+          display: 'block',
+          padding: '12px 0',
+          fontSize: '13px',
+          color: isActive ? 'var(--color-dark)' : 'var(--color-text-secondary)',
+          borderBottom: isActive ? '1px solid var(--color-dark)' : '1px solid transparent',
+          textTransform: 'uppercase',
+          letterSpacing: '0.1em',
+          cursor: 'pointer',
+          textDecoration: 'none'
+        }}
+      >
+        {label}
+      </Link>
+    );
+  };
 
   return (
     <main className="mobile-p-16" style={{ minHeight: '100vh', padding: '64px 48px', maxWidth: '1400px', margin: '0 auto', background: 'var(--color-canvas)' }}>

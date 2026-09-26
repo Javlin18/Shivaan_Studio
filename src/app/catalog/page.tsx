@@ -1,6 +1,7 @@
 import ProductCard from "@/components/ProductCard";
 import FilterBar from "@/components/FilterBar";
 import { query } from "@/lib/db";
+import Link from "next/link";
 
 export default async function CatalogPage({ searchParams }: { searchParams: Promise<{ category?: string, q?: string, view?: string }> }) {
   const { category, q, view } = await searchParams;
@@ -63,7 +64,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
         {/* Dynamic View Filtering Tabs */}
         {activeSubcategories.length > 0 && (
            <div style={{ display: 'flex', justifyContent: 'center', gap: '24px', flexWrap: 'wrap' }}>
-             <a 
+             <Link 
                href={`/catalog?view=${derivedView}`}
                style={{ 
                   fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase',
@@ -72,9 +73,9 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
                   paddingBottom: '4px', textDecoration: 'none'
                }}>
                All {derivedView}
-             </a>
+             </Link>
              {activeSubcategories.map(cat => (
-               <a 
+               <Link 
                  key={cat}
                  href={`/catalog?category=${cat}`}
                  style={{ 
@@ -84,7 +85,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
                     paddingBottom: '4px', textDecoration: 'none'
                  }}>
                  {cat}
-               </a>
+               </Link>
              ))}
            </div>
         )}

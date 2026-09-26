@@ -11,6 +11,7 @@ export default function Home() {
       <section style={{ position: 'relative', height: 'calc(100vh / 0.9)', width: '100%', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div className="hero-scale" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 1 }}>
           <Image src="/assets/hero-new.jpg" alt="Shivaan Couture" fill style={{ objectFit: 'cover', objectPosition: 'center 30%' }} priority />
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.6) 100%)' }} />
         </div>
         
         <div style={{ position: 'relative', zIndex: 10, textAlign: 'center', color: 'white', marginTop: '10vh' }}>
@@ -46,7 +47,7 @@ export default function Home() {
       </section>
 
       {/* Asymmetrical Bento Grid */}
-      <section id="light-section" style={{ padding: '120px 48px', maxWidth: '1440px', margin: '0 auto' }}>
+      <section style={{ padding: '120px 48px', maxWidth: '1440px', margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: '64px' }}>
           <h3 style={{ fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--color-text-secondary)', marginBottom: '16px' }}>The Core DNA</h3>
           <h2 style={{ fontSize: '28px', fontWeight: 400, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Structural Opulence</h2>

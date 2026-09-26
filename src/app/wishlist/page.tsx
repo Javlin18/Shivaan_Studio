@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import ProductCard from "@/components/ProductCard";
 import { redirect } from 'next/navigation';
+import Link from 'next/link';
 
 export const dynamic = 'force-dynamic';
 
@@ -36,7 +37,7 @@ export default async function WishlistPage() {
       {wishlist.length === 0 ? (
         <div style={{ textAlign: 'center', padding: '120px 0', border: '1px solid var(--color-lines)' }}>
            <p className="text-secondary" style={{ marginBottom: '24px' }}>Your vault is currently empty.</p>
-           <a href="/catalog" style={{ display: 'inline-block', padding: '12px 32px', background: 'var(--color-dark)', color: 'var(--color-canvas)', borderRadius: 'var(--radius-sm)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Explore Collections</a>
+           <Link href="/catalog" style={{ display: 'inline-block', padding: '12px 32px', background: 'var(--color-dark)', color: 'var(--color-canvas)', borderRadius: 'var(--radius-sm)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Explore Collections</Link>
         </div>
       ) : (
         <div className="grid-4">

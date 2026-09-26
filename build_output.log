@@ -1,76 +1,200 @@
 
-> shivan.in@0.1.0 build
-> next build
+> shivan.in@0.1.0 dev
+> next dev
 
 ▲ Next.js 16.3.5 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://172.19.253.95:3000
 - Environments: .env.local
-✓ Running next.config.ts took 30ms
-
+✓ Ready in 959ms
+✓ Running next.config.ts took 83ms
 ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
 
   To migrate automatically, run:
   npx @next/codemod@canary middleware-to-proxy .
 
   Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
-  Creating an optimized production build ...
-✓ Compiled successfully in 679ms
-  Running TypeScript ...
-  Finished TypeScript in 1135ms ...
-  Collecting page data using 7 workers ...
-  Generating static pages using 7 workers (0/14) ...
-  Generating static pages using 7 workers (3/14) 
-  Generating static pages using 7 workers (6/14) 
-⨯ useSearchParams() should be wrapped in a suspense boundary at page "/login". Read more: https://nextjs.org/docs/messages/missing-suspense-with-csr-bailout
-    at Object.X (/Users/apple/Desktop/shivan.in/.next/server/chunks/ssr/node_modules_next_0x3i8za._.js:2:3038)
-    at q (/Users/apple/Desktop/shivan.in/.next/server/chunks/ssr/node_modules_next_0x3i8za._.js:1:9742)
-    at /Users/apple/Desktop/shivan.in/.next/server/chunks/ssr/src_app_login_page_tsx_0yrgg2z._.js:1:196
-    at al (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:85944)
-    at ac (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:87760)
-    at ah (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:109623)
-    at af (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:106940)
-    at au (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:86296)
-    at ac (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:87805)
-    at ac (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:106280)
-    at ah (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:109623)
-    at af (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:106940)
-    at aS (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:114685)
-    at ap (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:111684)
-    at ah (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:109897)
-    at af (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:106940)
-    at ac (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:100962)
-    at ah (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:109623)
-    at af (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:106940)
-    at ac (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:105898)
-    at ah (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:109623)
-    at af (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:106940)
-    at au (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:86296)
-    at ac (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:87805)
-    at ah (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:109623)
-    at af (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:106940)
-    at aS (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:114685)
-    at ap (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:111684)
-    at ah (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:109897)
-    at af (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:106940)
-    at ac (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:87724)
-    at ah (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:109623)
-    at af (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:106940)
-    at au (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:86296)
-    at ac (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:87805)
-    at ah (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:109623)
-    at af (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:106940)
-    at ac (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:100962)
-    at ah (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:109623)
-    at af (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:106940)
-    at au (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:86296)
-    at ac (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:87805)
-    at ah (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:109623)
-    at af (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:106940)
-    at ac (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:100962)
-    at ah (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:109623)
-    at af (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:106940)
-    at au (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:86296)
-    at ac (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:87805)
-    at ah (/Users/apple/Desktop/shivan.in/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:109623)
-Error occurred prerendering page "/login". Read more: https://nextjs.org/docs/messages/prerender-error
-Export encountered an error on /login/page: /login, exiting the build.
-⨯ Next.js build worker exited with code: 1 and signal: null
+
+ GET /admin-login 200 in 983ms (next.js: 776ms, proxy.ts: 77ms, application-code: 130ms)
+ GET /api/auth/session 200 in 654ms (next.js: 600ms, proxy.ts: 12ms, application-code: 43ms)
+ GET /api/auth/session 200 in 15ms (next.js: 5ms, proxy.ts: 1.9ms, application-code: 8ms)
+ GET /admin-login 200 in 161ms (next.js: 126ms, proxy.ts: 10ms, application-code: 26ms)
+ GET /api/auth/session 200 in 48ms (next.js: 31ms, proxy.ts: 8ms, application-code: 8ms)
+ GET /api/auth/session 200 in 11ms (next.js: 3ms, proxy.ts: 2ms, application-code: 6ms)
+✓ Compiled in 951ms
+ GET /admin-login 200 in 58ms (next.js: 15ms, proxy.ts: 7ms, application-code: 36ms)
+✓ Compiled in 178ms
+ GET /admin-login 200 in 45ms (next.js: 12ms, proxy.ts: 5ms, application-code: 27ms)
+✓ Compiled in 175ms
+ GET /admin-login 200 in 46ms (next.js: 8ms, proxy.ts: 6ms, application-code: 32ms)
+✓ Compiled in 307ms
+✓ Compiled in 35ms
+✓ Compiled in 114ms
+ GET /admin-login 200 in 38ms (next.js: 12ms, proxy.ts: 5ms, application-code: 21ms)
+ GET /admin-login 200 in 33ms (next.js: 9ms, proxy.ts: 6ms, application-code: 18ms)
+✓ Compiled in 186ms
+ GET /admin-login 200 in 24ms (next.js: 7ms, proxy.ts: 3ms, application-code: 15ms)
+✓ Compiled in 107ms
+ GET /admin-login 200 in 28ms (next.js: 7ms, proxy.ts: 3ms, application-code: 17ms)
+✓ Compiled in 80ms
+ GET /admin-login 200 in 26ms (next.js: 6ms, proxy.ts: 5ms, application-code: 15ms)
+✓ Compiled in 103ms
+ GET /admin-login 200 in 24ms (next.js: 6ms, proxy.ts: 3ms, application-code: 15ms)
+✓ Compiled in 98ms
+ GET /admin-login 200 in 26ms (next.js: 6ms, proxy.ts: 4ms, application-code: 16ms)
+✓ Compiled in 122ms
+✓ Compiled in 153ms
+ GET /admin-login 200 in 47ms (next.js: 13ms, proxy.ts: 5ms, application-code: 29ms)
+ GET /admin-login 200 in 26ms (next.js: 7ms, proxy.ts: 3ms, application-code: 16ms)
+✓ Compiled in 132ms
+ GET /api/auth/session 200 in 38ms (next.js: 13ms, proxy.ts: 7ms, application-code: 18ms)
+ GET /api/auth/session 200 in 11ms (next.js: 3ms, proxy.ts: 3ms, application-code: 5ms)
+ GET /admin-login?callbackUrl=http%3A%2F%2Flocalhost%3A3000%2Fadmin 200 in 40ms (next.js: 5ms, proxy.ts: 4ms, application-code: 31ms)
+ GET /api/auth/session 200 in 29ms (next.js: 10ms, proxy.ts: 3ms, application-code: 16ms)
+ GET /api/auth/session 200 in 29ms (next.js: 12ms, proxy.ts: 3ms, application-code: 13ms)
+ GET /api/auth/providers 200 in 83ms (next.js: 34ms, proxy.ts: 15ms, application-code: 33ms)
+ GET /api/auth/csrf 200 in 16ms (next.js: 4ms, proxy.ts: 6ms, application-code: 7ms)
+ POST /api/auth/callback/admin-login 200 in 62ms (next.js: 31ms, proxy.ts: 7ms, application-code: 24ms)
+ GET /api/auth/session 200 in 12ms (next.js: 5ms, proxy.ts: 1.5ms, application-code: 6ms)
+ GET /admin 200 in 200ms (next.js: 143ms, proxy.ts: 4ms, application-code: 53ms)
+ GET /api/cart 200 in 352ms (next.js: 136ms, proxy.ts: 14ms, application-code: 202ms)
+[MySQL ERROR] Error: Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)
+    at query (src/lib/db.ts:17:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  15 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  16 |   try {
+> 17 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  18 |     return results as any[];
+  19 |   } catch (error) {
+  20 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '2XL', 1)"
+}
+Cart DB Write Error: Error: Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)
+    at query (src/lib/db.ts:17:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  15 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  16 |   try {
+> 17 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  18 |     return results as any[];
+  19 |   } catch (error) {
+  20 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '2XL', 1)"
+}
+ POST /api/cart 500 in 147ms (next.js: 1.1ms, proxy.ts: 4ms, application-code: 142ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+ GET /api/auth/session 200 in 148ms (next.js: 34ms, proxy.ts: 52ms, application-code: 62ms)
+ GET /admin/orders 200 in 197ms (next.js: 79ms, proxy.ts: 10ms, application-code: 108ms)
+ GET /admin/products 200 in 117ms (next.js: 39ms, proxy.ts: 8ms, application-code: 70ms)
+ GET /api/auth/session 200 in 46ms (next.js: 13ms, proxy.ts: 15ms, application-code: 17ms)
+ GET /api/auth/session 200 in 107ms (next.js: 35ms, proxy.ts: 50ms, application-code: 22ms)
+ GET /api/auth/session 200 in 40ms (next.js: 19ms, proxy.ts: 8ms, application-code: 13ms)
+ GET /api/auth/session 200 in 97ms (next.js: 32ms, proxy.ts: 35ms, application-code: 30ms)
+ GET /api/auth/session 200 in 388ms (next.js: 124ms, proxy.ts: 108ms, application-code: 155ms)
+ GET /admin/products 200 in 135ms (next.js: 17ms, proxy.ts: 20ms, application-code: 98ms)
+ GET /admin/products 200 in 67ms (next.js: 9ms, proxy.ts: 11ms, application-code: 47ms)
+ GET /api/auth/session 200 in 102ms (next.js: 39ms, proxy.ts: 27ms, application-code: 36ms)
+ GET /api/auth/session 200 in 129ms (next.js: 16ms, proxy.ts: 94ms, application-code: 18ms)
+ GET /admin/products 200 in 383ms (next.js: 226ms, proxy.ts: 16ms, application-code: 141ms)
+ GET /api/auth/session 200 in 30ms (next.js: 12ms, proxy.ts: 7ms, application-code: 11ms)
+ GET /api/auth/session 200 in 14ms (next.js: 6ms, proxy.ts: 2ms, application-code: 6ms)
+ GET /api/cart 200 in 40ms (next.js: 22ms, proxy.ts: 3ms, application-code: 15ms)
+[MySQL ERROR] Error: Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)
+    at query (src/lib/db.ts:17:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  15 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  16 |   try {
+> 17 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  18 |     return results as any[];
+  19 |   } catch (error) {
+  20 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '2XL', 1)"
+}
+Cart DB Write Error: Error: Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)
+    at query (src/lib/db.ts:17:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  15 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  16 |   try {
+> 17 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  18 |     return results as any[];
+  19 |   } catch (error) {
+  20 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '2XL', 1)"
+}
+ POST /api/cart 500 in 31ms (next.js: 1.1ms, proxy.ts: 2ms, application-code: 28ms)
+ GET /api/auth/session 200 in 152ms (next.js: 46ms, proxy.ts: 33ms, application-code: 74ms)
+ GET /api/auth/session 200 in 83ms (next.js: 24ms, proxy.ts: 37ms, application-code: 21ms)
+ GET /api/auth/session 200 in 196ms (next.js: 75ms, proxy.ts: 50ms, application-code: 72ms)
+ GET /admin/products 200 in 27ms (next.js: 6ms, proxy.ts: 11ms, application-code: 10ms)
+ GET /admin/products 200 in 80ms (next.js: 5ms, proxy.ts: 4ms, application-code: 70ms)
+ GET /admin/orders 200 in 173ms (next.js: 149ms, proxy.ts: 7ms, application-code: 17ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+ GET /admin 200 in 85ms (next.js: 66ms, proxy.ts: 6ms, application-code: 13ms)
+ GET /api/auth/session 200 in 42ms (next.js: 14ms, proxy.ts: 18ms, application-code: 11ms)
+ GET /admin/products 200 in 57ms (next.js: 8ms, proxy.ts: 11ms, application-code: 39ms)
+ GET /api/auth/session 200 in 172ms (next.js: 32ms, proxy.ts: 23ms, application-code: 117ms)
+ GET /api/auth/session 200 in 114ms (next.js: 25ms, proxy.ts: 29ms, application-code: 60ms)
+✓ Compiled in 894ms
+ GET /api/auth/session 200 in 153ms (next.js: 102ms, proxy.ts: 14ms, application-code: 37ms)
+ GET /admin 200 in 106ms (next.js: 79ms, proxy.ts: 13ms, application-code: 14ms)
+ GET /api/auth/session 200 in 79ms (next.js: 30ms, proxy.ts: 22ms, application-code: 27ms)
+ GET /admin 200 in 41ms (next.js: 9ms, proxy.ts: 8ms, application-code: 23ms)
+ GET /api/auth/session 200 in 87ms (next.js: 34ms, proxy.ts: 18ms, application-code: 34ms)
+ GET /admin/orders 200 in 150ms (next.js: 68ms, proxy.ts: 8ms, application-code: 73ms)
+ GET /admin 200 in 35ms (next.js: 10ms, proxy.ts: 6ms, application-code: 19ms)
+ GET /api/auth/session 200 in 63ms (next.js: 14ms, proxy.ts: 17ms, application-code: 32ms)
+ GET /api/auth/session 200 in 33ms (next.js: 9ms, proxy.ts: 4ms, application-code: 20ms)
+ GET /api/cart 200 in 131ms (next.js: 34ms, proxy.ts: 9ms, application-code: 88ms)
+[MySQL ERROR] Error: Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)
+    at query (src/lib/db.ts:17:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  15 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  16 |   try {
+> 17 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  18 |     return results as any[];
+  19 |   } catch (error) {
+  20 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '2XL', 1)"
+}
+Cart DB Write Error: Error: Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)
+    at query (src/lib/db.ts:17:34)
+    at POST (src/app/api/cart/route.ts:54:18)
+  15 | export async function query(sql: string, values: any[] = []): Promise<any[]> {
+  16 |   try {
+> 17 |     const [results] = await pool.query(sql, values);
+     |                                  ^
+  18 |     return results as any[];
+  19 |   } catch (error) {
+  20 |     console.error(`[MySQL ERROR]`, error); {
+  code: 'ER_NO_REFERENCED_ROW_2',
+  errno: 1452,
+  sqlState: '23000',
+  sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`shivaan`.`cart_items`, CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)',
+  sql: "INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES ('admin_root', 'prod_01', '2XL', 1)"
+}
+ POST /api/cart 500 in 37ms (next.js: 1.3ms, proxy.ts: 3ms, application-code: 33ms)
+ GET /api/auth/session 200 in 106ms (next.js: 51ms, proxy.ts: 21ms, application-code: 34ms)

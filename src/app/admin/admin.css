@@ -1,18 +1,15 @@
 /* Isolated Tailwind CSS scope expressly protecting the generic storefront layout */
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+html.admin-system, 
+html.admin-system body {
+  /* Previously zoom override was here, currently preserving native behavior or handled elsewhere depending on zoom pref */
+}
+
 @layer utilities {
-  .bg-ink { background-color: #111; }
-  .text-canvas { color: #fff; }
   
-  /* Brutalist Aesthetic Overrides */
-  .rounded, .rounded-sm, .rounded-md, .rounded-lg, .rounded-xl, .rounded-2xl, .rounded-full {
-    border-radius: 0 !important;
-  }
-  .shadow-sm, .shadow-md, .shadow-lg {
-    box-shadow: none !important;
-  }
   .bg-gray-50 {
     background-color: #f7f7f7 !important;
   }

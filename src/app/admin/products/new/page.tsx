@@ -129,7 +129,7 @@ export default function NewProductModule() {
       <div className="flex justify-between items-end border-b border-ink/10 pb-8">
         <div>
           <h1 className="text-2xl font-display uppercase tracking-widest text-ink font-medium">Initialize Asset</h1>
-          <p className="text-sm font-sans text-ink/70 mt-3 tracking-wide">Write new matrices directly into the structural database.</p>
+          <p className="text-sm font-display text-ink/70 mt-3 tracking-wide">Write new matrices directly into the structural database.</p>
         </div>
         <div className="flex gap-4">
            <button 
@@ -152,7 +152,7 @@ export default function NewProductModule() {
         <div className="lg:col-span-2 space-y-10">
            
            <div className="space-y-6">
-              <h2 className="text-[11px] font-sans font-semibold uppercase tracking-widest text-ink/50">Primary Nomenclature</h2>
+              <h2 className="text-[11px] font-display font-semibold uppercase tracking-widest text-ink/50">Primary Nomenclature</h2>
               <div>
                  <input 
                    type="text" 
@@ -167,13 +167,13 @@ export default function NewProductModule() {
                    value={formData.description}
                    onChange={e => setFormData({...formData, description: e.target.value})}
                    placeholder="Define the structural and narrative properties of this asset..."
-                   className="w-full bg-transparent border border-ink/20 text-sm font-sans tracking-wide text-ink focus:border-ink outline-none p-4 h-32 placeholder:text-ink/30 resize-none rounded-none"
+                   className="w-full bg-transparent border border-ink/20 text-sm font-display tracking-wide text-ink focus:border-ink outline-none p-4 h-32 placeholder:text-ink/30 resize-none rounded-none"
                  />
               </div>
            </div>
 
            <div className="space-y-6">
-              <h2 className="text-[11px] font-sans font-semibold uppercase tracking-widest text-ink/50">Asset Media Link (Hero)</h2>
+              <h2 className="text-[11px] font-display font-semibold uppercase tracking-widest text-ink/50">Asset Media Link (Hero)</h2>
               <div className="flex gap-4 items-center w-full">
                  {formData.base_img_url ? (
                     <div className="w-24 h-32 bg-gray-200 border border-line overflow-hidden shrink-0 relative group">
@@ -208,7 +208,7 @@ export default function NewProductModule() {
                        }
                      }}
                    />
-                   <span className="text-sm font-sans font-medium text-ink uppercase tracking-widest mb-1">{isUploading ? "UPLOADING..." : "DRAG & DROP"}</span>
+                   <span className="text-sm font-display font-medium text-ink uppercase tracking-widest mb-1">{isUploading ? "UPLOADING..." : "DRAG & DROP"}</span>
                    <span className="text-[10px] text-ink/50 font-mono tracking-widest">or browse files (100% Native Scale)</span>
                  </div>
               </div>
@@ -219,10 +219,10 @@ export default function NewProductModule() {
 
            <div className="space-y-6 pt-6 border-t border-line">
               <div className="flex justify-between items-center">
-                 <h2 className="text-[11px] font-sans font-semibold uppercase tracking-widest text-ink/50">Extended Asset Gallery</h2>
+                 <h2 className="text-[11px] font-display font-semibold uppercase tracking-widest text-ink/50">Extended Asset Gallery</h2>
                  <button 
                   onClick={() => setMediaUrls([...mediaUrls, ''])}
-                  className="text-[11px] font-sans font-semibold uppercase tracking-widest text-ink hover:underline">
+                  className="text-[11px] font-display font-semibold uppercase tracking-widest text-ink hover:underline">
                     + Add Photo
                  </button>
               </div>
@@ -259,7 +259,7 @@ export default function NewProductModule() {
                           {url ? (
                              <span className="text-[9px] text-ink/50 font-mono text-center w-full truncate px-4">{url}</span>
                           ) : (
-                             <span className="text-[10px] uppercase font-sans tracking-widest text-ink/40">Drop Photo Here</span>
+                             <span className="text-[10px] uppercase font-display tracking-widest text-ink/40">Drop Photo Here</span>
                           )}
                        </div>
 
@@ -267,7 +267,7 @@ export default function NewProductModule() {
                           const nm = [...mediaUrls];
                           nm.splice(i, 1);
                           setMediaUrls(nm);
-                       }} className="px-3 text-red-500 hover:bg-red-50 transition-colors border border-line text-[10px] py-1.5 font-sans uppercase tracking-widest h-16 flex items-center">
+                       }} className="px-3 text-red-500 hover:bg-red-50 transition-colors border border-line text-[10px] py-1.5 font-display uppercase tracking-widest h-16 flex items-center">
                           Drop
                        </button>
                     </div>
@@ -280,10 +280,10 @@ export default function NewProductModule() {
 
            <div className="space-y-6">
               <div className="flex justify-between items-center">
-                 <h2 className="text-[11px] font-sans font-semibold uppercase tracking-widest text-ink/50">Variant sizing matrices</h2>
+                 <h2 className="text-[11px] font-display font-semibold uppercase tracking-widest text-ink/50">Variant sizing matrices</h2>
                  <button 
                   onClick={() => setVariants([...variants, { size: '', stock: 0 }])}
-                  className="text-[11px] font-sans font-semibold uppercase tracking-widest text-ink hover:underline">
+                  className="text-[11px] font-display font-semibold uppercase tracking-widest text-ink hover:underline">
                     + Add Variant
                  </button>
               </div>
@@ -299,7 +299,7 @@ export default function NewProductModule() {
                             setVariants(newV);
                          }}
                          placeholder="Size Notation (e.g. Medium 38)"
-                         className="flex-2 bg-transparent border border-line text-sm font-sans px-4 py-3 text-ink focus:border-ink outline-none placeholder:text-ink/30 rounded-none w-full"
+                         className="flex-2 bg-transparent border border-line text-sm font-display px-4 py-3 text-ink focus:border-ink outline-none placeholder:text-ink/30 rounded-none w-full"
                        />
                        <input 
                          type="number" 
@@ -316,7 +316,7 @@ export default function NewProductModule() {
                           const newV = [...variants];
                           newV.splice(i, 1);
                           setVariants(newV);
-                       }} className="px-4 text-red-500 hover:bg-red-50 transition-colors border border-line text-[10px] font-sans uppercase tracking-widest">
+                       }} className="px-4 text-red-500 hover:bg-red-50 transition-colors border border-line text-[10px] font-display uppercase tracking-widest">
                           Drop
                        </button>
                     </div>
@@ -332,7 +332,7 @@ export default function NewProductModule() {
         <div className="space-y-10 border-l border-line pl-10">
            
            <div className="space-y-4">
-              <h2 className="text-[11px] font-sans font-semibold uppercase tracking-widest text-ink/50">Pricing Matrix</h2>
+              <h2 className="text-[11px] font-display font-semibold uppercase tracking-widest text-ink/50">Pricing Matrix</h2>
               <input 
                  type="text" 
                  value={formData.price_string}
@@ -344,7 +344,7 @@ export default function NewProductModule() {
 
            <div className="space-y-4">
               <div className="flex justify-between items-center">
-                 <h2 className="text-[11px] font-sans font-semibold uppercase tracking-widest text-ink/50">Collection Routing</h2>
+                 <h2 className="text-[11px] font-display font-semibold uppercase tracking-widest text-ink/50">Collection Routing</h2>
                  <button 
                     onClick={() => router.push('/categories')}
                     className="text-[9px] uppercase font-semibold tracking-[0.2em] text-ink border-b border-ink/30 pb-0.5 hover:border-ink transition-colors"
@@ -355,7 +355,7 @@ export default function NewProductModule() {
               <select 
                 value={formData.category}
                 onChange={e => setFormData({...formData, category: e.target.value})}
-                className="w-full bg-transparent border border-line text-xs font-sans px-4 py-3 uppercase tracking-widest text-ink focus:border-ink outline-none rounded-none cursor-pointer appearance-none">
+                className="w-full bg-transparent border border-line text-xs font-display px-4 py-3 uppercase tracking-widest text-ink focus:border-ink outline-none rounded-none cursor-pointer appearance-none">
                  {categories.filter(c => !c.parent_id).map(parent => (
                     <optgroup key={parent.id} label={parent.name.toUpperCase()} className="bg-canvas text-ink">
                        {categories.filter(c => c.parent_id === parent.id).map(child => (
@@ -375,7 +375,7 @@ export default function NewProductModule() {
            </div>
            
            <div className="space-y-4 pt-10 border-t border-line">
-              <h2 className="text-[11px] font-sans font-semibold uppercase tracking-widest text-ink/50">Search Engine Tags</h2>
+              <h2 className="text-[11px] font-display font-semibold uppercase tracking-widest text-ink/50">Search Engine Tags</h2>
               {/* Tag Pill Container */}
               <div 
                 onClick={() => tagInputRef.current?.focus()}
@@ -404,16 +404,16 @@ export default function NewProductModule() {
                   className="flex-1 min-w-[120px] bg-transparent text-sm font-mono text-ink outline-none placeholder:text-ink/30"
                 />
               </div>
-              <p className="text-[9px] font-sans text-ink/40 tracking-widest uppercase">Press Enter or comma to add · Backspace to remove last</p>
+              <p className="text-[9px] font-display text-ink/40 tracking-widest uppercase">Press Enter or comma to add · Backspace to remove last</p>
            </div>
            
            <div className="space-y-4 pt-10 border-t border-line">
-              <h2 className="text-[11px] font-sans font-semibold uppercase tracking-widest text-ink/50">Publish Status</h2>
+              <h2 className="text-[11px] font-display font-semibold uppercase tracking-widest text-ink/50">Publish Status</h2>
               <div className="flex items-center gap-3">
                  <div className="w-10 h-5 bg-ink rounded-full relative">
                     <div className="w-4 h-4 bg-canvas absolute right-0.5 top-0.5 rounded-full"></div>
                  </div>
-                 <span className="text-xs font-sans font-medium uppercase tracking-widest text-ink">Active State</span>
+                 <span className="text-xs font-display font-medium uppercase tracking-widest text-ink">Active State</span>
               </div>
            </div>
 

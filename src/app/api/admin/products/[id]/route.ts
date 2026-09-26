@@ -4,7 +4,7 @@ import { query } from '@/lib/db';
 export async function PUT(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const resolvedParams = await params;
-    const { title, description, price_string, category, base_img_url, variants, tags, mediaUrls } = await req.json();
+    const { title, description, price_string, category, base_img_url, variants, tags, mediaUrls, is_archived } = await req.json();
 
     if (!title || !price_string || !category) {
        return NextResponse.json({ error: "Missing minimum asset definitions." }, { status: 400 });
@@ -24,9 +24,9 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
     // Note: We do NOT update the SKU or Slug intentionally to preserve permanent logical routing and inventory tracking links.
     await query(
       `UPDATE products 
-       SET title = ?, description = ?, price = ?, base_img = ?, category = ?, tags = ? 
+       SET title = ?, description = ?, price = ?, base_img = ?, category = ?, tags = ?, is_archived = ? 
        WHERE id = ?`,
-      [title, description || '', price_string, base_img_url || '', category, parsedTags, resolvedParams.id]
+      [title, description || '', price_string, base_img_url || '', category, parsedTags, is_archived ? 1 : 0, resolvedParams.id]
     );
 
     // 2. Destructive Variance Update (Wipes old sizing matrix and injects the new one)

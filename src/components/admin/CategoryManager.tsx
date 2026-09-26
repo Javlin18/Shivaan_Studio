@@ -95,9 +95,9 @@ export default function CategoryManager({ initialCategories }: { initialCategori
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b-2 border-ink">
-                  <th className="p-5 text-xs font-sans font-semibold uppercase tracking-wider text-ink">Entity Definition</th>
-                  <th className="p-5 text-xs font-sans font-semibold uppercase tracking-wider text-ink">URL Prefix (Slug)</th>
-                  <th className="p-5 text-xs font-sans font-semibold uppercase tracking-wider text-ink text-right">Action Gateways</th>
+                  <th className="p-5 text-xs font-display font-semibold uppercase tracking-wider text-ink">Entity Definition</th>
+                  <th className="p-5 text-xs font-display font-semibold uppercase tracking-wider text-ink">URL Prefix (Slug)</th>
+                  <th className="p-5 text-xs font-display font-semibold uppercase tracking-wider text-ink text-right">Action Gateways</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-ink/10">
@@ -111,10 +111,10 @@ export default function CategoryManager({ initialCategories }: { initialCategori
                                onChange={(e) => setEditName(e.target.value)}
                                onBlur={() => saveEdit(cat.id)}
                                onKeyDown={(e) => e.key === 'Enter' && saveEdit(cat.id)}
-                               className="bg-transparent border-b border-ink outline-none text-[12px] font-sans font-semibold text-ink uppercase tracking-wide w-full"
+                               className="bg-transparent border-b border-ink outline-none text-[12px] font-display font-semibold text-ink uppercase tracking-wide w-full"
                              />
                           ) : (
-                             <span className="text-[12px] font-sans font-semibold text-ink uppercase tracking-wide">{cat.name}</span>
+                             <span className="text-[12px] font-display font-semibold text-ink uppercase tracking-wide">{cat.name}</span>
                           )}
                        </td>
                        <td className="p-5">
@@ -124,15 +124,15 @@ export default function CategoryManager({ initialCategories }: { initialCategori
                        </td>
                        <td className="p-5 text-right flex justify-end gap-5">
                           {editingId === cat.id ? (
-                             <button onClick={() => saveEdit(cat.id)} className="text-[10px] font-sans border-b border-ink/30 pb-0.5 hover:border-ink uppercase tracking-[0.2em] font-semibold text-ink transition-colors">
+                             <button onClick={() => saveEdit(cat.id)} className="text-[10px] font-display border-b border-ink/30 pb-0.5 hover:border-ink uppercase tracking-[0.2em] font-semibold text-ink transition-colors">
                                Commit
                              </button>
                           ) : (
-                             <button onClick={() => { setEditingId(cat.id); setEditName(cat.name); }} className="text-[10px] font-sans border-b border-ink/30 pb-0.5 hover:border-ink uppercase tracking-[0.2em] font-semibold text-ink transition-colors">
+                             <button onClick={() => { setEditingId(cat.id); setEditName(cat.name); }} className="text-[10px] font-display border-b border-ink/30 pb-0.5 hover:border-ink uppercase tracking-[0.2em] font-semibold text-ink transition-colors">
                                Edit
                              </button>
                           )}
-                          <button onClick={() => deleteCategory(cat.id)} className="text-[10px] font-sans border-b border-red-500/30 pb-0.5 hover:border-red-500 uppercase tracking-[0.2em] font-semibold text-red-500 transition-colors">
+                          <button onClick={() => deleteCategory(cat.id)} className="text-[10px] font-display border-b border-red-500/30 pb-0.5 hover:border-red-500 uppercase tracking-[0.2em] font-semibold text-red-500 transition-colors">
                             Drop Node
                           </button>
                        </td>
@@ -140,7 +140,7 @@ export default function CategoryManager({ initialCategories }: { initialCategori
                  ))}
                  {categories.length === 0 && (
                     <tr>
-                      <td colSpan={3} className="p-10 text-center text-sm font-sans uppercase tracking-widest text-ink/50">
+                      <td colSpan={3} className="p-10 text-center text-sm font-display uppercase tracking-widest text-ink/50">
                          No category definitions exist structurally.
                       </td>
                     </tr>
@@ -153,14 +153,14 @@ export default function CategoryManager({ initialCategories }: { initialCategori
       {/* Initialize Form */}
       <div>
          <div className="border border-line p-8 space-y-6 sticky top-8 bg-gray-50/20">
-            <h2 className="text-[11px] font-sans font-semibold uppercase tracking-widest text-ink/50">Initialize New Collection</h2>
+            <h2 className="text-[11px] font-display font-semibold uppercase tracking-widest text-ink/50">Initialize New Collection</h2>
             <form onSubmit={addCategory} className="space-y-6">
                <input 
                   type="text"
                   placeholder="E.G. RESORT WEAR"
                   value={newCatName}
                   onChange={(e) => setNewCatName(e.target.value)}
-                  className="w-full bg-canvas border border-line text-sm font-sans uppercase tracking-widest px-4 py-3 text-ink focus:border-ink outline-none placeholder:text-ink/30 rounded-none"
+                  className="w-full bg-canvas border border-line text-sm font-display uppercase tracking-widest px-4 py-3 text-ink focus:border-ink outline-none placeholder:text-ink/30 rounded-none"
                />
                <button 
                   type="submit"

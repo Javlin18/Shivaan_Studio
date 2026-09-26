@@ -146,9 +146,8 @@ button:hover {
   left: 0;
   width: 100%;
   z-index: 100;
-  background: rgba(0, 0, 0, 0.01);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 .header-transparent .nav-links a,
@@ -169,27 +168,6 @@ button:hover {
 }
 .header-transparent .nav-links a::after {
   background-color: var(--color-canvas);
-}
-
-/* Dynamic Scroll Dark Text Override */
-.header-transparent.header-dark-text .nav-links a,
-.header-transparent.header-dark-text .logo,
-.header-transparent.header-dark-text .vault-text,
-.header-transparent.header-dark-text .announcement-bar {
-  color: var(--color-dark) !important;
-}
-.header-transparent.header-dark-text .icon-links svg,
-.header-transparent.header-dark-text .mobile-only svg {
-  stroke: var(--color-dark) !important;
-}
-.header-transparent.header-dark-text .icon-links input {
-  color: var(--color-dark) !important;
-}
-.header-transparent.header-dark-text .icon-links input::placeholder {
-  color: rgba(0, 0, 0, 0.5) !important;
-}
-.header-transparent.header-dark-text .nav-links a::after {
-  background-color: var(--color-dark) !important;
 }
 
 .header-light {

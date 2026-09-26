@@ -83,15 +83,28 @@ export async function initializeDatabase() {
       )
     `);
     
-    // Seamlessly patch legacy tables with the Razorpay Tracking Column without disrupting data 
+    // Seamlessly patch legacy tables precisely without disrupting live transaction data 
     try {
       await query(`ALTER TABLE orders ADD COLUMN razorpay_id VARCHAR(255)`);
     } catch (e: any) {
-      // Ignore Duplicate column errors cleanly (ER_DUP_FIELDNAME natively throws code 1060 in MySQL)
-      if (e.code !== 'ER_DUP_FIELDNAME') {
-        console.warn("Minor Table Patch Warning:", e.message);
-      }
+      if (e.code !== 'ER_DUP_FIELDNAME') console.warn("Minor Table Patch Warning [rzp_id]:", e.message);
     }
+
+    try {
+      await query(`ALTER TABLE orders ADD COLUMN referral_code VARCHAR(50)`);
+    } catch (e: any) {
+      if (e.code !== 'ER_DUP_FIELDNAME') console.warn("Minor Table Patch Warning [ref_code]:", e.message);
+    }
+    
+    // Core Marketing & Attribution Schema
+    await query(`
+      CREATE TABLE IF NOT EXISTS referral_codes (
+        code VARCHAR(50) PRIMARY KEY,
+        owner_id VARCHAR(255) NULL,
+        usage_count INT DEFAULT 0,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
     
   } catch (error) {
     console.error("Framework Initialization Exception:", error);

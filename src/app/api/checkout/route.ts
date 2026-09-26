@@ -11,7 +11,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Unauthorized. Please Login." }, { status: 401 });
     }
 
-    const { cartItems, cartTotal, saveAddress, addressObj } = await req.json();
+    const { cartItems, cartTotal, saveAddress, addressObj, referralCode } = await req.json();
 
     if (!cartItems || cartItems.length === 0) {
       return NextResponse.json({ error: "Cart is empty." }, { status: 400 });
@@ -40,12 +40,25 @@ export async function POST(req: Request) {
        await query(`UPDATE users SET address = ? WHERE id = ?`, [JSON.stringify(vaultArray), userId]);
     }
 
+    // 1.8 Referral Code Database Verification Block
+    let verifiedReferral = null;
+    if (referralCode && typeof referralCode === 'string') {
+       const cleanCode = referralCode.trim().toUpperCase();
+       if (cleanCode.length > 0) {
+          const authRef: any = await query(`SELECT code FROM referral_codes WHERE code = ?`, [cleanCode]);
+          if (authRef.length === 0) {
+             return NextResponse.json({ error: "Invalid or Expired Referral Code Matrix." }, { status: 404 });
+          }
+          verifiedReferral = cleanCode;
+       }
+    }
+
     // 2. Generate Cryptographic Order Token
     const orderId = 'ORD-' + Math.random().toString(36).substring(2, 10).toUpperCase();
 
     // 3. Initiate Transaction into primary 'orders' table
-    await query(`INSERT INTO orders (id, user_id, total_amount, status) VALUES (?, ?, ?, ?)`, 
-      [orderId, userId, cartTotal, 'Pending Payment']);
+    await query(`INSERT INTO orders (id, user_id, total_amount, status, referral_code) VALUES (?, ?, ?, ?, ?)`, 
+      [orderId, userId, cartTotal, 'Pending Payment', verifiedReferral]);
 
     // 4. O(N) Mass Database Flattening & Hash Map Translation (No N+1 loops)
     const uniqueSlugs = [...new Set(cartItems.map((item: any) => item.slug))];

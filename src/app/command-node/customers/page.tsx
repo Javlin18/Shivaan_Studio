@@ -1,5 +1,6 @@
 import React from 'react';
 import { query } from '@/lib/db';
+import ReferralCodeManager from '@/components/command-node/ReferralCodeManager';
 
 export default async function CustomersModule() {
   let users: any[] = [];
@@ -17,6 +18,13 @@ export default async function CustomersModule() {
     `);
   } catch(e) {
     console.error("Failed to query clients", e);
+  }
+
+  let referralCodes: any[] = [];
+  try {
+    referralCodes = await query(`SELECT * FROM referral_codes ORDER BY created_at DESC`);
+  } catch (e) {
+    console.error("Failed to fetch referral codes:", e);
   }
 
   return (
@@ -99,6 +107,8 @@ export default async function CustomersModule() {
           </div>
         </div>
       </div>
+
+      <ReferralCodeManager activeCodes={referralCodes} />
     </div>
   )
 }

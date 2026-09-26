@@ -36,8 +36,15 @@ export async function POST(req: Request) {
       // Signature perfectly valid - Elevate order status and lock in the external transaction ID
       await query(`UPDATE orders SET status = ?, razorpay_id = ? WHERE id = ?`, ['Processing', razorpay_payment_id, internal_order_id]);
       
-      // -- LIVE STOCK DEDUCTION ARCHITECTURE --
-      // Fetch every distinct physical item bought mapped to this unique checkout token
+      // -- LIVE STOCK & REFERRAL ARCHITECTURE --
+      // Fetch every distinct physical item bought mapped to this unique checkout token + the referral code
+      const orderPayloads: any = await query(`SELECT referral_code FROM orders WHERE id = ?`, [internal_order_id]);
+      const activeRef = orderPayloads[0]?.referral_code;
+
+      if (activeRef) {
+         await query(`UPDATE referral_codes SET usage_count = usage_count + 1 WHERE code = ?`, [activeRef]);
+      }
+
       const purchasedItems = await query(`SELECT product_id, size FROM order_items WHERE order_id = ?`, [internal_order_id]);
       
       for (const item of purchasedItems) {
@@ -50,6 +57,7 @@ export async function POST(req: Request) {
       // Automatically force the structural NextJS cache to revalidate realtime stock changes across all admin surfaces
       revalidatePath('/command-node/products', 'page');
       revalidatePath('/command-node/inventory', 'page');
+      revalidatePath('/command-node/customers', 'page');
       // ---------------------------------------
 
       return NextResponse.json({ success: true, message: "Transaction Cryptographically Secured." });

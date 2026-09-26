@@ -31,6 +31,7 @@ export default function CheckoutPage() {
   
   const [selectedAddressIndex, setSelectedAddressIndex] = useState<number | null>(null);
   const [saveToVault, setSaveToVault] = useState<boolean>(false);
+  const [referralCode, setReferralCode] = useState("");
   
   let savedAddresses: any[] = [];
   if (vault?.profile?.address) {
@@ -77,6 +78,7 @@ export default function CheckoutPage() {
             cartItems, 
             cartTotal, 
             saveAddress: saveToVault,
+            referralCode,
             addressObj: { fName, lName, address1: address, apt, city, state, zip, phone }
          })
        });
@@ -211,11 +213,17 @@ export default function CheckoutPage() {
 
             {/* Save Address Checkbox */}
             {session && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '16px 0', borderTop: '1px solid var(--color-lines)', borderBottom: '1px solid var(--color-lines)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '16px 0', borderTop: '1px solid var(--color-lines)' }}>
                 <input type="checkbox" id="saveVault" checked={saveToVault} onChange={(e) => setSaveToVault(e.target.checked)} style={{ accentColor: 'var(--color-dark)', width: '18px', height: '18px' }} />
                 <label htmlFor="saveVault" className="text-secondary" style={{ cursor: 'pointer', fontSize: '12px' }}>Save this newly entered address strictly to my Secure Vault Array for future rapid checkouts</label>
               </div>
             )}
+            
+            {/* Attribution Matrix */}
+            <section style={{ display: 'flex', flexDirection: 'column', gap: '16px', padding: '24px 0', borderTop: '1px solid var(--color-lines)', borderBottom: '1px solid var(--color-lines)' }}>
+              <h2 className="text-base" style={{ fontSize: '14px', borderBottom: '1px solid var(--color-lines)', paddingBottom: '8px' }}>Referral Authority (Optional)</h2>
+              <input type="text" placeholder="Enter Influencer or Ambassdor Code" value={referralCode} onChange={e => setReferralCode(e.target.value.toUpperCase())} style={{ padding: '12px', border: '1px solid var(--color-lines)', background: 'transparent', textTransform: 'uppercase', letterSpacing: '0.15em' }} />
+            </section>
             
             {/* Payment Mode */}
             <section style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>

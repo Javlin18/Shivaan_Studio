@@ -22,9 +22,36 @@ export default function ProductActionTable({ products, categories }: { products:
     setSelectedIds(next);
   };
 
-  const executeBulkAction = async (action: 'hide' | 'delete') => {
-    if (selectedIds.size === 0) return;
-    toast.error("Bulk actions disabled in visualization mode");
+  const executeBulkAction = async (action: 'hide' | 'delete', customSelected?: Set<number>) => {
+    const targets = customSelected || selectedIds;
+    if (targets.size === 0) return;
+    
+    const toastId = toast.loading("Executing terminal sequence...");
+    try {
+        const endpoint = action === 'delete' ? '/api/command-node/products/delete' : '/api/command-node/products/archive';
+        const payload: any = { ids: Array.from(targets) };
+        if (action === 'hide') payload.archive_state = true;
+        
+        const res = await fetch(endpoint, {
+           method: 'POST',
+           headers: { 'Content-Type': 'application/json' },
+           body: JSON.stringify(payload)
+        });
+        
+        if (!res.ok) throw new Error("Backend synchronization aborted.");
+        
+        toast.success("Sector clear. Resources expunged.", { id: toastId });
+        if (!customSelected) setSelectedIds(new Set());
+        router.refresh();
+    } catch (e) {
+        toast.error("System architecture anomaly.", { id: toastId });
+    }
+  };
+
+  const executeDelete = (id: number) => {
+     if (confirm("WARNING: Irreversible data deletion. Proceed?")) {
+        executeBulkAction('delete', new Set([id]));
+     }
   };
 
   return (
@@ -77,6 +104,7 @@ export default function ProductActionTable({ products, categories }: { products:
               <th className="p-3 text-xs font-display font-medium text-gray-500">Price</th>
               <th className="p-3 text-xs font-display font-medium text-gray-500">Stock</th>
               <th className="p-3 text-xs font-display font-medium text-gray-500">Status</th>
+              <th className="p-3 text-xs font-display font-medium text-gray-500 w-12 shrink-0"></th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100/60">
@@ -142,11 +170,16 @@ export default function ProductActionTable({ products, categories }: { products:
                         {statusText}
                      </span>
                   </td>
+                  <td className="p-3 opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); executeDelete(prod.id); }}>
+                     <button className="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors" title="Delete Product">
+                        <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                     </button>
+                  </td>
                 </tr>
               );
             }) : (
                <tr>
-                 <td colSpan={6} className="p-16 text-center text-[13px] font-display text-gray-400">
+                 <td colSpan={7} className="p-16 text-center text-[13px] font-display text-gray-400">
                     No products instantiated. Switch view matrix.
                  </td>
                </tr>

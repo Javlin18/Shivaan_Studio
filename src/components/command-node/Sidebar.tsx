@@ -89,9 +89,8 @@ export default function Sidebar() {
               <Image src="/shivaan-logo-accurate.svg" alt="Shivaan Logo" fill style={{ objectFit: 'contain' }} priority unoptimized />
            </div>
 
-           <p className="text-secondary" style={{ textTransform: 'uppercase', letterSpacing: '0.15em', fontSize: '9px', lineHeight: '1.6' }}>
-             Command Node<br/>
-             <span style={{ color: 'var(--color-dark)', fontWeight: 600 }}>Rayan Anderson</span>
+           <p className="text-secondary" style={{ textTransform: 'uppercase', letterSpacing: '0.15em', fontSize: '11px', lineHeight: '1.6' }}>
+             <span style={{ color: 'var(--color-dark)', fontWeight: 600 }}>Admin Panel</span>
            </p>
         </div>
 

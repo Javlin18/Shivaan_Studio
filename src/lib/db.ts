@@ -1,8 +1,11 @@
 import { Pool } from 'pg';
 
 // Securely pivot to Aiven Postgres Cloud architecture
+// Parse away string-appended ssl modes since pg overrides manual SSL blocks if URL params exist
+const rawUrl = process.env.DATABASE_URL ? process.env.DATABASE_URL.split('?')[0] : '';
 const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
+  connectionString: rawUrl,
+  ssl: { rejectUnauthorized: false },
 });
 
 export async function query(sql: string, values: any[] = []): Promise<any[]> {
@@ -32,10 +35,13 @@ export async function initializeDatabase() {
         id VARCHAR(255) PRIMARY KEY,
         name VARCHAR(255),
         email VARCHAR(255) UNIQUE NOT NULL,
+        image TEXT,
+        phone VARCHAR(50),
+        address TEXT,
+        password VARCHAR(255),
         otp_code VARCHAR(10),
         otp_expiry TIMESTAMP,
         email_verified BOOLEAN DEFAULT FALSE,
-        address TEXT,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       )
     `);
@@ -47,8 +53,23 @@ export async function initializeDatabase() {
         user_id VARCHAR(255),
         total_amount DECIMAL(10, 2) NOT NULL,
         status VARCHAR(50) DEFAULT 'Pending Payment',
+        razorpay_id VARCHAR(255),
+        referral_code VARCHAR(50),
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+      )
+    `);
+
+    // Custom Hierarchy
+    await query(`
+      CREATE TABLE IF NOT EXISTS categories (
+        id VARCHAR(255) PRIMARY KEY,
+        parent_id VARCHAR(255) NULL,
+        name VARCHAR(255) NOT NULL,
+        slug VARCHAR(255) UNIQUE NOT NULL,
+        size_chart_template_id VARCHAR(255),
+        sort_order INT DEFAULT 0,
+        FOREIGN KEY (parent_id) REFERENCES categories(id) ON DELETE SET NULL
       )
     `);
 
@@ -56,7 +77,7 @@ export async function initializeDatabase() {
     await query(`
       CREATE TABLE IF NOT EXISTS products (
         id VARCHAR(255) PRIMARY KEY,
-        sku VARCHAR(100) UNIQUE NOT NULL,
+        sku VARCHAR(100) UNIQUE NULL,
         slug VARCHAR(255) UNIQUE NOT NULL,
         title VARCHAR(255) NOT NULL,
         description TEXT,
@@ -77,6 +98,38 @@ export async function initializeDatabase() {
         size VARCHAR(20),
         stock INT DEFAULT 0,
         FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
+      )
+    `);
+
+    await query(`
+      CREATE TABLE IF NOT EXISTS product_media (
+        id SERIAL PRIMARY KEY,
+        product_id VARCHAR(255),
+        img_url VARCHAR(255),
+        FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
+      )
+    `);
+
+    await query(`
+      CREATE TABLE IF NOT EXISTS cms_blocks (
+        id VARCHAR(64) PRIMARY KEY,
+        type VARCHAR(50) NOT NULL,
+        title VARCHAR(255) NOT NULL,
+        payload JSON NOT NULL,
+        is_active BOOLEAN DEFAULT true,
+        sort_order INT NOT NULL,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
+
+    await query(`
+      CREATE TABLE IF NOT EXISTS cms_navigation (
+        id VARCHAR(64) PRIMARY KEY,
+        label VARCHAR(255) NOT NULL,
+        url VARCHAR(512) NOT NULL,
+        position VARCHAR(50) NOT NULL,
+        sort_order INT NOT NULL,
+        is_active BOOLEAN DEFAULT true
       )
     `);
 
@@ -101,9 +154,29 @@ export async function initializeDatabase() {
       )
     `);
 
-    // Order Tracking Hooks
-    try { await query(`ALTER TABLE orders ADD COLUMN razorpay_id VARCHAR(255)`); } catch (e: any) {}
-    try { await query(`ALTER TABLE orders ADD COLUMN referral_code VARCHAR(50)`); } catch (e: any) {}
+    // Legacy Analytics Reference Nodes
+    await query(`
+      CREATE TABLE IF NOT EXISTS referrals (
+        id SERIAL PRIMARY KEY,
+        referrer_email VARCHAR(255) NOT NULL,
+        referred_email VARCHAR(255) NOT NULL,
+        status VARCHAR(50) DEFAULT 'Pending',
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
+
+    await query(`
+      CREATE TABLE IF NOT EXISTS returns (
+        id SERIAL PRIMARY KEY,
+        user_id VARCHAR(255) NOT NULL,
+        order_id VARCHAR(255) NOT NULL,
+        reason TEXT NOT NULL,
+        status VARCHAR(50) DEFAULT 'Reviewing Request',
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+        FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE
+      )
+    `);
 
     // Wishlist Structure (Protected by strict Postgres Unique Matrix constraints)
     await query(`

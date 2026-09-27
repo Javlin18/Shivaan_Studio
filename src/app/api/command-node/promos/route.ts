@@ -10,7 +10,7 @@ export async function GET() {
     const session = await getServerSession(authOptions);
     if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-    const promos = await query(`SELECT id, code, discount_percentage, is_active, DATE_FORMAT(created_at, '%Y-%m-%d') as created_at FROM promo_codes ORDER BY created_at DESC`);
+    const promos = await query(`SELECT id, code, discount_percentage, is_active, TO_CHAR(created_at, 'YYYY-MM-DD') as created_at FROM promo_codes ORDER BY created_at DESC`);
     return NextResponse.json(promos);
   } catch(e) {
     return NextResponse.json({ error: "Failed to fetch promos" }, { status: 500 });

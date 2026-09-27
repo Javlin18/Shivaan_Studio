@@ -14,7 +14,7 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
   
   try {
      const orderRes = await query(`
-       SELECT o.*, DATE_FORMAT(o.created_at, '%Y-%m-%dT%T.000Z') as time_iso
+       SELECT o.*, TO_CHAR(o.created_at, 'YYYY-MM-DD"T"HH24:MI:SS.000"Z"') as time_iso
        FROM orders o 
        WHERE o.id = ?
      `, [id]);

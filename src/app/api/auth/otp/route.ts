@@ -177,7 +177,7 @@ export async function POST(req: Request) {
              // The user attempted to register but never finished the OTP verify in the past. 
              // We can safely overwrite the temporary unverified shell.
              await query(
-               `UPDATE users SET password = ?, otp_code = ?, otp_expiry = DATE_ADD(NOW(), INTERVAL 15 MINUTE) WHERE email = ?`,
+               `UPDATE users SET password = ?, otp_code = ?, otp_expiry = CURRENT_TIMESTAMP + INTERVAL '15 minutes' WHERE email = ?`,
                [safeHash, otp, email]
              );
           }
@@ -185,7 +185,7 @@ export async function POST(req: Request) {
           // Create completely fresh tentative shell
           const tempId = 'usr_' + crypto.randomBytes(8).toString('hex');
           await query(
-            `INSERT INTO users (id, email, password, otp_code, otp_expiry, email_verified) VALUES (?, ?, ?, ?, DATE_ADD(NOW(), INTERVAL 15 MINUTE), FALSE)`,
+            `INSERT INTO users (id, email, password, otp_code, otp_expiry, email_verified) VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP + INTERVAL '15 minutes', FALSE)`,
             [tempId, email, safeHash, otp]
           );
        }
@@ -207,7 +207,7 @@ export async function POST(req: Request) {
        }
 
        // Update DB with fresh OTP internally routed through MySQL NOW
-       await query(`UPDATE users SET otp_code = ?, otp_expiry = DATE_ADD(NOW(), INTERVAL 15 MINUTE) WHERE email = ?`, [otp, email]);
+       await query(`UPDATE users SET otp_code = ?, otp_expiry = CURRENT_TIMESTAMP + INTERVAL '15 minutes' WHERE email = ?`, [otp, email]);
        
        await dispatchEtherealOTP(email, otp);
        return NextResponse.json({ success: true, message: 'OTP Sent successfully for Authorization.' });

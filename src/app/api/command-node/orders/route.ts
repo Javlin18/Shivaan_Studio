@@ -14,7 +14,7 @@ export async function GET(request: Request) {
     }
 
     const orders = await query(`
-      SELECT o.id, o.total_amount, o.status, DATE_FORMAT(o.created_at, '%Y-%m-%dT%T.000Z') as created_at, u.name, u.email
+      SELECT o.id, o.total_amount, o.status, TO_CHAR(o.created_at, 'YYYY-MM-DD"T"HH24:MI:SS.000"Z"') as created_at, u.name, u.email
       FROM orders o
       JOIN users u ON o.user_id = u.id
       WHERE o.status != 'Pending Payment'

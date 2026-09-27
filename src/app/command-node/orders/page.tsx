@@ -7,7 +7,7 @@ export default async function OrdersModule() {
   
   try {
     orders = await query(`
-      SELECT o.id, o.total_amount, o.status, DATE_FORMAT(o.created_at, '%Y-%m-%dT%T.000Z') as created_at, u.name as client_name, u.email as client_email 
+      SELECT o.id, o.total_amount, o.status, TO_CHAR(o.created_at, 'YYYY-MM-DD"T"HH24:MI:SS.000"Z"') as created_at, u.name as client_name, u.email as client_email 
       FROM orders o
       LEFT JOIN users u ON o.user_id = u.id
       ORDER BY o.created_at DESC

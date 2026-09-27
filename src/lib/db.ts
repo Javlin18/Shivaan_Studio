@@ -1,26 +1,21 @@
-import mysql from 'mysql2/promise';
+import { Pool } from 'pg';
 
-// Securely pivot from MAMP local testing to Aiven Cloud integration
-const pool = process.env.DATABASE_URL 
-  ? mysql.createPool(process.env.DATABASE_URL)
-  : mysql.createPool({
-      host: process.env.MYSQL_HOST || '127.0.0.1',
-      port: parseInt(process.env.MYSQL_PORT || '8889'), // MAMP native port
-      user: process.env.MYSQL_USER || 'root',
-      password: process.env.MYSQL_PASSWORD || 'root',
-      database: process.env.MYSQL_DATABASE || 'shivaan',
-      waitForConnections: true,
-      connectionLimit: 10,
-      queueLimit: 0
-    });
+// Securely pivot to Aiven Postgres Cloud architecture
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+});
 
 export async function query(sql: string, values: any[] = []): Promise<any[]> {
   try {
-    const [results] = await pool.query(sql, values);
-    return results as any[];
+    // Transparently adapt all legacy MySQL '?' syntax directly into PostgreSQL '$1', '$2' structural arrays dynamically
+    let idx = 1;
+    const pgSql = sql.replace(/\?/g, () => `$${idx++}`);
+    
+    const { rows } = await pool.query(pgSql, values);
+    return rows;
   } catch (error: any) {
-    if (error.code !== 'ER_DUP_FIELDNAME') {
-       console.error(`[MySQL ERROR]`, error);
+    if (error.code !== '42701') { // 42701 is duplicate column in Postgres (like ER_DUP_FIELDNAME)
+       console.error(`[Postgres ERROR]`, error);
     }
     throw error;
   }
@@ -38,8 +33,9 @@ export async function initializeDatabase() {
         name VARCHAR(255),
         email VARCHAR(255) UNIQUE NOT NULL,
         otp_code VARCHAR(10),
-        otp_expiry DATETIME,
+        otp_expiry TIMESTAMP,
         email_verified BOOLEAN DEFAULT FALSE,
+        address TEXT,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       )
     `);
@@ -68,6 +64,7 @@ export async function initializeDatabase() {
         base_img VARCHAR(512),
         category VARCHAR(100),
         tags JSON,
+        is_archived BOOLEAN DEFAULT FALSE,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       )
     `);
@@ -75,28 +72,26 @@ export async function initializeDatabase() {
     // Core Inventory/Variant Schema
     await query(`
       CREATE TABLE IF NOT EXISTS product_variants (
-        id INT AUTO_INCREMENT PRIMARY KEY,
+        id SERIAL PRIMARY KEY,
         product_id VARCHAR(255),
         size VARCHAR(20),
         stock INT DEFAULT 0,
         FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
       )
     `);
-    
-    // Seamlessly patch legacy tables precisely without disrupting live transaction data 
-    try {
-      await query(`ALTER TABLE orders ADD COLUMN razorpay_id VARCHAR(255)`);
-    } catch (e: any) {
-      if (e.code !== 'ER_DUP_FIELDNAME') console.warn("Minor Table Patch Warning [rzp_id]:", e.message);
-    }
 
-    try {
-      await query(`ALTER TABLE orders ADD COLUMN referral_code VARCHAR(50)`);
-    } catch (e: any) {
-      if (e.code !== 'ER_DUP_FIELDNAME') console.warn("Minor Table Patch Warning [ref_code]:", e.message);
-    }
+    // Marketing Matrix
+    await query(`
+      CREATE TABLE IF NOT EXISTS promo_codes (
+        id SERIAL PRIMARY KEY,
+        code VARCHAR(50) UNIQUE NOT NULL,
+        discount_percentage INT NOT NULL,
+        is_active BOOLEAN DEFAULT TRUE,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
     
-    // Core Marketing & Attribution Schema
+    // Referral Nodes Tracking
     await query(`
       CREATE TABLE IF NOT EXISTS referral_codes (
         code VARCHAR(50) PRIMARY KEY,
@@ -105,7 +100,50 @@ export async function initializeDatabase() {
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       )
     `);
-    
+
+    // Order Tracking Hooks
+    try { await query(`ALTER TABLE orders ADD COLUMN razorpay_id VARCHAR(255)`); } catch (e: any) {}
+    try { await query(`ALTER TABLE orders ADD COLUMN referral_code VARCHAR(50)`); } catch (e: any) {}
+
+    // Wishlist Structure (Protected by strict Postgres Unique Matrix constraints)
+    await query(`
+      CREATE TABLE IF NOT EXISTS wishlists (
+        id SERIAL PRIMARY KEY,
+        user_id VARCHAR(255) NOT NULL,
+        product_id VARCHAR(255) NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        UNIQUE (user_id, product_id),
+        FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+        FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
+      )
+    `);
+
+    // Cart Architecture
+    await query(`
+      CREATE TABLE IF NOT EXISTS cart_items (
+        id SERIAL PRIMARY KEY,
+        user_id VARCHAR(255) NOT NULL,
+        product_id VARCHAR(255) NOT NULL,
+        size VARCHAR(20) NOT NULL,
+        quantity INT DEFAULT 1,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+        FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
+      )
+    `);
+
+    // Order Items Detail Matrix
+    await query(`
+      CREATE TABLE IF NOT EXISTS order_items (
+        id SERIAL PRIMARY KEY,
+        order_id VARCHAR(255) NOT NULL,
+        product_id VARCHAR(255) NOT NULL,
+        size VARCHAR(20) NOT NULL,
+        FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
+        FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
+      )
+    `);
+
   } catch (error) {
     console.error("Framework Initialization Exception:", error);
   }

@@ -10,7 +10,7 @@ export default async function ProductsModule() {
   try {
     products = await query(`
       SELECT p.id, p.sku, p.title, p.price, p.base_img, p.tags, p.category, p.is_archived,
-             SUM(IFNULL(pv.stock, 0)) as total_stock, 
+             SUM(COALESCE(pv.stock, 0)) as total_stock, 
              COUNT(pv.id) as variant_count 
       FROM products p
       LEFT JOIN product_variants pv ON p.id = pv.product_id

@@ -12,10 +12,10 @@ export default async function DashboardOverview() {
   let lowStockAlerts = 0;
 
   try {
-    const revRes = await query(`SELECT SUM(total_amount) as total FROM orders WHERE status = 'Paid' AND created_at >= NOW() - INTERVAL 30 DAY`);
+    const revRes = await query(`SELECT SUM(total_amount) as total FROM orders WHERE status = 'Paid' AND created_at >= CURRENT_TIMESTAMP - INTERVAL '30 days'`);
     totalRevenue = parseFloat(revRes[0]?.total || '0') || 0;
 
-    const ordRes = await query(`SELECT COUNT(*) as count FROM orders WHERE created_at >= NOW() - INTERVAL 30 DAY`);
+    const ordRes = await query(`SELECT COUNT(*) as count FROM orders WHERE created_at >= CURRENT_TIMESTAMP - INTERVAL '30 days'`);
     totalOrders = ordRes[0]?.count || 0;
 
     const retRes = await query(`SELECT COUNT(*) as count FROM orders WHERE status = 'Return'`);

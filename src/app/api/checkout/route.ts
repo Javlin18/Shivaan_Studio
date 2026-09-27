@@ -73,20 +73,24 @@ export async function POST(req: Request) {
       slugToIdMap[row.slug] = row.id;
     });
 
-    // Compile 100% of the payload natively in Javascript memory block
-    const bulkInsertPayloads: any[] = [];
+    const bulkInsertStrTokens: string[] = [];
+    const flatParams: any[] = [];
+    let pIdx = 1;
+
     for (const item of cartItems) {
        const productId = slugToIdMap[item.slug];
        if (productId) {
          for (let i = 0; i < item.quantity; i++) {
-           bulkInsertPayloads.push([orderId, productId, item.size]);
+           bulkInsertStrTokens.push(`($${pIdx++}, $${pIdx++}, $${pIdx++})`);
+           flatParams.push(orderId, productId, item.size);
          }
        }
     }
 
-    // Execute raw Multi-row Bulk SQL Insert simultaneously
-    if (bulkInsertPayloads.length > 0) {
-       await query(`INSERT INTO order_items (order_id, product_id, size) VALUES ?`, [bulkInsertPayloads]);
+    // Execute raw Multi-row Bulk SQL Insert simultaneously via Postgres flat string injection
+    if (bulkInsertStrTokens.length > 0) {
+       // Using raw pool instead of our wrapper to avoid the custom ? -> $ replacement logic messing with our manual $ identifiers
+       await query(`INSERT INTO order_items (order_id, product_id, size) VALUES ${bulkInsertStrTokens.join(',')}`, flatParams);
     }
 
     // 5. Automated Cloud Sweep

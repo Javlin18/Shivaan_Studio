@@ -10,7 +10,7 @@ export default async function CustomersModule() {
       SELECT 
         u.id, u.name, u.email, u.created_at,
         COUNT(o.id) as order_count,
-        SUM(IFNULL(o.total_amount, 0)) as lifetime_value
+        SUM(COALESCE(o.total_amount, 0)) as lifetime_value
       FROM users u
       LEFT JOIN orders o ON u.id = o.user_id
       GROUP BY u.id

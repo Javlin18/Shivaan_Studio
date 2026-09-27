@@ -18,7 +18,7 @@ export async function POST(req: Request) {
     const userId = users[0].id;
 
     // Insert idempotently
-    await query(`INSERT IGNORE INTO wishlists (user_id, product_id) VALUES (?, ?)`, [userId, productId]);
+    await query(`INSERT INTO wishlists (user_id, product_id) VALUES (?, ?) ON CONFLICT (user_id, product_id) DO NOTHING`, [userId, productId]);
     return NextResponse.json({ success: true, message: "Added to Vault" });
   } catch(e) {
     console.error("Wishlist POST Error:", e);

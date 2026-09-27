@@ -3,9 +3,11 @@ import { Pool } from 'pg';
 // Securely pivot to Aiven Postgres Cloud architecture
 // Parse away string-appended ssl modes since pg overrides manual SSL blocks if URL params exist
 const rawUrl = process.env.DATABASE_URL ? process.env.DATABASE_URL.split('?')[0] : '';
+const isLocal = rawUrl.includes('localhost') || rawUrl.includes('127.0.0.1');
+
 const pool = new Pool({
   connectionString: rawUrl,
-  ssl: { rejectUnauthorized: false },
+  ...(isLocal ? {} : { ssl: { rejectUnauthorized: false } })
 });
 
 export async function query(sql: string, values: any[] = []): Promise<any[]> {

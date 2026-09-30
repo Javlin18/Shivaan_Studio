@@ -28,16 +28,23 @@ export async function POST(req: Request) {
     if (addressObj && Object.keys(addressObj).length > 0) {
        let vaultArray: any[] = [];
        if (userRows[0].address) {
-          try {
-            const parsed = JSON.parse(userRows[0].address);
-            vaultArray = Array.isArray(parsed) ? parsed : [parsed]; // Safe Legacy Upgrade
-          } catch(e) {}
+           try {
+             const parsed = JSON.parse(userRows[0].address);
+             vaultArray = Array.isArray(parsed) ? parsed : [parsed]; // Safe Legacy Upgrade
+           } catch(e) {}
        }
        
-       vaultArray.unshift(addressObj);
-       vaultArray = vaultArray.slice(0, 3); // Capped at exactly 3 addresses structurally
+       // Deduplication Firewall: Prevent ghosting identical payload structures repeatedly
+       const normalizeMap = (node: any) => `${node.address1}-${node.zip}-${node.city}`.toLowerCase().replace(/\s+/g, '');
+       const mappedNew = normalizeMap(addressObj);
+       const isDuplicate = vaultArray.some((existingNode: any) => normalizeMap(existingNode) === mappedNew);
        
-       await query(`UPDATE users SET address = ? WHERE id = ?`, [JSON.stringify(vaultArray), userId]);
+       if (!isDuplicate) {
+           vaultArray.unshift(addressObj);
+           vaultArray = vaultArray.slice(0, 3); // Capped at exactly 3 addresses structurally
+           
+           await query(`UPDATE users SET address = ? WHERE id = ?`, [JSON.stringify(vaultArray), userId]);
+       }
     }
 
     // 1.8 Referral Code Database Verification Block

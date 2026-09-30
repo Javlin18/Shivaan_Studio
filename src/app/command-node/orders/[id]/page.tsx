@@ -27,12 +27,24 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
        
        // Try catching order_items if it exists, safely dropping if missing for legacy resilience
        try {
-         items = await query(`
+         const rawItems = await query(`
            SELECT oi.*, p.title, p.sku, p.base_img 
            FROM order_items oi
            JOIN products p ON oi.product_id = p.id
            WHERE oi.order_id = ?
          `, [id]);
+
+         // Automatically aggregate identical assets of the same struct variant (Scaling Magnitude) 
+         const aggMap: Record<string, any> = {};
+         for (const item of rawItems) {
+            const key = `${item.product_id}_${item.size}`;
+            if (!aggMap[key]) {
+                 aggMap[key] = { ...item, quantity: 1 };
+            } else {
+                 aggMap[key].quantity += 1;
+            }
+         }
+         items = Object.values(aggMap);
        } catch(e) {}
      }
   } catch(e) {
@@ -165,7 +177,7 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
                                 <span className="text-[9px] bg-ink text-canvas py-1 px-2 font-display uppercase tracking-widest">{item.sku || "N/A"}</span>
                             </td>
                             <td className="p-4 text-right">
-                                <span className="text-[11px] font-display text-ink font-medium tracking-widest">1</span>
+                                <span className="text-[11px] font-display text-ink font-medium tracking-widest">{item.quantity}</span>
                             </td>
                         </tr>
                     ))

@@ -77,6 +77,7 @@ export default function EditProductForm({ product, baseVariants, categories, bas
 
   const [formData, setFormData] = useState({
     title: product.title || '',
+    slug: product.slug || '',
     description: product.description || '',
     price_string: product.price || '',
     base_img_url: product.base_img || '',
@@ -162,6 +163,16 @@ export default function EditProductForm({ product, baseVariants, categories, bas
                    onChange={e => setFormData({...formData, title: e.target.value})}
                    placeholder="E.G. ARCHITECTURAL VELVET BANDHGALA"
                    className="w-full bg-transparent border-b border-line text-lg font-display uppercase tracking-[0.15em] text-ink focus:border-ink outline-none py-3 placeholder:text-ink/20 transition-colors"
+                 />
+              </div>
+              <div className="flex gap-4 items-center">
+                 <span className="text-[10px] uppercase tracking-widest font-mono text-ink/40 whitespace-nowrap">URL SLUG :</span>
+                 <input 
+                   type="text" 
+                   value={formData.slug}
+                   onChange={e => setFormData({...formData, slug: e.target.value})}
+                   placeholder="URL slug (e.g. velvet-bandhgala-24)"
+                   className="w-full bg-transparent border-b border-line text-xs font-mono tracking-widest text-ink focus:border-ink outline-none py-2 placeholder:text-ink/20 transition-colors"
                  />
               </div>
               <div>

@@ -162,10 +162,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       const targetParams = cartItems.find(i => i.id === id && i.size === size);
       if (targetParams) {
          fetch('/api/cart', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ ...targetParams, quantity })
-         }).catch(err => console.error(err));
+             method: 'POST',
+             headers: { 'Content-Type': 'application/json' },
+             body: JSON.stringify({ ...targetParams, quantity, mode: 'absolute' })
+          }).catch(err => console.error(err));
       }
     }
   };

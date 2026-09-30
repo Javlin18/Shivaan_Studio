@@ -25,7 +25,7 @@ export async function POST(req: Request) {
     const userId = userRows[0].id;
 
     // 1.5 Address Vault Upcasting Sequence
-    if (saveAddress && addressObj && Object.keys(addressObj).length > 0) {
+    if (addressObj && Object.keys(addressObj).length > 0) {
        let vaultArray: any[] = [];
        if (userRows[0].address) {
           try {
@@ -57,8 +57,9 @@ export async function POST(req: Request) {
     const orderId = 'ORD-' + Math.random().toString(36).substring(2, 10).toUpperCase();
 
     // 3. Initiate Transaction into primary 'orders' table
-    await query(`INSERT INTO orders (id, user_id, total_amount, status, referral_code) VALUES (?, ?, ?, ?, ?)`, 
-      [orderId, userId, cartTotal, 'Pending Payment', verifiedReferral]);
+    const safeAddressString = (addressObj && Object.keys(addressObj).length > 0) ? JSON.stringify(addressObj) : null;
+    await query(`INSERT INTO orders (id, user_id, total_amount, status, referral_code, shipping_address) VALUES (?, ?, ?, ?, ?, ?)`, 
+      [orderId, userId, cartTotal, 'Pending Payment', verifiedReferral, safeAddressString]);
 
     // 4. O(N) Mass Database Flattening & Hash Map Translation (No N+1 loops)
     const uniqueSlugs = [...new Set(cartItems.map((item: any) => item.slug))];

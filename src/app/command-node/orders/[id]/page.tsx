@@ -63,9 +63,13 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
     );
   }
   
-  // Safely parse the localized latest address node from the identity mapping
+  // Safely parse the exact shipping address strictly inserted during checkout override, failing back to identity map
   let activeAddress: any = null;
-  if (userTarget?.address) {
+  if (order.shipping_address) {
+     try {
+       activeAddress = typeof order.shipping_address === 'string' ? JSON.parse(order.shipping_address) : order.shipping_address;
+     } catch(e){}
+  } else if (userTarget?.address) {
      try {
        const parsed = JSON.parse(userTarget.address);
        activeAddress = Array.isArray(parsed) ? parsed[0] : parsed;

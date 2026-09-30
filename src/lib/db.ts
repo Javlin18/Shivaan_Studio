@@ -57,6 +57,7 @@ export async function initializeDatabase() {
         status VARCHAR(50) DEFAULT 'Pending Payment',
         razorpay_id VARCHAR(255),
         referral_code VARCHAR(50),
+        shipping_address JSON,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
       )

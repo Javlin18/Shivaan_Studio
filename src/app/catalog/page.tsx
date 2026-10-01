@@ -19,7 +19,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
        const searchTerm = `%${q}%`;
        products = await query(`
          SELECT * FROM products 
-         WHERE (title LIKE ? OR category LIKE ? OR tags LIKE ?)
+         WHERE (title LIKE ? OR category LIKE ? OR tags::text LIKE ?)
          AND (is_archived = FALSE OR is_archived IS NULL)
          ORDER BY created_at DESC
        `, [searchTerm, searchTerm, searchTerm]) as any[];

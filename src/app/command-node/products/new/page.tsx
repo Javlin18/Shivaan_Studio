@@ -74,6 +74,7 @@ export default function NewProductModule() {
   const [variants, setVariants] = useState([{ size: 'MtoM (Bespoke)', stock: 10 }]);
   const [mediaUrls, setMediaUrls] = useState<string[]>([]);
   const [categories, setCategories] = useState<any[]>([]);
+  const [colors, setColors] = useState<any[]>([]);
 
   React.useEffect(() => {
      fetch('/api/command-node/categories').then(r => r.json()).then(data => {
@@ -105,7 +106,8 @@ export default function NewProductModule() {
            ...formData,
            tags: tagList.join(', '),
            variants,
-           mediaUrls
+           mediaUrls,
+           colors
         })
       });
 
@@ -326,6 +328,111 @@ export default function NewProductModule() {
                  )}
               </div>
            </div>
+
+            {/* Nested Multi-Dimensional Color Array UI */}
+            <div className="space-y-8 pt-10 border-t border-line">
+               <div className="flex justify-between items-center bg-gray-50 p-4 border border-line">
+                  <h2 className="text-[11px] font-display font-semibold uppercase tracking-widest text-ink">Multidimensional Color Matrix</h2>
+                  <button type="button" 
+                   onClick={() => setColors([...colors, { name: 'New Color', hex: '#000000', sku: '', price_string: '', baseHeroUrl: '', mediaUrls: [], variants: [{ size: 'Medium 38', stock: 10 }] }])}
+                   className="text-[11px] font-display font-semibold uppercase tracking-widest text-ink hover:underline">
+                     + Add New Colour
+                  </button>
+               </div>
+
+               {colors.map((colorBlock, colIndex) => (
+                  <div key={colIndex} className="p-6 border border-line space-y-6 bg-canvas relative">
+                     <button onClick={() => {
+                        const nc = [...colors];
+                        nc.splice(colIndex, 1);
+                        setColors(nc);
+                     }} className="absolute top-4 right-4 text-[9px] uppercase tracking-widest text-red-500 hover:underline">Remove Color</button>
+                     
+                     <div className="flex gap-4">
+                        <div className="flex-1 space-y-2">
+                           <label className="text-[9px] uppercase tracking-widest text-ink/40 font-mono">Color Name</label>
+                           <input type="text" value={colorBlock.name} onChange={e => { const nc = [...colors]; nc[colIndex].name = e.target.value; setColors(nc); }} className="w-full bg-transparent border-b border-line text-xs font-display uppercase tracking-widest px-0 py-2 focus:border-ink outline-none" placeholder="E.G. MIDNIGHT BLUE" />
+                        </div>
+                        <div className="w-32 space-y-2">
+                           <label className="text-[9px] uppercase tracking-widest text-ink/40 font-mono">Hex Code</label>
+                           <div className="flex items-center gap-2">
+                              <input type="color" value={colorBlock.hex} onChange={e => { const nc = [...colors]; nc[colIndex].hex = e.target.value; setColors(nc); }} className="w-8 h-8 cursor-pointer bg-transparent border-0 p-0" />
+                              <input type="text" value={colorBlock.hex} onChange={e => { const nc = [...colors]; nc[colIndex].hex = e.target.value; setColors(nc); }} className="w-full bg-transparent border-b border-line text-xs font-mono px-0 py-2 focus:border-ink outline-none" />
+                           </div>
+                        </div>
+                     </div>
+
+                     <div className="flex gap-4">
+                        <div className="flex-1 space-y-2">
+                           <label className="text-[9px] uppercase tracking-widest text-ink/40 font-mono">Specific SKU Suffix</label>
+                           <input type="text" value={colorBlock.sku} onChange={e => { const nc = [...colors]; nc[colIndex].sku = e.target.value; setColors(nc); }} className="w-full bg-transparent border-b border-line text-xs font-mono uppercase tracking-widest px-0 py-2 focus:border-ink outline-none" placeholder="-BLU" />
+                        </div>
+                        <div className="flex-1 space-y-2">
+                           <label className="text-[9px] uppercase tracking-widest text-ink/40 font-mono">Override Price</label>
+                           <input type="text" value={colorBlock.price_string} onChange={e => { const nc = [...colors]; nc[colIndex].price_string = e.target.value; setColors(nc); }} className="w-full bg-transparent border-b border-line text-xs font-mono px-0 py-2 focus:border-ink outline-none" placeholder="Leave blank to use base" />
+                        </div>
+                     </div>
+
+                     {/* Hero Image specific to Color */}
+                     <div className="space-y-4 pt-4 border-t border-line">
+                        <label className="text-[9px] uppercase tracking-widest text-ink/40 font-mono">Asset Media Link (Hero)</label>
+                        <div className="flex gap-4 items-center">
+                           {colorBlock.baseHeroUrl ? <img src={colorBlock.baseHeroUrl} className="w-16 h-24 object-cover border border-line" /> : <div className="w-16 h-24 bg-gray-100 border border-line flex items-center justify-center"><span className="text-[8px] uppercase tracking-widest text-ink/30">IMG</span></div>}
+                           <div className="flex-1 border border-dashed border-line relative h-24 flex items-center justify-center hover:border-ink transition-colors cursor-pointer">
+                              <input type="file" accept="image/*" className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" onChange={async (e) => {
+                                 const file = e.target.files?.[0];
+                                 if (file) {
+                                    const up = await handleFileUpload(file);
+                                    if (up) { const nc = [...colors]; nc[colIndex].baseHeroUrl = up; setColors(nc); }
+                                 }
+                              }} />
+                              <span className="text-[10px] uppercase font-display tracking-widest text-ink/40 text-center px-4">{colorBlock.baseHeroUrl ? 'Replace Hero Image' : 'Drop Hero Image Here'}</span>
+                           </div>
+                           {colorBlock.baseHeroUrl && <button type="button" onClick={() => { const nc = [...colors]; nc[colIndex].baseHeroUrl = ''; setColors(nc); }} className="text-red-500 text-[10px] uppercase tracking-widest hover:underline px-2">Clear Hero</button>}
+                        </div>
+                     </div>
+
+                     {/* Gallery specific to Color */}
+                     <div className="space-y-4 pt-4 border-t border-line">
+                        <div className="flex justify-between items-center">
+                           <label className="text-[9px] uppercase tracking-widest text-ink/40 font-mono">Extended Asset Gallery</label>
+                           <button type="button" onClick={() => { const nc = [...colors]; nc[colIndex].mediaUrls.push(''); setColors(nc); }} className="text-[9px] font-display uppercase tracking-widest text-ink hover:underline">+ Add Media</button>
+                        </div>
+                        {colorBlock.mediaUrls.map((url: string, imgIdx: number) => (
+                           <div key={imgIdx} className="flex gap-4 items-center h-12">
+                              {url ? <img src={url} className="w-9 h-12 object-cover border border-line" /> : <div className="w-9 h-12 bg-gray-100 border border-line" />}
+                              <div className="flex-1 border border-dashed border-line relative h-12 flex items-center justify-center hover:border-ink transition-colors">
+                                 <input type="file" accept="image/*" className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" onChange={async (e) => {
+                                    const file = e.target.files?.[0];
+                                    if (file) {
+                                       const up = await handleFileUpload(file);
+                                       if (up) { const nc = [...colors]; nc[colIndex].mediaUrls[imgIdx] = up; setColors(nc); }
+                                    }
+                                 }} />
+                                 <span className="text-[9px] uppercase font-mono tracking-widest text-ink/40 truncate px-4">{url || 'Upload File'}</span>
+                              </div>
+                              <button onClick={() => { const nc = [...colors]; nc[colIndex].mediaUrls.splice(imgIdx, 1); setColors(nc); }} className="text-red-500 text-[10px] uppercase tracking-widest hover:underline">Drop</button>
+                           </div>
+                        ))}
+                     </div>
+
+                     {/* Variants specific to Color */}
+                     <div className="space-y-4 pt-4 border-t border-line">
+                        <div className="flex justify-between items-center">
+                           <label className="text-[9px] uppercase tracking-widest text-ink/40 font-mono">Color Specific Sizes</label>
+                           <button onClick={() => { const nc = [...colors]; nc[colIndex].variants.push({size: '', stock: 0}); setColors(nc); }} className="text-[9px] font-display uppercase tracking-widest text-ink hover:underline">+ Add Size</button>
+                        </div>
+                        {colorBlock.variants.map((v: any, vIdx: number) => (
+                           <div key={vIdx} className="flex gap-4">
+                              <input type="text" value={v.size} onChange={e => { const nc = [...colors]; nc[colIndex].variants[vIdx].size = e.target.value; setColors(nc); }} placeholder="Size" className="flex-2 bg-transparent border-b border-line text-xs font-display py-2 focus:border-ink outline-none" />
+                              <input type="number" value={v.stock} onChange={e => { const nc = [...colors]; nc[colIndex].variants[vIdx].stock = parseInt(e.target.value)||0; setColors(nc); }} placeholder="Stock" className="flex-1 bg-transparent border-b border-line text-xs font-mono text-center py-2 focus:border-ink outline-none w-20" />
+                              <button onClick={() => { const nc = [...colors]; nc[colIndex].variants.splice(vIdx, 1); setColors(nc); }} className="text-red-500 text-[10px] uppercase tracking-widest hover:underline px-2">Drop</button>
+                           </div>
+                        ))}
+                     </div>
+                  </div>
+               ))}
+            </div>
         </div>
 
         {/* Right Configuration Drawer */}

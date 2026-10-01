@@ -9,6 +9,7 @@ export interface CartItem {
   title: string;
   price: string;
   size: string;
+  color?: string; // Appended Multidimensional Matrix reference statically
   imgSrc: string;
   quantity: number;
 }
@@ -94,10 +95,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const addToCart = (newItem: CartItem) => {
     setCartItems(prev => {
       let merged = [...prev];
-      const existingParams = merged.find(item => item.id === newItem.id && item.size === newItem.size);
+      const existingParams = merged.find(item => item.id === newItem.id && item.size === newItem.size && item.color === newItem.color);
       if (existingParams) {
         merged = prev.map(item => 
-          item.id === newItem.id && item.size === newItem.size 
+          item.id === newItem.id && item.size === newItem.size && item.color === newItem.color
             ? { ...item, quantity: item.quantity + newItem.quantity }
             : item
         );
@@ -122,9 +123,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setIsCartOpen(true); // Auto-open cart on add
   };
 
-  const removeFromCart = (id: string, size?: string) => {
+  const removeFromCart = (id: string, size?: string, color?: string) => {
     setCartItems(prev => {
        const mapped = prev.filter(item => {
+         if (size && color) return !(item.id === id && item.size === size && item.color === color);
          if (size) return !(item.id === id && item.size === size);
          return item.id !== id;
        });
@@ -144,15 +146,15 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setCartItems([]);
   };
 
-  const updateQuantity = (id: string, size: string, quantity: number) => {
+  const updateQuantity = (id: string, size: string, quantity: number, color?: string) => {
     if (quantity <= 0) {
-      removeFromCart(id, size);
+      removeFromCart(id, size, color);
       return;
     }
     
     setCartItems(prev => {
       const mapped = prev.map(item => 
-        (item.id === id && item.size === size) ? { ...item, quantity } : item
+        (item.id === id && item.size === size && item.color === color) ? { ...item, quantity } : item
       );
       localStorage.setItem('shivaan_cart_universal', JSON.stringify(mapped));
       return mapped;

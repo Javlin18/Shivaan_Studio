@@ -43,19 +43,29 @@ export async function POST(req: Request) {
     }
 
     const userId = (session.user as any).id;
-    const { id, size, quantity, mode } = await req.json(); // id here is product_id
+    const item = await req.json();
+    const { id, size, quantity, mode, color } = item; // id here is product_id
 
     // Execution strictly mapped to unique user, product and size parameters
     const existing: any = await query(`SELECT id, quantity FROM cart_items WHERE user_id = ? AND product_id = ? AND size = ?`, [userId, id, size]);
 
     if (existing.length > 0) {
-      if (mode === 'absolute') {
-        await query(`UPDATE cart_items SET quantity = ? WHERE id = ?`, [quantity, existing[0].id]);
-      } else {
-        await query(`UPDATE cart_items SET quantity = quantity + ? WHERE id = ?`, [quantity, existing[0].id]);
-      }
+       const currentTotal = parseInt(existing[0].quantity) || 0;
+       let newQuantity = currentTotal + (quantity || 1);
+       if (mode === 'absolute') {
+          newQuantity = quantity;
+       }
+
+       await query(
+         `UPDATE cart_items SET quantity = ? WHERE user_id = ? AND product_id = ? AND size = ? AND COALESCE(associated_color, '') = COALESCE(?, '')`,
+         [newQuantity, userId, item.id, item.size, item.color || '']
+       );
     } else {
-      await query(`INSERT INTO cart_items (user_id, product_id, size, quantity) VALUES (?, ?, ?, ?)`, [userId, id, size, quantity]);
+       const initialQ = mode === 'absolute' ? quantity : (quantity || 1);
+       await query(
+         `INSERT INTO cart_items (user_id, product_id, size, quantity, associated_color) VALUES (?, ?, ?, ?, ?)`,
+         [userId, item.id, item.size, initialQ, item.color || null]
+       );
     }
 
     return NextResponse.json({ success: true });

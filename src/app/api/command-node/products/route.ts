@@ -4,7 +4,7 @@ import crypto from 'crypto';
 
 export async function POST(req: Request) {
   try {
-    const { title, description, price_string, category, base_img_url, variants, tags } = await req.json();
+    const { title, description, price_string, category, base_img_url, variants, tags, mediaUrls, colors } = await req.json();
 
     if (!title || !price_string || !category) {
        return NextResponse.json({ error: "Missing minimum asset definitions." }, { status: 400 });
@@ -30,18 +30,48 @@ export async function POST(req: Request) {
 
     // 1. Insert Base Product
     await query(
-      `INSERT INTO products (id, sku, slug, title, description, price, base_img, category, tags) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      [safeId, sku, slug, title, description || '', price_string, base_img_url || '', category, parsedTags]
+      `INSERT INTO products (id, sku, slug, title, description, price, base_img, category, tags, colors) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [safeId, sku, slug, title, description || '', price_string, base_img_url || '', category, parsedTags, colors ? JSON.stringify(colors) : null]
     );
 
     // 2. Insert Variants if populated
     if (variants && Array.isArray(variants)) {
        for (const v of variants) {
           if (v.size && v.stock >= 0) {
-             await query(
-                `INSERT INTO product_variants (product_id, size, stock) VALUES (?, ?, ?)`,
-                [safeId, v.size, parseInt(v.stock)]
-             );
+             await query(`INSERT INTO product_variants (product_id, size, stock, associated_color) VALUES (?, ?, ?, NULL)`, [safeId, v.size, parseInt(v.stock)]);
+          }
+       }
+    }
+    
+    if (colors && Array.isArray(colors)) {
+       for (const color of colors) {
+          if (color.variants && Array.isArray(color.variants)) {
+             for (const v of color.variants) {
+                if (v.size && v.stock >= 0) {
+                   await query(`INSERT INTO product_variants (product_id, size, stock, associated_color) VALUES (?, ?, ?, ?)`, [safeId, v.size, parseInt(v.stock), color.name]);
+                }
+             }
+          }
+       }
+    }
+
+    // 3. Insert Extended Media Array
+    if (mediaUrls && Array.isArray(mediaUrls)) {
+       for (const url of mediaUrls) {
+          if (url && typeof url === 'string') {
+             await query(`INSERT INTO product_media (product_id, img_url, associated_color) VALUES (?, ?, NULL)`, [safeId, url.trim()]);
+          }
+       }
+    }
+    
+    if (colors && Array.isArray(colors)) {
+       for (const color of colors) {
+          if (color.mediaUrls && Array.isArray(color.mediaUrls)) {
+             for (const url of color.mediaUrls) {
+                if (url && typeof url === 'string') {
+                   await query(`INSERT INTO product_media (product_id, img_url, associated_color) VALUES (?, ?, ?)`, [safeId, url.trim(), color.name]);
+                }
+             }
           }
        }
     }

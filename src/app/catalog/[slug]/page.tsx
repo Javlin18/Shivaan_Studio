@@ -4,16 +4,63 @@ import { query } from "@/lib/db";
 import ProductInteraction from "@/components/ProductInteraction";
 import ProductGallery from "@/components/ProductGallery";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 
-export default async function ProductDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
+  const rows = await query('SELECT title, description, tags FROM products WHERE slug = ? AND (is_archived = FALSE OR is_archived IS NULL)', [slug]) as any[];
+  const product = rows[0];
+
+  if (!product) return { title: 'Product Not Found' };
+
+  let keywords: string[] = [];
+  try {
+     const t = typeof product.tags === 'string' ? JSON.parse(product.tags) : product.tags;
+     keywords = Array.isArray(t) ? t : [];
+  } catch(e) {}
+
+  return {
+    title: `${product.title.toUpperCase()} | SHIVAAN`,
+    description: product.description?.substring(0, 160) || '',
+    keywords: keywords.join(', '),
+  };
+}
+
+export default async function ProductDetailPage({ params, searchParams }: { params: Promise<{ slug: string }>, searchParams: Promise<{ color?: string }> }) {
+  const { slug } = await params;
+  const { color } = await searchParams;
   const rows = await query('SELECT * FROM products WHERE slug = ? AND (is_archived = FALSE OR is_archived IS NULL)', [slug]) as any[];
   const product = rows[0];
 
   if (!product) return notFound();
 
-  const mediaRows = await query('SELECT img_url FROM product_media WHERE product_id = ?', [product.id]) as any[];
-  const galleryImages = [product.base_img, ...mediaRows.map(row => row.img_url)];
+  // Parse color mapping dynamically from server payload
+  let colors = [];
+  try { if (product.colors) colors = typeof product.colors === 'string' ? JSON.parse(product.colors) : product.colors; } catch(e) {}
+  
+  // Validate active color mapping structurally
+  const activeColor = colors.find((c: any) => c.name.toLowerCase() === color?.toLowerCase()) || null;
+
+  // Filter gallery natively
+  let mediaRows = [];
+  if (activeColor) {
+      mediaRows = await query('SELECT img_url FROM product_media WHERE product_id = ? AND associated_color = ?', [product.id, activeColor.name]) as any[];
+  } else {
+      mediaRows = await query('SELECT img_url FROM product_media WHERE product_id = ? AND (associated_color IS NULL OR associated_color = \'\')', [product.id]) as any[];
+  }
+
+  // Construct final server gallery (if color has no hero, fallback to base)
+  const baseImg = activeColor && activeColor.baseHeroUrl ? activeColor.baseHeroUrl : product.base_img;
+  let galleryImages = [baseImg];
+  
+  if (activeColor && mediaRows.length > 0) {
+      galleryImages = [...mediaRows.map(r => r.img_url)];
+      if (activeColor.baseHeroUrl && !galleryImages.includes(activeColor.baseHeroUrl)) {
+         galleryImages.unshift(activeColor.baseHeroUrl);
+      }
+  } else if (!activeColor) {
+      galleryImages = [baseImg, ...mediaRows.map(row => row.img_url)];
+  }
   
   const suggested = await query('SELECT * FROM products WHERE id != ? AND (is_archived = FALSE OR is_archived IS NULL) LIMIT 4', [product.id]) as any[];
 
@@ -31,15 +78,15 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
           <span className="text-secondary" style={{ fontSize: '11px' }}>Home / Catalog / {product.title}</span>
         </div>
 
-        {/* Title & Price */}
+        {/* Title & Price (Override price dynamically if color matrix defines it) */}
         <div style={{ paddingBottom: '32px', marginBottom: '16px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <h1 className="text-lg" style={{ fontSize: '18px', marginBottom: '8px', textTransform: 'capitalize', letterSpacing: '0.05em' }}>{product.title}</h1>
           </div>
-          <span className="text-secondary" style={{ fontSize: '14px', display: 'block' }}>{product.price}</span>
+          <span className="text-secondary" style={{ fontSize: '14px', display: 'block' }}>{activeColor && activeColor.price_string ? activeColor.price_string : product.price}</span>
         </div>
 
-        <ProductInteraction product={product} />
+        <ProductInteraction product={product} activeColor={activeColor} colors={colors} />
 
         {/* Suggested Cross-Sell Module - Gaurav Gupta Style Carousel */}
         <div style={{ marginTop: '96px', borderTop: '1px solid var(--color-lines)', paddingTop: '64px' }}>

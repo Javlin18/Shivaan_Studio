@@ -3,14 +3,15 @@
 import React, { useState } from "react";
 import toast from "react-hot-toast";
 import { useCart } from "@/context/CartContext";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
 
-export default function ProductInteraction({ product }: { product: any }) {
+export default function ProductInteraction({ product, activeColor, colors = [] }: { product: any, activeColor?: any, colors?: any[] }) {
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const { addToCart, setIsCartOpen } = useCart();
   const router = useRouter();
   const { data: session } = useSession();
+  const pathname = usePathname();
 
   return (
     <>
@@ -39,10 +40,35 @@ export default function ProductInteraction({ product }: { product: any }) {
           <button onClick={() => toast("Size guide coming soon")} className="text-secondary" style={{ fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', borderBottom: '1px solid var(--color-text-secondary)', paddingBottom: '2px', whiteSpace: 'nowrap', marginLeft: '16px' }}>SIZE GUIDE</button>
         </div>
         
-        <div style={{ marginTop: '24px', marginBottom: '32px' }}>
-            <span style={{ fontSize: '12px', letterSpacing: '0.05em', display: 'block', marginBottom: '12px', textTransform: 'uppercase' }}>COLOR - antique gold</span>
-            <div style={{ width: '24px', height: '24px', borderRadius: '50%', backgroundColor: '#D4AF37' }}></div>
-        </div>
+        {colors && colors.length > 0 && (
+           <div style={{ marginTop: '24px', marginBottom: '32px' }}>
+               <span style={{ fontSize: '12px', letterSpacing: '0.05em', display: 'block', marginBottom: '12px', textTransform: 'uppercase' }}>COLOR - {activeColor ? activeColor.name : colors[0].name}</span>
+               <div style={{ display: 'flex', gap: '12px' }}>
+                  {colors.map((c: any, i: number) => {
+                     const isSelected = activeColor ? activeColor.name === c.name : i === 0;
+                     return (
+                        <button 
+                          key={i}
+                          onClick={() => router.push(`${pathname}?color=${encodeURIComponent(c.name)}`, { scroll: false })}
+                          style={{ 
+                             width: '24px', 
+                             height: '24px', 
+                             borderRadius: '50%', 
+                             backgroundColor: c.hex,
+                             border: isSelected ? '1px solid var(--color-ink)' : '1px solid transparent',
+                             boxShadow: isSelected ? '0 0 0 2px var(--color-canvas)' : 'none',
+                             outline: isSelected ? '1px solid var(--color-ink)' : 'none',
+                             transition: 'all 0.2s',
+                             padding: 0,
+                             cursor: 'pointer'
+                          }} 
+                          title={c.name}
+                        />
+                     );
+                  })}
+               </div>
+           </div>
+        )}
 
         {/* Dynamic Description Placed Structurally Below Color Block */}
         <div style={{ marginBottom: '40px' }}>
@@ -59,7 +85,12 @@ export default function ProductInteraction({ product }: { product: any }) {
           className="btn-primary" 
           onClick={() => {
             if (!selectedSize) return toast.error("Please select a size first");
-            addToCart({ id: product.id, slug: product.slug, title: product.title, price: product.price, size: selectedSize, imgSrc: product.base_img, quantity: 1 });
+            
+            const finalPrice = activeColor && activeColor.price_string ? activeColor.price_string : product.price;
+            const finalImg = activeColor && activeColor.mediaUrls?.[0] ? activeColor.mediaUrls[0] : product.base_img;
+            const finalColor = activeColor ? activeColor.name : (colors && colors[0] ? colors[0].name : undefined);
+            
+            addToCart({ id: product.id, slug: product.slug, title: product.title, price: finalPrice, size: selectedSize, color: finalColor, imgSrc: finalImg, quantity: 1 });
             
             setIsCartOpen(false);
             router.push(session ? "/checkout" : "/register?callbackUrl=/checkout");
@@ -72,7 +103,12 @@ export default function ProductInteraction({ product }: { product: any }) {
           className="btn-primary" 
           onClick={() => {
             if (!selectedSize) return toast.error("Please select a size first");
-            addToCart({ id: product.id, slug: product.slug, title: product.title, price: product.price, size: selectedSize, imgSrc: product.base_img, quantity: 1 });
+            
+            const finalPrice = activeColor && activeColor.price_string ? activeColor.price_string : product.price;
+            const finalImg = activeColor && activeColor.mediaUrls?.[0] ? activeColor.mediaUrls[0] : product.base_img;
+            const finalColor = activeColor ? activeColor.name : (colors && colors[0] ? colors[0].name : undefined);
+            
+            addToCart({ id: product.id, slug: product.slug, title: product.title, price: finalPrice, size: selectedSize, color: finalColor, imgSrc: finalImg, quantity: 1 });
             toast.success(`Added Size ${selectedSize} to Cart!`);
           }}
           style={{ background: 'transparent', border: '1px solid var(--color-dark)', color: 'var(--color-dark)', padding: '20px', letterSpacing: '0.2em' }}

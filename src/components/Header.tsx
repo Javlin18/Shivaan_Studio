@@ -17,8 +17,6 @@ export default function Header() {
   const { cartItems, setIsCartOpen } = useCart();
   const { data: session } = useSession();
   const [accountHover, setAccountHover] = useState(false);
-  const [hideHeader, setHideHeader] = useState(false);
-  const [lastScrollY, setLastScrollY] = useState(0);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [searchPlaceholder, setSearchPlaceholder] = useState("Search...");
@@ -39,21 +37,6 @@ export default function Header() {
         setActiveDropdown(null);
      }, 150); // slight delay to handle micro-movements
   };
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      if (currentScrollY > 120 && currentScrollY > lastScrollY) {
-        setHideHeader(true);
-      } else {
-        setHideHeader(false);
-      }
-      setLastScrollY(currentScrollY);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [lastScrollY]);
 
   // Search Placeholder Typewriter Effect
   useEffect(() => {
@@ -93,8 +76,8 @@ export default function Header() {
           left: 0,
           width: '100%',
           zIndex: 1000,
-          transition: 'transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.3s ease',
-          transform: hideHeader ? 'translateY(-100%)' : 'translateY(0)'
+          transition: 'background-color 0.3s ease',
+          transform: 'none'
         }}
       >
       <style>{`

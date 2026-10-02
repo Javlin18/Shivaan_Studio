@@ -20,41 +20,57 @@ export default function ProductGallery({ images }: { images: string[] }) {
     <div style={{ flex: 1.2, display: 'flex', gap: '24px', height: 'fit-content', position: 'relative' }}>
       
       {/* Desktop Thumbnail Bar */}
-      <div className="mobile-hide-thumbnails" style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '100px', flexShrink: 0 }}>
-        {images.map((img, i) => (
-          <button 
-            key={i} 
-            onClick={() => setActiveImg(img)} 
-            style={{ 
-              width: '100%', 
-              aspectRatio: '3/4', 
-              position: 'relative', 
-              cursor: 'pointer', 
-              border: activeImg === img ? '2px solid var(--color-dark)' : '1px solid transparent', 
-              transition: 'opacity 0.2s ease',
-              opacity: activeImg === img ? 1 : 0.6,
-              overflow: 'hidden' 
-            }}
-          >
-            <Image src={img} alt={`Gallery Thumbnail ${i}`} fill style={{ objectFit: 'cover', objectPosition: 'top' }} unoptimized />
-          </button>
-        ))}
-      </div>
+      {images.length > 0 && (
+        <div className="mobile-hide-thumbnails" style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '100px', flexShrink: 0 }}>
+          {images.map((img, i) => (
+            <button 
+              key={i} 
+              onClick={() => setActiveImg(img)} 
+              style={{ 
+                width: '100%', 
+                aspectRatio: '3/4', 
+                position: 'relative', 
+                cursor: 'pointer', 
+                border: activeImg === img ? '2px solid var(--color-dark)' : '1px solid transparent', 
+                transition: 'opacity 0.2s ease',
+                opacity: activeImg === img ? 1 : 0.6,
+                overflow: 'hidden' 
+              }}
+            >
+              {img && img.trim() !== '' && (
+                 <Image src={img} alt={`Gallery Thumbnail ${i}`} fill style={{ objectFit: 'cover', objectPosition: 'top' }} unoptimized />
+              )}
+            </button>
+          ))}
+        </div>
+      )}
 
       {/* Main Massive Image (Desktop Single View) / Mobile Swipe Gallery */}
       <div ref={scrollRef} className="mobile-swipe-gallery" style={{ flex: 1, position: 'relative', aspectRatio: '3/4', background: 'var(--color-studio)', overflow: 'hidden' }}>
         
-        {/* Desktop Engine ONLY shows active image */}
-        <div className="mobile-hide-thumbnails" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
-            <Image key={activeImg} src={activeImg} alt="Primary Showcase" fill style={{ objectFit: 'cover', objectPosition: 'top' }} priority unoptimized />
-        </div>
+        {images.length === 0 ? (
+          <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--mute)' }}>
+            <span style={{ fontSize: '11px', letterSpacing: '0.1em' }}>NO IMAGE AVAILABLE</span>
+          </div>
+        ) : (
+          <>
+            {/* Desktop Engine ONLY shows active image */}
+            <div className="mobile-hide-thumbnails" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
+                {activeImg && activeImg.trim() !== '' && (
+                   <Image key={activeImg} src={activeImg} alt="Primary Showcase" fill style={{ objectFit: 'cover', objectPosition: 'top' }} unoptimized />
+                )}
+            </div>
 
-        {/* Mobile Engine explicitly maps ALL images inside the scroll-snap framework */}
-        {images.map((img, idx) => (
-           <div key={idx} className="mobile-only" style={{ position: 'relative', width: '100%', height: '100%', flexShrink: 0 }}>
-              <Image src={img} alt={`Mobile Swipe Image ${idx}`} fill style={{ objectFit: 'cover', objectPosition: 'top' }} priority={idx === 0} unoptimized />
-           </div>
-        ))}
+            {/* Mobile Engine explicitly maps ALL images inside the scroll-snap framework */}
+            {images.map((img, idx) => (
+               <div key={idx} className="mobile-only" style={{ position: 'relative', width: '100%', height: '100%', flexShrink: 0 }}>
+                  {img && img.trim() !== '' && (
+                     <Image src={img} alt={`Mobile Swipe Image ${idx}`} fill style={{ objectFit: 'cover', objectPosition: 'top' }} unoptimized />
+                  )}
+               </div>
+            ))}
+          </>
+        )}
 
         {/* Gallery Pagination Dots */}
         <div className="mobile-only" style={{ position: 'absolute', bottom: '16px', left: 0, width: '100%', display: 'flex', justifyContent: 'center', gap: '8px', zIndex: 10 }}>

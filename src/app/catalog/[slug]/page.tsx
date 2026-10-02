@@ -62,6 +62,8 @@ export default async function ProductDetailPage({ params, searchParams }: { para
       galleryImages = [baseImg, ...mediaRows.map(row => row.img_url)];
   }
   
+  galleryImages = galleryImages.filter(img => img && img.trim() !== '');
+  
   const suggested = await query('SELECT * FROM products WHERE id != ? AND (is_archived = FALSE OR is_archived IS NULL) LIMIT 4', [product.id]) as any[];
 
   return (
@@ -95,7 +97,13 @@ export default async function ProductDetailPage({ params, searchParams }: { para
               {suggested.map((item: any) => (
                 <Link href={`/catalog/${item.slug}`} key={item.id} style={{ display: 'block', textDecoration: 'none', color: 'inherit', flex: '0 0 70%' }}>
                   <div style={{ position: 'relative', aspectRatio: '3/4', background: 'var(--color-studio)', marginBottom: '12px' }}>
-                    <Image src={item.base_img} alt={item.title} fill style={{ objectFit: 'cover' }} unoptimized />
+                    {item.base_img && item.base_img.trim() !== '' ? (
+                      <Image src={item.base_img} alt={item.title} fill style={{ objectFit: 'cover' }} unoptimized />
+                    ) : (
+                      <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--mute)' }}>
+                        <span style={{ fontSize: '10px', textTransform: 'uppercase' }}>No Image</span>
+                      </div>
+                    )}
                   </div>
                   <h3 className="text-sm" style={{ fontSize: '11px', marginBottom: '4px', textTransform: 'capitalize' }}>{item.title}</h3>
                   <p className="text-secondary" style={{ fontSize: '11px' }}>{item.price}</p>

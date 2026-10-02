@@ -41,14 +41,14 @@ export default function AccountDashboard() {
   // Listen to hash changes in URL from Header Dropdown (e.g. #wishlist)
   useEffect(() => {
     const hash = window.location.hash.replace('#', '');
-    if (['profile', 'orders', 'wishlist', 'returns', 'recommendations'].includes(hash)) {
+    if (['profile', 'orders', 'wishlist', 'returns'].includes(hash)) {
       setActiveTab(hash);
     }
     
     // Hash change listener for seamless single-page navigation
     const handleHashChange = () => {
       const newHash = window.location.hash.replace('#', '');
-      if (['profile', 'orders', 'wishlist', 'returns', 'recommendations'].includes(newHash)) {
+      if (['profile', 'orders', 'wishlist', 'returns'].includes(newHash)) {
         setActiveTab(newHash);
       }
     };
@@ -129,7 +129,7 @@ export default function AccountDashboard() {
         {/* Left Nav Spine */}
         <aside style={{ flex: '0 0 220px' }}>
           <div style={{ marginBottom: '64px', textAlign: 'left' }}>
-             <h1 style={{ fontSize: '28px', fontWeight: 400, letterSpacing: '0.05em', marginBottom: '12px' }}>Your Vault</h1>
+             <h1 style={{ fontSize: '28px', fontWeight: 400, letterSpacing: '0.05em', marginBottom: '12px' }}>My Account</h1>
              <p className="text-secondary" style={{ textTransform: 'uppercase', letterSpacing: '0.15em', fontSize: '10px', lineHeight: '1.6' }}>
                Welcome back,<br/>
                <span style={{ color: 'var(--color-dark)', fontWeight: 600 }}>{vault?.profile?.name || session?.user?.name || "Client"}</span>
@@ -139,7 +139,6 @@ export default function AccountDashboard() {
             <NavItem label="Your Profile" id="profile" />
             <NavItem label="Your Orders" id="orders" />
             <NavItem label="Your Wish List" id="wishlist" />
-            <NavItem label="Your Recommendations" id="recommendations" />
             <NavItem label="Returns" id="returns" />
           </nav>
         </aside>
@@ -323,27 +322,6 @@ export default function AccountDashboard() {
                   ))}
                 </div>
               )}
-            </div>
-          )}
-
-          {activeTab === 'recommendations' && (
-            <div>
-              <h2 className="text-lg" style={{ marginBottom: '32px' }}>Bespoke Recommendations</h2>
-              <p className="text-secondary" style={{ marginBottom: '32px', lineHeight: '1.6' }}>Curated additions to your wardrobe based on your wishlist aesthetic and viewing patterns.</p>
-              
-              <div className="grid-4">
-                {vault?.recommendations?.map((item: any, i: number) => (
-                  <div key={i}>
-                    <Link href={`/catalog/${item.slug}`}>
-                      <div style={{ aspectRatio: '3/4', position: 'relative', background: 'var(--color-studio)', marginBottom: '16px' }}>
-                        <Image src={item.base_img} alt={item.title} fill style={{ objectFit: 'cover' }} unoptimized />
-                      </div>
-                    </Link>
-                    <h3 style={{ fontSize: '12px', fontWeight: 500 }}>{item.title}</h3>
-                    <p className="text-secondary" style={{ fontSize: '12px' }}>{item.price}</p>
-                  </div>
-                ))}
-              </div>
             </div>
           )}
 

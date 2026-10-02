@@ -55,13 +55,19 @@ export default function ProductCard({ id, slug, title, price, imgSrc }: ProductC
           position: 'relative',
           overflow: 'hidden'
         }}>
-          <Image 
-            src={imgSrc} 
-            alt={title} 
-            fill 
-            unoptimized
-            style={{ objectFit: 'cover' }}
-          />
+          {imgSrc && imgSrc.trim() !== '' ? (
+            <Image 
+              src={imgSrc} 
+              alt={title} 
+              fill 
+              unoptimized
+              style={{ objectFit: 'cover' }}
+            />
+          ) : (
+            <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--mute)' }}>
+              <span style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>No Image</span>
+            </div>
+          )}
         </div>
 
         {/* Floating Heart Icon Button */}

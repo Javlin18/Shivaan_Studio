@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation';
 import { useCart } from '@/context/CartContext';
 import { useSession, signOut } from 'next-auth/react';
 import SearchOverlay from './SearchOverlay';
+import Image from 'next/image';
 
 export default function Header() {
   const pathname = usePathname();
@@ -84,10 +85,10 @@ export default function Header() {
   return (
     <>
       <header 
-        className={(isHome && !activeDropdown && !isMobileMenuOpen) ? "header-transparent" : "header-light"}
+        className="header-light"
         onMouseLeave={handleMouseLeave}
         style={{
-          position: 'fixed',
+          position: 'sticky',
           top: 0,
           left: 0,
           width: '100%',
@@ -96,7 +97,54 @@ export default function Header() {
           transform: hideHeader ? 'translateY(-100%)' : 'translateY(0)'
         }}
       >
-      <div className="header-main">
+      <style>{`
+        .brand-text {
+          transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+          overflow: hidden;
+          white-space: nowrap;
+          opacity: 1;
+          max-width: 120px;
+          display: inline-block;
+        }
+        .search-active-logo .brand-text {
+          opacity: 0 !important;
+          max-width: 0 !important;
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+        .search-input-pill {
+          transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+          width: 24px;
+        }
+        @media(max-width: 1024px) {
+          .header-main.search-open {
+            display: flex !important;
+            justify-content: space-between;
+            gap: 16px;
+          }
+          .header-main.search-open .logo {
+            margin-right: auto;
+          }
+          .header-main.search-open .icon-links {
+            flex-grow: 1;
+            justify-content: flex-end;
+          }
+          .search-input-pill.open {
+            flex-grow: 1;
+            width: 100% !important;
+            max-width: 60vw;
+          }
+        }
+        @media(min-width: 1025px) {
+          /* Desktop layout retains standard visual */
+          .search-input-pill.open { width: 240px !important; }
+          .search-active-logo .brand-text {
+            opacity: 1 !important;
+            max-width: 120px !important;
+          }
+        }
+      `}</style>
+      <div className={`header-main ${isSearchOpen ? 'search-open' : ''}`}>
         <div style={{ display: 'flex', alignItems: 'center' }}>
           {/* Mobile Hamburger */}
           <button className="mobile-only" onClick={() => setIsMobileMenuOpen(true)} style={{ padding: '8px 8px 8px 0', background: 'transparent', border: 'none', cursor: 'pointer' }}>
@@ -117,20 +165,20 @@ export default function Header() {
           </nav>
         </div>
         
-        <Link href="/" className="logo">
-          shivaan
+        <Link href="/" className={`logo ${isSearchOpen ? 'search-active-logo' : ''}`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0, color: '#221600' }}>
+          <span className="brand-text" style={{ fontSize: '12px' }}>Shivaan</span>
+          <Image src="/shivaanjustlogo.svg" alt="Shivaan Logo" width={56} height={36} className="brand-logo-img" style={{ objectFit: 'contain', flexShrink: 0, margin: '0 -4px' }} priority unoptimized />
+          <span className="brand-text" style={{ fontSize: '12px' }}>Studio</span>
         </Link>
         
         <div className="icon-links" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
           {/* Animated Expandable Search Pill */}
-          <div style={{
+          <div className={`search-input-pill ${isSearchOpen ? 'open' : ''}`} style={{
             display: 'flex',
             alignItems: 'center',
-            background: isSearchOpen ? (isHome && !hideHeader && lastScrollY <= 120 ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.06)') : 'transparent',
+            background: isSearchOpen ? 'rgba(0,0,0,0.06)' : 'transparent',
             borderRadius: '24px',
-            width: isSearchOpen ? (typeof window !== 'undefined' && window.innerWidth < 400 ? '160px' : '200px') : '24px',
             height: '36px',
-            transition: 'all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
             overflow: 'hidden',
             paddingLeft: isSearchOpen ? '10px' : '0'
           }}>
@@ -146,7 +194,7 @@ export default function Header() {
                     top: '50%',
                     transform: isFadingOut ? 'translateY(-10px)' : 'translateY(-50%)',
                     opacity: isFadingOut || !isSearchOpen ? 0 : 1,
-                    color: isHome && !hideHeader && lastScrollY <= 120 ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.4)',
+                    color: 'rgba(0,0,0,0.4)',
                     pointerEvents: 'none',
                     fontSize: '13px',
                     transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
@@ -166,14 +214,14 @@ export default function Header() {
                   background: 'transparent', border: 'none', outline: 'none', width: '100%', height: '100%', paddingLeft: '8px',
                   opacity: isSearchOpen ? 1 : 0, transition: 'opacity 0.2s 0.1s',
                   fontSize: '13px',
-                  color: isHome && !hideHeader && lastScrollY <= 120 ? 'var(--color-canvas)' : 'var(--color-dark)'
+                  color: 'var(--color-dark)'
                 }} 
               />
             </form>
           </div>
           
           {/* Wishlist - Always visible */}
-          <Link href="/account#wishlist">
+          <Link href="/account#wishlist" className="header-icon-hide-search">
             <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
           </Link>
           
@@ -259,7 +307,7 @@ export default function Header() {
             <div style={{ flex: '0 0 250px', display: 'flex', gap: '100px' }}>
                {/* Column 1 */}
                <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                  <h4 style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 600, color: 'var(--color-text-secondary)', marginBottom: '8px' }}>
+                  <h4 style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 600, color: 'var(--color-text-secondary)', marginBottom: '8px' }}>
                      {activeDropdown === 'western' && 'Western Wear'}
                      {activeDropdown === 'ethnic' && 'Ethnic Wear'}
                      {activeDropdown === 'discover' && 'Explore'}
@@ -267,27 +315,27 @@ export default function Header() {
                   
                   {activeDropdown === 'western' && (
                      <>
-                        <Link href="/catalog?category=Suits" onClick={() => setActiveDropdown(null)} style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>Suits</Link>
-                        <Link href="/catalog?category=Blazers" onClick={() => setActiveDropdown(null)} style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>Blazers</Link>
-                        <Link href="/catalog?category=Shirts" onClick={() => setActiveDropdown(null)} style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>Shirts</Link>
-                        <Link href="/catalog?category=Pants" onClick={() => setActiveDropdown(null)} style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>Pants</Link>
+                        <Link href="/catalog?category=Suits" onClick={() => setActiveDropdown(null)} style={{ fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>Suits</Link>
+                        <Link href="/catalog?category=Blazers" onClick={() => setActiveDropdown(null)} style={{ fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>Blazers</Link>
+                        <Link href="/catalog?category=Shirts" onClick={() => setActiveDropdown(null)} style={{ fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>Shirts</Link>
+                        <Link href="/catalog?category=Pants" onClick={() => setActiveDropdown(null)} style={{ fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>Pants</Link>
                      </>
                   )}
 
                   {activeDropdown === 'ethnic' && (
                      <>
-                        <Link href="/catalog?category=Sherwani" onClick={() => setActiveDropdown(null)} style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>Sherwanis</Link>
-                        <Link href="/catalog?category=Jodhpuri" onClick={() => setActiveDropdown(null)} style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>Jodhpuris</Link>
-                        <Link href="/catalog?category=Kurta Paizama" onClick={() => setActiveDropdown(null)} style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>Kurta Paizamas</Link>
+                        <Link href="/catalog?category=Sherwani" onClick={() => setActiveDropdown(null)} style={{ fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>Sherwanis</Link>
+                        <Link href="/catalog?category=Jodhpuri" onClick={() => setActiveDropdown(null)} style={{ fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>Jodhpuris</Link>
+                        <Link href="/catalog?category=Kurta Paizama" onClick={() => setActiveDropdown(null)} style={{ fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>Kurta Paizamas</Link>
                      </>
                   )}
 
                   {activeDropdown === 'discover' && (
                      <>
-                        <Link href="/catalog" onClick={() => setActiveDropdown(null)} style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>View All Products</Link>
-                        <Link href="/catalog" onClick={() => setActiveDropdown(null)} style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>Runway Collections</Link>
-                        <Link href="/catalog" onClick={() => setActiveDropdown(null)} style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>Campaigns</Link>
-                        <Link href="/catalog" onClick={() => setActiveDropdown(null)} style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>The Brand</Link>
+                        <Link href="/catalog" onClick={() => setActiveDropdown(null)} style={{ fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>View All Products</Link>
+                        <Link href="/catalog" onClick={() => setActiveDropdown(null)} style={{ fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>Runway Collections</Link>
+                        <Link href="/catalog" onClick={() => setActiveDropdown(null)} style={{ fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>Campaigns</Link>
+                        <Link href="/catalog" onClick={() => setActiveDropdown(null)} style={{ fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>The Brand</Link>
                      </>
                   )}
                </div>
@@ -307,7 +355,7 @@ export default function Header() {
                      />
                   </div>
                   <div style={{ marginTop: '16px', textAlign: 'center' }}>
-                     <Link href="/catalog" onClick={() => setActiveDropdown(null)} style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 600, color: 'var(--color-dark)', textDecoration: 'none' }}>
+                     <Link href="/catalog" onClick={() => setActiveDropdown(null)} style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 600, color: 'var(--color-dark)', textDecoration: 'none' }}>
                         {activeDropdown === 'western' ? 'EXPLORE BESPOKE' : activeDropdown === 'ethnic' ? 'EXPLORE COUTURE' : 'VIEW RUNWAY'}
                      </Link>
                   </div>
@@ -323,7 +371,7 @@ export default function Header() {
                      />
                   </div>
                   <div style={{ marginTop: '16px', textAlign: 'center' }}>
-                     <Link href="/catalog" onClick={() => setActiveDropdown(null)} style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 600, color: 'var(--color-dark)', textDecoration: 'none' }}>
+                     <Link href="/catalog" onClick={() => setActiveDropdown(null)} style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 600, color: 'var(--color-dark)', textDecoration: 'none' }}>
                         AS SEEN ON LOOKS
                      </Link>
                   </div>
@@ -334,9 +382,6 @@ export default function Header() {
          </div>
       </div>
       </header>
-      {/* Invisible Spacer bounding box for light-mode pages matched precisely to 56px explicit visual header height */}
-      {!isHome && <div style={{ height: '56px', width: '100%' }} />}
-
       {/* Mobile Menu Overlay */}
       {isMobileMenuOpen && (
         <div style={{ position: 'fixed', inset: 0, zIndex: 9999, background: 'rgba(12, 12, 12, 0.85)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', display: 'flex', flexDirection: 'column', animation: 'cinematicFadeInUp 0.3s ease forwards' }}>

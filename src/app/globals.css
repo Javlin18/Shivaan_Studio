@@ -1,8 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&family=Bodoni+Moda:wght@500&family=Instrument+Serif:ital@0;1&display=swap');
 
 :root {
   --color-canvas: #FDFDFB; /* Warm matte cream */
-  --color-dark: #373330; /* Deep matte espresso instead of pure black */
+  --color-dark: #3B3B3B; /* Bespoke dark grey tailored precision */
   --color-studio: #F5F2EB; /* Soft alabaster for product backgrounds */
   --color-footer: #EEEBE3; /* Warm taupe for lower hierarchy */
   --color-text-secondary: #8B837C; /* Soft brown-tinted grey */
@@ -116,6 +117,13 @@ button:hover {
   background: var(--color-canvas); /* Bleeds through as the line color */
 }
 
+.asymmetrical-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+
 .flex-adaptive {
   display: flex;
 }
@@ -146,9 +154,8 @@ button:hover {
   left: 0;
   width: 100%;
   z-index: 100;
-  background: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, transparent 100%);
+  border-bottom: none;
 }
 .header-transparent .nav-links a,
 .header-transparent .logo,
@@ -176,7 +183,7 @@ button:hover {
   left: 0;
   width: 100%;
   z-index: 100;
-  background: rgba(253, 253, 251, 0.85); /* FDFDFB translucent */
+  background: #FDFDFB;
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--color-lines);
 }
@@ -324,6 +331,18 @@ button:hover {
     display: none !important;
   }
   
+  .responsive-hero-h1 {
+    font-size: 8px !important;
+    letter-spacing: 0.2em !important;
+    margin-bottom: 24px !important;
+  }
+  
+  .responsive-hero-h2 {
+    font-size: 26px !important;
+    letter-spacing: 0.1em !important;
+    line-height: 1.2 !important;
+  }
+  
   /* Restrict block padding */
   .container {
     padding: 0 16px;
@@ -343,6 +362,11 @@ button:hover {
   .grid-gg-catalog {
     grid-template-columns: repeat(2, 1fr) !important;
     gap: 1px !important;
+  }
+  
+  .asymmetrical-grid {
+    grid-template-columns: 1fr !important;
+    gap: 64px !important;
   }
   
   .mobile-edge-to-edge-plp {

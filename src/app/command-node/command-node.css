@@ -1,16 +1,10 @@
-/* Isolated Tailwind CSS scope expressly protecting the generic storefront layout */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Isolated pure CSS scope expressly protecting the generic storefront layout */
 
 html.admin-system, 
 html.admin-system body {
   /* Restored native storefront resolution scale */
   --font-shivaan: var(--font-inter) !important;
 }
-
-@layer utilities {
-  
   .bg-gray-50 {
     background-color: #f7f7f7 !important;
   }
@@ -22,4 +16,3 @@ html.admin-system body {
       -ms-overflow-style: none;  /* IE and Edge */
       scrollbar-width: none;  /* Firefox */
   }
-}

@@ -6,7 +6,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCart } from '@/context/CartContext';
 import { useSession, signOut } from 'next-auth/react';
-import SearchOverlay from './SearchOverlay';
 import Image from 'next/image';
 
 export default function Header() {

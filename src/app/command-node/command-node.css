@@ -1,4 +1,7 @@
 /* Isolated pure CSS scope expressly protecting the generic storefront layout */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 html.admin-system, 
 html.admin-system body {

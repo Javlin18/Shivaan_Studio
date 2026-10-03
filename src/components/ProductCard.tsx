@@ -17,7 +17,8 @@ export default function ProductCard({ id, slug, title, price, imgSrc }: ProductC
   const [isWished, setIsWished] = useState(false);
 
   const handleWishlist = async (e: React.MouseEvent) => {
-    e.preventDefault(); // Stop click from bubbling up to Link
+    e.preventDefault(); // Stop native behavior
+    e.stopPropagation(); // Stop click from bubbling up to the Next.js Link wrapper
     const mutationId = toast.loading("Accessing Vault...");
     try {
       let response;

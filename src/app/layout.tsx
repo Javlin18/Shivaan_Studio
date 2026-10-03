@@ -15,9 +15,6 @@ const shivaan = Montserrat({ subsets: ["latin"], variable: "--font-shivaan", wei
 export const metadata: Metadata = {
   title: "Shivaan Studio",
   description: "Sculptural Avant-Garde Commerce",
-  icons: {
-    icon: '/shivaanlogo12.jpg',
-  },
 };
 
 export const dynamic = 'force-dynamic';

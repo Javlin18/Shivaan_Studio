@@ -112,8 +112,22 @@ export default function HaldenHomeView({ config, products }: { config: any; prod
   products.forEach(p => { allProducts[p.id] = { ...p }; });
   (config.products || []).forEach((cp: any) => {
     if (allProducts[cp.id]) {
-      // live DB data takes precedence for name/price/image if available
-      allProducts[cp.id] = { ...cp, ...allProducts[cp.id], ships: cp.ships, rating: cp.rating, new: cp.new, on: cp.on };
+      const dbProd = allProducts[cp.id];
+      const rawPrice = dbProd.price;
+      const parsedPrice = typeof rawPrice === 'string' ? parseFloat(rawPrice.replace(/[^\d.]/g, '')) || cp.price : rawPrice;
+      
+      allProducts[cp.id] = { 
+        ...cp, 
+        ...dbProd, 
+        name: dbProd.title || cp.name,
+        price: parsedPrice || cp.price,
+        image: dbProd.base_img || cp.image,
+        link: dbProd.slug ? `/catalog/${dbProd.slug}` : cp.link,
+        ships: cp.ships, 
+        rating: cp.rating, 
+        new: cp.new, 
+        on: cp.on 
+      };
     } else {
       allProducts[cp.id] = cp;
     }

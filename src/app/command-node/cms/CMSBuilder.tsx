@@ -61,6 +61,9 @@ const DEFAULT: Cfg = {
     { id: "p29", name: "Pearl and Emerald Brooch",                    price: 2900,   ships: "5-7",   rating: "",          image: "", link: "#", new: false, on: true },
     { id: "p30", name: "Ivory Pocket Square Set",                     price: 1800,   ships: "5-7",   rating: "",          image: "", link: "#", new: false, on: true },
     { id: "p31", name: "Beige Suede Loafers",                         price: 8900,   ships: "7-10",  rating: "",          image: "", link: "#", new: false, on: true },
+    { id: "prod_a8c4c69b58a1", name: "White Kurta",                   price: 3500,   ships: "10-12", rating: "",          image: "", link: "#", new: true,  on: true },
+    { id: "prod_d7007d736b3b", name: "Brown Kurta",                   price: 20000,  ships: "10-12", rating: "",          image: "", link: "#", new: true,  on: true },
+    { id: "prod_01",           name: "Green Kurta",                    price: 4500,   ships: "10-12", rating: "",          image: "", link: "#", new: true,  on: true },
   ],
   tabs: [
     { name: "Folk Fusion", ids: ["p1","p2","p3","p4","p5"] },

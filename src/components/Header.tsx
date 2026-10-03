@@ -99,27 +99,13 @@ export default function Header() {
           width: 24px;
         }
         @media(max-width: 1024px) {
-          .header-main.search-open {
-            display: flex !important;
-            justify-content: space-between;
-            gap: 16px;
-          }
-          .header-main.search-open .logo {
-            margin-right: auto;
-          }
-          .header-main.search-open .icon-links {
-            flex-grow: 1;
-            justify-content: flex-end;
-          }
           .search-input-pill.open {
-            flex-grow: 1;
-            width: 100% !important;
-            max-width: 60vw;
+            width: clamp(190px, 50vw, 240px) !important;
           }
         }
         @media(min-width: 1025px) {
           /* Desktop layout retains standard visual */
-          .search-input-pill.open { width: 240px !important; }
+          .search-input-pill.open { width: 290px !important; }
           .search-active-logo .brand-text {
             opacity: 1 !important;
             max-width: 120px !important;

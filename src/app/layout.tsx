@@ -13,8 +13,11 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const shivaan = Montserrat({ subsets: ["latin"], variable: "--font-shivaan", weight: "600" });
 
 export const metadata: Metadata = {
-  title: "shivaan",
+  title: "Shivaan Studio",
   description: "Sculptural Avant-Garde Commerce",
+  icons: {
+    icon: '/shivaanlogo12.jpg',
+  },
 };
 
 export const dynamic = 'force-dynamic';

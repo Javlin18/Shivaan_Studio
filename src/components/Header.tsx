@@ -99,6 +99,12 @@ export default function Header() {
           width: 24px;
         }
         @media(max-width: 1024px) {
+          .logo {
+            transform: translateX(8px);
+          }
+          .search-active-logo {
+            transform: translateX(1px);
+          }
           .search-input-pill.open {
             width: clamp(190px, 50vw, 240px) !important;
           }
@@ -141,23 +147,26 @@ export default function Header() {
         
         <div className="icon-links" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
           {/* Animated Expandable Search Pill */}
-          <div className={`search-input-pill ${isSearchOpen ? 'open' : ''}`} style={{
-            display: 'flex',
-            alignItems: 'center',
-            background: isSearchOpen ? 'rgba(0,0,0,0.06)' : 'transparent',
-            borderRadius: '24px',
-            height: '36px',
-            overflow: 'hidden',
-            paddingLeft: isSearchOpen ? '10px' : '0'
-          }}>
-            <button onClick={() => setIsSearchOpen(!isSearchOpen)} style={{ padding: 0, height: '24px', background: 'transparent', border: 'none', cursor: 'pointer', flexShrink: 0 }}>
-              <svg style={{ width: '24px', height: '24px' }} viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-            </button>
-            <form onSubmit={(e) => { e.preventDefault(); const val = (e.target as any).elements.q.value; if(val) window.location.href = `/catalog?q=${val}`; }} style={{ position: 'relative', flexGrow: 1, height: '100%', display: 'flex' }}>
-              {/* Cinematic Animated Placeholder */}
-              {searchValue === "" && (
-                 <span style={{
-                    position: 'absolute',
+          <div style={{ position: 'relative', width: '24px', height: '36px', display: 'flex', alignItems: 'center', flexShrink: 0 }}>
+            <div className={`search-input-pill ${isSearchOpen ? 'open' : ''}`} style={{
+              position: 'absolute',
+              right: 0,
+              display: 'flex',
+              alignItems: 'center',
+              background: isSearchOpen ? 'rgba(0,0,0,0.06)' : 'transparent',
+              borderRadius: '24px',
+              height: '36px',
+              overflow: 'hidden',
+              paddingLeft: isSearchOpen ? '10px' : '0'
+            }}>
+              <button onClick={() => setIsSearchOpen(!isSearchOpen)} style={{ padding: 0, height: '24px', background: 'transparent', border: 'none', cursor: 'pointer', flexShrink: 0 }}>
+                <svg style={{ width: '24px', height: '24px' }} viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+              </button>
+              <form onSubmit={(e) => { e.preventDefault(); const val = (e.target as any).elements.q.value; if(val) window.location.href = `/catalog?q=${val}`; }} style={{ position: 'relative', flexGrow: 1, height: '100%', display: 'flex' }}>
+                {/* Cinematic Animated Placeholder */}
+                {searchValue === "" && (
+                   <span style={{
+                      position: 'absolute',
                     left: '8px',
                     top: '50%',
                     transform: isFadingOut ? 'translateY(-10px)' : 'translateY(-50%)',
@@ -186,6 +195,7 @@ export default function Header() {
                 }} 
               />
             </form>
+          </div>
           </div>
           
           {/* Wishlist - Always visible */}

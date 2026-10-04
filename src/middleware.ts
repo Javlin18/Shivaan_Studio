@@ -5,6 +5,15 @@ import type { NextRequest } from "next/server";
 export async function middleware(req: NextRequest) {
   const url = req.nextUrl.clone();
   const pathname = url.pathname;
+  const hostname = req.headers.get("host") || "";
+
+  // 0. Convenience Subdomain Router
+  // If the user navigates to admin.shivaan.in or admin.localhost, redirect them to the Command Node
+  if (hostname.startsWith("admin.")) {
+     const standardHost = hostname.replace("admin.", "");
+     const destinationPath = pathname === "/" ? "/command-node" : (pathname.startsWith("/command-node") ? pathname : `/command-node${pathname}`);
+     return NextResponse.redirect(`http://${standardHost}${destinationPath}`);
+  }
 
   const isAccessingAdminPath = pathname.startsWith("/admin") || pathname.startsWith("/command-node") || pathname.startsWith("/admin-login");
 

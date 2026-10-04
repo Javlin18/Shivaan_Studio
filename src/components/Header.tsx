@@ -100,10 +100,10 @@ export default function Header() {
         }
         @media(max-width: 1024px) {
           .logo {
-            transform: translateX(8px);
+            transform: translateX(-8px);
           }
           .search-active-logo {
-            transform: translateX(1px);
+            transform: translateX(-13px);
           }
           .search-input-pill.open {
             width: clamp(190px, 50vw, 240px) !important;

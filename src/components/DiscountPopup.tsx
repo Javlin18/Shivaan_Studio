@@ -1,29 +1,36 @@
 "use client";
 
 import { useState, useEffect } from 'react';
+import { useSession } from 'next-auth/react';
 
 export default function DiscountPopup() {
+  const { status } = useSession();
   const [isOpen, setIsOpen] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [email, setEmail] = useState('');
 
   useEffect(() => {
-    // Check if the user has already seen or interacted with the popup
-    const hasSeenPopup = localStorage.getItem('shivaan_discount_popup_seen');
+    // If securely logged in, NEVER trigger the popup matrix
+    if (status === 'authenticated') return;
     
-    if (!hasSeenPopup) {
-      // Trigger after 3.5 seconds
-      const timer = setTimeout(() => {
-        setIsOpen(true);
-      }, 3500);
+    // Only proceed for unauthenticated visitors
+    if (status === 'unauthenticated') {
+      const hasSeenPopup = sessionStorage.getItem('shivaan_discount_popup_seen');
+      
+      if (!hasSeenPopup) {
+        // Trigger aggressively after 3.5 seconds of dwell time
+        const timer = setTimeout(() => {
+          setIsOpen(true);
+        }, 3500);
 
-      return () => clearTimeout(timer);
+        return () => clearTimeout(timer);
+      }
     }
-  }, []);
+  }, [status]);
 
   const closePopup = () => {
     setIsOpen(false);
-    localStorage.setItem('shivaan_discount_popup_seen', 'true');
+    sessionStorage.setItem('shivaan_discount_popup_seen', 'true');
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -35,7 +42,7 @@ export default function DiscountPopup() {
     
     setIsSubmitted(true);
     // We still mark it as seen so it doesn't bother them again on reload
-    localStorage.setItem('shivaan_discount_popup_seen', 'true');
+    sessionStorage.setItem('shivaan_discount_popup_seen', 'true');
   };
 
   if (!isOpen) return null;

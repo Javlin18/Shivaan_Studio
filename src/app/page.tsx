@@ -1,7 +1,6 @@
 import React from 'react';
 import { query } from '@/lib/db';
 import HaldenHomeView from './HaldenHomeView';
-import DiscountPopup from '@/components/DiscountPopup';
 
 // force-dynamic: always read fresh config from DB on every request.
 // Without this, Next.js may cache a prerendered version and skip DB reads
@@ -54,10 +53,5 @@ export default async function Home() {
     };
   }
 
-  return (
-    <>
-      <HaldenHomeView config={config} products={products} />
-      <DiscountPopup />
-    </>
-  );
+  return <HaldenHomeView config={config} products={products} />;
 }

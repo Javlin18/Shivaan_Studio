@@ -5,6 +5,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CartDrawer from "@/components/CartDrawer";
+import DiscountPopup from "@/components/DiscountPopup";
 import { Toaster } from "react-hot-toast";
 import { CartProvider } from "@/context/CartContext";
 import { NextAuthProvider } from "@/components/NextAuthProvider";
@@ -37,6 +38,7 @@ export default async function RootLayout({
             {!isAdminDomain && <CartDrawer />}
             {children}
             {!isAdminDomain && <Footer />}
+            {!isAdminDomain && <DiscountPopup />}
           </CartProvider>
         </NextAuthProvider>
       </body>

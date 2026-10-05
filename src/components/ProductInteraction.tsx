@@ -90,9 +90,8 @@ export default function ProductInteraction({ product, activeColor, colors = [] }
             const finalImg = activeColor && activeColor.mediaUrls?.[0] ? activeColor.mediaUrls[0] : product.base_img;
             const finalColor = activeColor ? activeColor.name : (colors && colors[0] ? colors[0].name : undefined);
             
-            addToCart({ id: product.id, slug: product.slug, title: product.title, price: finalPrice, size: selectedSize, color: finalColor, imgSrc: finalImg, quantity: 1 });
+            addToCart({ id: product.id, slug: product.slug, title: product.title, price: finalPrice, size: selectedSize, color: finalColor, imgSrc: finalImg, quantity: 1 }, true);
             
-            setIsCartOpen(false);
             router.push(session ? "/checkout" : "/register?callbackUrl=/checkout");
           }} 
           style={{ padding: '20px', letterSpacing: '0.2em' }}

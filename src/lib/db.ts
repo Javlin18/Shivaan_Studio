@@ -5,10 +5,26 @@ import { Pool } from 'pg';
 const rawUrl = process.env.DATABASE_URL ? process.env.DATABASE_URL.split('?')[0] : '';
 const isLocal = rawUrl.includes('localhost') || rawUrl.includes('127.0.0.1');
 
-const pool = new Pool({
-  connectionString: rawUrl,
-  ...(isLocal ? {} : { ssl: { rejectUnauthorized: false } })
-});
+let pool: Pool;
+
+if (process.env.NODE_ENV !== 'production') {
+  if (!(globalThis as any)._pgPool) {
+    (globalThis as any)._pgPool = new Pool({
+      connectionString: rawUrl,
+      ...(isLocal ? {} : { ssl: { rejectUnauthorized: false } }),
+      max: 5,
+      idleTimeoutMillis: 30000,
+      connectionTimeoutMillis: 5000,
+    });
+  }
+  pool = (globalThis as any)._pgPool;
+} else {
+  pool = new Pool({
+    connectionString: rawUrl,
+    ...(isLocal ? {} : { ssl: { rejectUnauthorized: false } }),
+    max: 15,
+  });
+}
 
 export async function query(sql: string, values: any[] = []): Promise<any[]> {
   try {

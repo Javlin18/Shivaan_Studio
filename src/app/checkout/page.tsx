@@ -13,7 +13,7 @@ import { useState } from "react";
 const fetcher = (url: string) => fetch(url).then(res => res.json());
 
 export default function CheckoutPage() {
-  const { cartItems, cartTotal, clearCart } = useCart();
+  const { cartItems, cartTotal, clearCart, updateQuantity, removeFromCart } = useCart();
   const router = useRouter();
   const { data: session } = useSession();
   const { data: vault } = useSWR(session ? '/api/account/vault' : null, fetcher);
@@ -142,7 +142,6 @@ export default function CheckoutPage() {
        }
     } catch(e) {
        toast.dismiss();
-       toast.error("Network encryption failure. Please try again.");
     }
   };
 
@@ -150,7 +149,7 @@ export default function CheckoutPage() {
     <>
     <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
     <main style={{ minHeight: '80vh', display: 'flex', justifyContent: 'center', background: 'var(--color-canvas)' }} className="mobile-p-16">
-      <div className="flex-adaptive" style={{ width: '100%', maxWidth: '1200px', padding: '64px 32px', gap: '64px' }}>
+      <form onSubmit={handlePlaceOrder} className="flex-adaptive" style={{ width: '100%', maxWidth: '1200px', padding: '64px 32px', gap: '64px', display: 'flex' }}>
         
         {/* Left Col - Forms */}
         <div style={{ flex: 1.5 }}>
@@ -186,7 +185,7 @@ export default function CheckoutPage() {
             </div>
           )}
 
-          <form onSubmit={handlePlaceOrder} style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
             
             {/* Contact */}
             <section style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -218,68 +217,80 @@ export default function CheckoutPage() {
                 <label htmlFor="saveVault" className="text-secondary" style={{ cursor: 'pointer', fontSize: '12px' }}>Save this newly entered address strictly to my Secure Vault Array for future rapid checkouts</label>
               </div>
             )}
-            
-            {/* Attribution Matrix */}
-            <section style={{ display: 'flex', flexDirection: 'column', gap: '16px', padding: '24px 0', borderTop: '1px solid var(--color-lines)', borderBottom: '1px solid var(--color-lines)' }}>
-              <h2 className="text-base" style={{ fontSize: '14px', borderBottom: '1px solid var(--color-lines)', paddingBottom: '8px' }}>Referral Authority (Optional)</h2>
-              <input type="text" placeholder="Enter Influencer or Ambassdor Code" value={referralCode} onChange={e => setReferralCode(e.target.value.toUpperCase())} style={{ padding: '12px', border: '1px solid var(--color-lines)', background: 'transparent', textTransform: 'uppercase', letterSpacing: '0.15em' }} />
-            </section>
-            
-            {/* Payment Mode */}
-            <section style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-               <h2 className="text-base" style={{ fontSize: '14px', borderBottom: '1px solid var(--color-lines)', paddingBottom: '8px' }}>Payment</h2>
-               <div style={{ padding: '16px', border: '1px solid var(--color-dark)', display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <input type="radio" checked readOnly style={{ accentColor: 'var(--color-dark)' }} />
-                  <span className="text-sm">Razorpay Secure Standard Web Checkout</span>
-               </div>
-            </section>
-
-            <button type="submit" className="btn-primary" style={{ padding: '16px', fontSize: '13px' }}>Pay Now</button>
-          </form>
+          </div>
         </div>
 
-        {/* Right Col - Order Summary */}
-        <aside style={{ flex: 1, background: 'var(--color-studio)', padding: '32px', height: 'fit-content', display: 'flex', flexDirection: 'column', gap: '24px' }}>
-          <h2 className="text-base">Order Summary</h2>
+        {/* Right Col - Order Summary & Actions */}
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '24px' }}>
           
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxHeight: '400px', overflowY: 'auto' }}>
-            {cartItems.map((item) => (
-              <div key={`${item.id}-${item.size}`} style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
-                <div style={{ width: '60px', aspectRatio: '3/4', position: 'relative', background: '#e0e0e0' }}>
-                  {item.imgSrc && <Image src={item.imgSrc} alt={item.title} fill style={{ objectFit: 'cover' }} unoptimized />}
-                  <span style={{ position: 'absolute', top: -6, right: -6, background: 'var(--color-dark)', color: 'var(--color-canvas)', width: '18px', height: '18px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px' }}>
-                    {item.quantity}
-                  </span>
+          <aside style={{ background: 'var(--color-studio)', padding: '32px', height: 'fit-content', display: 'flex', flexDirection: 'column', gap: '24px' }}>
+            <h2 className="text-base" style={{ fontSize: '13px', letterSpacing: '0.1em' }}>ORDER SUMMARY</h2>
+            
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxHeight: '400px', overflowY: 'auto' }}>
+              {cartItems.map((item) => (
+                <div key={`${item.id}-${item.size}-${item.color || 'base'}`} style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
+                  <div style={{ width: '60px', flexShrink: 0, aspectRatio: '3/4', position: 'relative', background: '#e0e0e0', overflow: 'hidden' }}>
+                    <img 
+                      src={item.imgSrc || (item as any).imgsrc || (item as any).image || (item as any).base_img || (item as any).img_url || '/shivaanjustlogo.png'} 
+                      alt={item.title || 'Product'} 
+                      style={{ width: '100%', height: '100%', objectFit: 'cover', position: 'absolute', top: 0, left: 0 }} 
+                      onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/shivaanjustlogo.png'; }}
+                    />
+                    <span style={{ position: 'absolute', top: -6, right: -6, background: 'var(--color-dark)', color: 'var(--color-canvas)', width: '18px', height: '18px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px' }}>
+                      {item.quantity}
+                    </span>
+                  </div>
+                  <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                    <p className="text-base" style={{ fontSize: '11px', textTransform: 'uppercase' }}>{item.title}</p>
+                    <p className="text-secondary" style={{ fontSize: '10px', textTransform: 'uppercase' }}>SIZE: {item.size} {item.color ? `| ${item.color}` : ''}</p>
+                    <div style={{ display: 'flex', alignItems: 'center', border: '1px solid var(--color-lines)', borderRadius: '24px', padding: '2px 8px', width: 'fit-content', marginTop: '4px' }}>
+                       <button type="button" onClick={() => { if(item.quantity > 1) updateQuantity(item.id, item.size, item.quantity - 1, item.color) }} style={{ padding: '0 4px', background: 'transparent', border: 'none', cursor: 'pointer', fontSize: '14px', color: 'var(--color-dark)', opacity: item.quantity <= 1 ? 0.3 : 1 }}>-</button>
+                       <span style={{ fontSize: '11px', margin: '0 8px', minWidth: '16px', textAlign: 'center' }}>{item.quantity}</span>
+                       <button type="button" onClick={() => updateQuantity(item.id, item.size, item.quantity + 1, item.color)} style={{ padding: '0 4px', background: 'transparent', border: 'none', cursor: 'pointer', fontSize: '14px', color: 'var(--color-dark)' }}>+</button>
+                    </div>
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '12px' }}>
+                    <span className="text-secondary" style={{ fontSize: '11px' }}>{item.price}</span>
+                    <button type="button" onClick={() => removeFromCart(item.id, item.size, item.color)} style={{ background: 'transparent', border: 'none', color: '#e74c3c', fontSize: '9px', letterSpacing: '0.1em', cursor: 'pointer', textTransform: 'uppercase' }}>REMOVE</button>
+                  </div>
                 </div>
-                <div style={{ flex: 1 }}>
-                  <p className="text-base" style={{ fontSize: '10px' }}>{item.title}</p>
-                  <p className="text-secondary" style={{ fontSize: '10px', marginTop: '2px' }}>{item.size}</p>
-                </div>
-                <div>
-                  <span className="text-secondary" style={{ fontSize: '11px' }}>{item.price}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-          
-          <div style={{ borderTop: '1px solid var(--color-lines)', paddingTop: '16px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span className="text-secondary">Subtotal</span>
-                <span className="text-secondary">{formatPrice(cartTotal)}</span>
-             </div>
-             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span className="text-secondary">Shipping</span>
-                <span className="text-secondary">Complimentary</span>
-             </div>
-             <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '16px', borderTop: '1px solid var(--color-lines)', paddingTop: '16px' }}>
-                <span className="text-base">Total</span>
-                <span className="text-base" style={{ fontSize: '16px' }}>{formatPrice(cartTotal)}</span>
-             </div>
-          </div>
-          
-        </aside>
+              ))}
+            </div>
+            
+            <div style={{ borderTop: '1px solid var(--color-lines)', paddingTop: '16px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <span className="text-secondary" style={{ fontSize: '13px' }}>Subtotal</span>
+                  <span className="text-secondary" style={{ fontSize: '13px' }}>{formatPrice(cartTotal)}</span>
+               </div>
+               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <span className="text-secondary" style={{ fontSize: '13px' }}>Shipping</span>
+                  <span className="text-secondary" style={{ fontSize: '13px' }}>Complimentary</span>
+               </div>
+               <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '16px', paddingTop: '16px' }}>
+                  <span className="text-base" style={{ fontSize: '14px', letterSpacing: '0.1em' }}>TOTAL</span>
+                  <span className="text-base" style={{ fontSize: '16px' }}>{formatPrice(cartTotal)}</span>
+               </div>
+            </div>
+          </aside>
 
-      </div>
+          {/* Right Column Appended CTA & Tools */}
+          <section style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginTop: '16px' }}>
+            <h2 className="text-base" style={{ fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Referral Code (optional)</h2>
+            <input type="text" placeholder="Enter influencer or ambassador code" value={referralCode} onChange={e => setReferralCode(e.target.value.toUpperCase())} style={{ padding: '12px', border: '1px solid var(--color-lines)', background: 'transparent', width: '100%' }} />
+          </section>
+          
+          <section style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginTop: '16px' }}>
+             <h2 className="text-base" style={{ fontSize: '11px', letterSpacing: '0.1em' }}>PAYMENT</h2>
+             <div style={{ padding: '16px', border: '1px solid var(--color-lines)', display: 'flex', alignItems: 'center', gap: '12px' }}>
+                <input type="radio" checked readOnly style={{ accentColor: 'var(--color-dark)' }} />
+                <span className="text-sm" style={{ fontSize: '10px', letterSpacing: '0.1em' }}>RAZORPAY SECURE: CARDS, UPI, NETBANKING & WALLETS</span>
+             </div>
+          </section>
+
+          <button type="submit" className="btn-primary" style={{ padding: '20px', fontSize: '13px', letterSpacing: '0.15em', marginTop: '16px', width: '100%' }}>PAY NOW</button>
+        </div>
+
+      </form>
     </main>
     </>
   );

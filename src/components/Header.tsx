@@ -223,7 +223,7 @@ export default function Header() {
                 <Link href="/account#profile" style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-dark)', textDecoration: 'none' }}>My Profile</Link>
                 <Link href="/account#orders" style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-dark)', textDecoration: 'none' }}>Order History</Link>
                 <Link href="/account#wishlist" style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-dark)', textDecoration: 'none' }}>Wishlist</Link>
-                <Link href="/account#recommendations" style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-dark)', textDecoration: 'none' }}>Recommendations</Link>
+
                 <Link href="/account#returns" style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-dark)', textDecoration: 'none' }}>Returns</Link>
                 <div style={{ marginTop: '8px', paddingTop: '16px', borderTop: '1px solid var(--color-lines)' }}>
                   <button onClick={() => signOut({ callbackUrl: '/' })} style={{ fontSize: '11px', color: 'var(--color-text-secondary)', background: 'none', border: 'none', cursor: 'pointer', padding: 0, textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 500 }}>

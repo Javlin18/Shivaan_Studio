@@ -16,8 +16,8 @@ export interface CartItem {
 
 interface CartContextType {
   cartItems: CartItem[];
-  addToCart: (item: CartItem) => void;
-  removeFromCart: (id: string, size?: string) => void;
+  addToCart: (item: CartItem, silent?: boolean) => void;
+  removeFromCart: (id: string, size?: string, color?: string) => void;
   updateQuantity: (id: string, size: string, quantity: number) => void;
   isCartOpen: boolean;
   setIsCartOpen: (isOpen: boolean) => void;
@@ -92,7 +92,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setCartTotal(total);
   }, [cartItems]);
 
-  const addToCart = (newItem: CartItem) => {
+  const addToCart = (newItem: CartItem, silent: boolean = false) => {
     setCartItems(prev => {
       let merged = [...prev];
       const existingParams = merged.find(item => item.id === newItem.id && item.size === newItem.size && item.color === newItem.color);
@@ -120,7 +120,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       }).catch(err => console.error("Cloud cart sync fail:", err));
     }
 
-    setIsCartOpen(true); // Auto-open cart on add
+    if (!silent) setIsCartOpen(true); // Only open cart if not explicitly silent (for UI redirects)
   };
 
   const removeFromCart = (id: string, size?: string, color?: string) => {

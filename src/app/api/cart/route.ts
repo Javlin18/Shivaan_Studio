@@ -20,7 +20,7 @@ export async function GET() {
         p.slug,
         p.title,
         p.price,
-        p.base_img as imgSrc,
+        p.base_img as "imgSrc",
         c.size,
         c.quantity
       FROM cart_items c

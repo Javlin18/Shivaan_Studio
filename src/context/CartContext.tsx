@@ -18,7 +18,7 @@ interface CartContextType {
   cartItems: CartItem[];
   addToCart: (item: CartItem, silent?: boolean) => void;
   removeFromCart: (id: string, size?: string, color?: string) => void;
-  updateQuantity: (id: string, size: string, quantity: number) => void;
+  updateQuantity: (id: string, size: string, quantity: number, color?: string) => void;
   isCartOpen: boolean;
   setIsCartOpen: (isOpen: boolean) => void;
   cartTotal: number;

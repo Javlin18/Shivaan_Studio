@@ -109,12 +109,18 @@ export default function HaldenHomeView({ config, products }: { config: any; prod
   const P: Record<string, any> = Object.fromEntries(products.map(p => [p.id, p]));
   // Merge config products with live db products: config product overlays live data
   const allProducts: Record<string, any> = {};
-  products.forEach(p => { 
+  products.forEach((p, idx) => { 
+    const rawPrice = p.price || "";
+    const numPrice = typeof rawPrice === 'string' ? parseFloat(rawPrice.replace(/[^\d.]/g, '')) || 0 : rawPrice;
+    
     allProducts[p.id] = { 
       ...p,
       name: p.title || p.name,
-      image: p.base_img || p.image,
-      link: p.slug ? `/catalog/${p.slug}` : (p.link || "#")
+      price: numPrice,
+      image: p.base_img || p.image || null,
+      link: p.slug ? `/catalog/${p.slug}` : (p.link || "#"),
+      new: idx < 10, // First 10 newest database products automatically populate the "New Arrivals" slider algorithm
+      ships: 7, // Default timeline
     }; 
   });
   (config.products || []).forEach((cp: any) => {

@@ -47,7 +47,7 @@ export const createOrder = mutation({
 
     // 2. Generate Order Node
     const orderId = await ctx.db.insert("orders", {
-        user_id: (user as any).id || "legacy", // mapping safety
+        user_id: args.email, // using explicit authenticated email matrix
         total_amount: args.cartTotal,
         status: "Pending Payment",
         referral_code: verifiedReferral || undefined,

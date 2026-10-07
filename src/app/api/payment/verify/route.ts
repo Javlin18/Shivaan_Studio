@@ -44,12 +44,59 @@ export async function POST(req: Request) {
           razorpay_payment_id: razorpay_payment_id 
       });
 
+      // Email Extraction Sequence
+      try {
+         const orderMetadata: any = await client.query(api.admin.getOrderDetailsAdmin, { orderId: internal_order_id as Id<"orders"> });
+         if (orderMetadata && orderMetadata.userTarget && orderMetadata.userTarget.email && process.env.BREVO_API_KEY) {
+            
+            const emailLayout = `
+               <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #111;">
+                 <h1 style="text-align: center; text-transform: uppercase; letter-spacing: 2px;">Shivaan Couture</h1>
+                 <h2 style="font-weight: 300; border-bottom: 1px solid #eee; padding-bottom: 20px;">Order Confirmation</h2>
+                 <p>Dear ${orderMetadata.userTarget.name || 'Client'},</p>
+                 <p>Your order <strong>${internal_order_id}</strong> has been successfully processed and verified.</p>
+                 <table style="width: 100%; border-collapse: collapse; margin-top: 30px; margin-bottom: 30px;">
+                    <tr style="border-bottom: 1px solid #ddd;">
+                      <th style="padding: 10px; text-align: left; text-transform: uppercase; font-size: 11px;">Item</th>
+                      <th style="padding: 10px; text-align: right; text-transform: uppercase; font-size: 11px;">Quantity</th>
+                    </tr>
+                    ${(orderMetadata.items || []).map((item: any) => `
+                        <tr>
+                           <td style="padding: 10px; border-bottom: 1px solid #eee; font-size: 13px;">${item.title} <span style="color: #666; font-size: 11px;">(Size: ${item.size})</span></td>
+                           <td style="padding: 10px; text-align: right; border-bottom: 1px solid #eee; font-size: 13px;">x${item.quantity || 1}</td>
+                        </tr>
+                    `).join('')}
+                 </table>
+                 <p style="font-weight: bold;">Grand Total: INR ${orderMetadata.total_amount.toLocaleString()}</p>
+                 <p style="margin-top: 40px; font-size: 12px; color: #666;">You will receive another update when your order is dispatched.</p>
+               </div>
+            `;
+
+            await fetch("https://api.brevo.com/v3/smtp/email", {
+              method: 'POST',
+              headers: {
+                'accept': 'application/json',
+                'api-key': process.env.BREVO_API_KEY,
+                'content-type': 'application/json'
+              },
+              body: JSON.stringify({
+                sender: { name: "Shivaan Couture", email: process.env.BREVO_SENDER_EMAIL || "concierge@shivan.in" },
+                to: [{ email: orderMetadata.userTarget.email }],
+                subject: `Order Confirmed: ${internal_order_id}`,
+                htmlContent: emailLayout
+              })
+            });
+         }
+      } catch (err) {
+         console.error("Order Transaction Email Dispatch Engine Failure:", err);
+      }
+
       // Automatically force the structural NextJS cache to revalidate realtime stock changes across all admin surfaces
       revalidatePath('/command-node/products', 'page');
       revalidatePath('/command-node/inventory', 'page');
       revalidatePath('/command-node/customers', 'page');
       
-      return NextResponse.json({ success: true, message: "Transaction Cryptographically Secured." });
+      return NextResponse.json({ success: true, message: "Transaction Cryptographically Secured. Engine Notified." });
     } else {
       return NextResponse.json({ error: "Invalid payment signature match." }, { status: 400 });
     }

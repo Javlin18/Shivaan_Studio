@@ -105,40 +105,44 @@ export default function HaldenHomeView({ config, products }: { config: any; prod
     return () => { if (timerRef.current) clearInterval(timerRef.current); };
   }, [heroOn.length, go]);
 
-  /* tabs */
-  const P: Record<string, any> = Object.fromEntries(products.map(p => [p.id, p]));
-  // Merge config products with live db products: config product overlays live data
+  /* tabs and id bridging */
+  const legacyToConvexIdMap: Record<string, string> = {};
+  const dbProductsByName: Record<string, any> = {};
   const allProducts: Record<string, any> = {};
+
   products.forEach((p, idx) => { 
     const rawPrice = p.price || "";
     const numPrice = typeof rawPrice === 'string' ? parseFloat(rawPrice.replace(/[^\d.]/g, '')) || 0 : rawPrice;
     
-    allProducts[p.id] = { 
+    const dbP = { 
       ...p,
       name: p.title || p.name,
       price: numPrice,
       image: p.base_img || p.image || null,
       link: p.slug ? `/catalog/${p.slug}` : (p.link || "#"),
-      new: idx < 10, // First 10 newest database products automatically populate the "New Arrivals" slider algorithm
-      ships: 7, // Default timeline
+      new: idx < 10, 
+      ships: 7, 
     }; 
+    allProducts[p.id] = dbP;
+    if (dbP.name) dbProductsByName[dbP.name.toLowerCase().trim()] = dbP;
   });
+
   (config.products || []).forEach((cp: any) => {
-    if (allProducts[cp.id]) {
-      const dbProd = allProducts[cp.id];
-      const rawPrice = dbProd.price;
-      const parsedPrice = typeof rawPrice === 'string' ? parseFloat(rawPrice.replace(/[^\d.]/g, '')) || cp.price : rawPrice;
-      
-      allProducts[cp.id] = { 
+    const cpName = (cp.name || "").toLowerCase().trim();
+    const liveMatch = dbProductsByName[cpName];
+
+    if (liveMatch) {
+      legacyToConvexIdMap[cp.id] = liveMatch.id;
+      allProducts[liveMatch.id] = { 
         ...cp, 
-        ...dbProd, 
-        name: dbProd.title || cp.name,
-        price: parsedPrice || cp.price,
-        image: dbProd.base_img || cp.image,
-        link: dbProd.slug ? `/catalog/${dbProd.slug}` : cp.link,
-        ships: cp.ships, 
+        ...liveMatch, 
+        name: liveMatch.name,
+        price: liveMatch.price || cp.price,
+        image: liveMatch.image || cp.image,
+        link: liveMatch.link,
+        ships: cp.ships || 7, 
         rating: cp.rating, 
-        new: cp.new, 
+        new: cp.new || liveMatch.new, 
         on: cp.on 
       };
     } else {
@@ -146,7 +150,16 @@ export default function HaldenHomeView({ config, products }: { config: any; prod
     }
   });
 
-  const configTabs = (config.tabs || []).filter((t: any) =>
+  const safeConfigTabs = (config.tabs || []).map((t:any) => ({
+    ...t,
+    ids: (t.ids || []).map((l: string) => legacyToConvexIdMap[l] || l)
+  }));
+  const safeConfigSliders = (config.sliders || []).map((s:any) => ({
+    ...s,
+    ids: (s.ids || []).map((l: string) => legacyToConvexIdMap[l] || l)
+  }));
+
+  const configTabs = safeConfigTabs.filter((t: any) =>
     (t.ids || []).some((id: string) => allProducts[id] && allProducts[id].on !== false)
   );
   const [tIdx, setTIdx] = useState(0);
@@ -198,7 +211,7 @@ export default function HaldenHomeView({ config, products }: { config: any; prod
   /* slider slot helper */
   const activeConfigProducts = Object.values(allProducts).filter((p: any) => p && p.on !== false);
   const sliderSlot = (place: string) =>
-    on<any>(config.sliders)
+    on<any>(safeConfigSliders)
       .filter((s: any) => s.place === place)
       .map((s: any, i: number) => (
         <SliderSection key={i} s={s} idx={i} P={allProducts} act={activeConfigProducts} wa={wa} />

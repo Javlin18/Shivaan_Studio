@@ -1,21 +1,12 @@
-import React from 'react';
-import { query } from '@/lib/db';
+'use client';
 
-export default async function InventoryModule() {
-  let variants: any[] = [];
-  
-  try {
-    variants = await query(`
-      SELECT 
-        pv.id, pv.product_id, pv.size, pv.stock, 
-        p.title as parent_title, p.category as parent_category, p.sku as parent_sku
-      FROM product_variants pv
-      JOIN products p ON pv.product_id = p.id
-      ORDER BY pv.stock ASC
-    `);
-  } catch(e) {
-    console.error("Failed to query variance engine", e);
-  }
+import React from 'react';
+import { useQuery } from "convex/react";
+import { api } from "../../../../convex/_generated/api";
+
+export default function InventoryModule() {
+  const data = useQuery(api.admin.getInventoryAdmin, {});
+  const variants = data || [];
 
   return (
     <div className="space-y-12">

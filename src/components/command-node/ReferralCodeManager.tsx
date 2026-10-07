@@ -3,11 +3,14 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
+import { useMutation } from "convex/react";
+import { api } from "../../../convex/_generated/api";
 
 export default function ReferralCodeManager({ activeCodes }: { activeCodes: any[] }) {
   const router = useRouter();
   const [newCode, setNewCode] = useState('');
   const [loading, setLoading] = useState(false);
+  const createReferral = useMutation(api.admin.createReferralCodeAdmin);
 
   const handleGenerate = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -17,20 +20,14 @@ export default function ReferralCodeManager({ activeCodes }: { activeCodes: any[
     const toastId = toast.loading("Spawning cryptographic referral node...");
 
     try {
-      const res = await fetch('/api/command-node/referral-codes', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ code: newCode, owner_id: 'System Root' })
-      });
+      const resp = await createReferral({ code: newCode, reward_type: 'System Root' });
 
-      const data = await res.json();
-
-      if (res.ok) {
-        toast.success(data.message || "Referral Generated", { id: toastId });
+      if (resp.success) {
+        toast.success("Referral Generated", { id: toastId });
         setNewCode('');
         router.refresh();
       } else {
-        toast.error(data.error || "Generation Conflict", { id: toastId });
+        toast.error(resp.error || "Generation Conflict", { id: toastId });
       }
     } catch(err) {
       toast.error("Network Architecture Failure.", { id: toastId });
@@ -88,7 +85,7 @@ export default function ReferralCodeManager({ activeCodes }: { activeCodes: any[
                   <td className="p-5">
                     <p className="text-[13px] font-mono text-ink tracking-[0.2em] font-bold">{ref.code}</p>
                   </td>
-                  <td className="p-5 text-[11px] font-display text-ink/60 uppercase tracking-widest">{ref.owner_id || "System Root"}</td>
+                  <td className="p-5 text-[11px] font-display text-ink/60 uppercase tracking-widest">{ref.reward_type || "System Root"}</td>
                   <td className="p-5 text-[11px] font-display text-ink/60 uppercase tracking-widest">{dateStr}</td>
                   <td className="p-5 text-right">
                       <span className="inline-block px-3 py-1 bg-ink text-canvas text-[11px] font-mono font-bold tracking-widest">

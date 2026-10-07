@@ -41,6 +41,7 @@ export default defineSchema({
     base_img: v.optional(v.string()),
     category: v.optional(v.string()),
     tags: v.optional(v.any()), // JSON
+    colors: v.optional(v.string()), 
     is_archived: v.boolean(),
   }).index("by_slug", ["slug"])
     .index("by_category", ["category"]),
@@ -49,11 +50,13 @@ export default defineSchema({
     product_id: v.id("products"),
     size: v.string(),
     stock: v.number(),
+    associated_color: v.optional(v.string()),
   }).index("by_product", ["product_id"]),
 
   product_media: defineTable({
     product_id: v.id("products"),
     img_url: v.string(),
+    associated_color: v.optional(v.string()),
   }).index("by_product", ["product_id"]),
 
   cart_items: defineTable({
@@ -83,4 +86,21 @@ export default defineSchema({
     status: v.string(),
     reason: v.optional(v.string())
   }).index("by_user", ["user_id"]),
+
+  referral_codes: defineTable({
+    code: v.string(),
+    usage_count: v.number(),
+    reward_type: v.optional(v.string())
+  }).index("by_code", ["code"]),
+
+  subscribers: defineTable({
+    email: v.string(),
+    source: v.optional(v.string())
+  }).index("by_email", ["email"]),
+
+  cms_blocks: defineTable({
+    uid: v.string(), 
+    payload: v.any(),
+    is_active: v.boolean()
+  }).index("by_uid", ["uid"])
 });

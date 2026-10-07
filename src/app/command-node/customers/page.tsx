@@ -1,31 +1,16 @@
+'use client';
+
 import React from 'react';
-import { query } from '@/lib/db';
 import ReferralCodeManager from '@/components/command-node/ReferralCodeManager';
+import { useQuery } from "convex/react";
+import { api } from "../../../../convex/_generated/api";
 
-export default async function CustomersModule() {
-  let users: any[] = [];
+export default function CustomersModule() {
+  const usersData = useQuery(api.admin.getCustomersAdmin, {});
+  const users = usersData || [];
   
-  try {
-    users = await query(`
-      SELECT 
-        u.id, u.name, u.email, u.created_at,
-        COUNT(o.id) as order_count,
-        SUM(COALESCE(o.total_amount, 0)) as lifetime_value
-      FROM users u
-      LEFT JOIN orders o ON u.id = o.user_id
-      GROUP BY u.id
-      ORDER BY u.created_at DESC
-    `);
-  } catch(e) {
-    console.error("Failed to query clients", e);
-  }
-
-  let referralCodes: any[] = [];
-  try {
-    referralCodes = await query(`SELECT * FROM referral_codes ORDER BY created_at DESC`);
-  } catch (e) {
-    console.error("Failed to fetch referral codes:", e);
-  }
+  const codesData = useQuery(api.admin.getReferralCodesAdmin, {});
+  const referralCodes = codesData || [];
 
   return (
     <div className="space-y-12">
@@ -76,7 +61,7 @@ export default async function CustomersModule() {
                </tr>
             ) : (
               users.map((user) => {
-                const ts = new Date(user.created_at);
+                const ts = new Date(user.created_at as string);
                 const dateStr = ts.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
 
                 return (

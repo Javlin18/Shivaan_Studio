@@ -1,15 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
-import { query } from "@/lib/db";
+import { ConvexHttpClient } from "convex/browser";
+import { api } from "../../../../convex/_generated/api";
+import { Id } from "../../../../convex/_generated/dataModel";
 import ProductInteraction from "@/components/ProductInteraction";
 import ProductGallery from "@/components/ProductGallery";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
+const client = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const rows = await query('SELECT title, description, tags FROM products WHERE slug = ? AND (is_archived = FALSE OR is_archived IS NULL)', [slug]) as any[];
-  const product = rows[0];
+  
+  const product = await client.query(api.catalog.getProductBySlug, { slug });
 
   if (!product) return { title: 'Product Not Found' };
 
@@ -29,42 +33,41 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ProductDetailPage({ params, searchParams }: { params: Promise<{ slug: string }>, searchParams: Promise<{ color?: string }> }) {
   const { slug } = await params;
   const { color } = await searchParams;
-  const rows = await query('SELECT * FROM products WHERE slug = ? AND (is_archived = FALSE OR is_archived IS NULL)', [slug]) as any[];
-  const product = rows[0];
+  
+  const product = await client.query(api.catalog.getProductBySlug, { slug });
 
   if (!product) return notFound();
 
   // Parse color mapping dynamically from server payload
-  let colors = [];
-  try { if (product.colors) colors = typeof product.colors === 'string' ? JSON.parse(product.colors) : product.colors; } catch(e) {}
+  let colors: any[] = [];
+  const prodColors = (product as any).colors;
+  try { if (prodColors) colors = typeof prodColors === 'string' ? JSON.parse(prodColors) : prodColors; } catch(e) {}
   
   // Validate active color mapping structurally
   const activeColor = colors.find((c: any) => c.name.toLowerCase() === color?.toLowerCase()) || null;
 
-  // Filter gallery natively
-  let mediaRows = [];
-  if (activeColor) {
-      mediaRows = await query('SELECT img_url FROM product_media WHERE product_id = ? AND associated_color = ?', [product.id, activeColor.name]) as any[];
-  } else {
-      mediaRows = await query('SELECT img_url FROM product_media WHERE product_id = ? AND (associated_color IS NULL OR associated_color = \'\')', [product.id]) as any[];
-  }
+  // Filter gallery natively via Convex Endpoints
+  const mediaRows = await client.query(api.catalog.getProductMedia, { 
+       productId: product.id as Id<"products">, 
+       color: activeColor ? activeColor.name : undefined 
+  });
 
   // Construct final server gallery (if color has no hero, fallback to base)
   const baseImg = activeColor && activeColor.baseHeroUrl ? activeColor.baseHeroUrl : product.base_img;
   let galleryImages = [baseImg];
   
   if (activeColor && mediaRows.length > 0) {
-      galleryImages = [...mediaRows.map(r => r.img_url)];
+      galleryImages = [...mediaRows];
       if (activeColor.baseHeroUrl && !galleryImages.includes(activeColor.baseHeroUrl)) {
          galleryImages.unshift(activeColor.baseHeroUrl);
       }
   } else if (!activeColor) {
-      galleryImages = [baseImg, ...mediaRows.map(row => row.img_url)];
+      galleryImages = [baseImg, ...mediaRows];
   }
   
   galleryImages = galleryImages.filter(img => img && img.trim() !== '');
   
-  const suggested = await query('SELECT * FROM products WHERE id != ? AND (is_archived = FALSE OR is_archived IS NULL) LIMIT 4', [product.id]) as any[];
+  const suggested = await client.query(api.catalog.getSuggestions, { currentProductId: product.id as Id<"products"> });
 
   return (
     <main style={{ padding: '64px 32px 128px 32px', minHeight: '100vh', display: 'flex', gap: '64px' }} className="container flex-adaptive mobile-p-0">
@@ -90,7 +93,7 @@ export default async function ProductDetailPage({ params, searchParams }: { para
 
         <ProductInteraction product={product} activeColor={activeColor} colors={colors} />
 
-        {/* Suggested Cross-Sell Module - Gaurav Gupta Style Carousel */}
+        {/* Suggested Cross-Sell Module */}
         <div style={{ marginTop: '96px', borderTop: '1px solid var(--color-lines)', paddingTop: '64px' }}>
             <h2 style={{ marginBottom: '48px', textAlign: 'center', fontSize: '15px', letterSpacing: '0.15em', fontWeight: 400 }}>RECOMMENDATIONS</h2>
             <div className="mobile-swipe-gallery" style={{ display: 'flex', gap: '8px', overflowX: 'auto' }}>

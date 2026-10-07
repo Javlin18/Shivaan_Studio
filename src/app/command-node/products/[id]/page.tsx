@@ -1,7 +1,11 @@
 import React from 'react';
-import { query } from '@/lib/db';
 import { notFound } from 'next/navigation';
 import EditProductForm from '@/components/command-node/EditProductForm';
+import { ConvexHttpClient } from "convex/browser";
+import { api } from "../../../../../convex/_generated/api";
+import { Id } from "../../../../../convex/_generated/dataModel";
+
+const client = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
 
 export default async function EditProductModule({ params }: { params: Promise<{ id: string }> }) {
   let product = null;
@@ -11,23 +15,16 @@ export default async function EditProductModule({ params }: { params: Promise<{ 
 
   try {
      const resolvedParams = await params;
-     const pData = await query(`SELECT * FROM products WHERE id = ?`, [resolvedParams.id]);
-     if (pData.length === 0) {
+     const data = await client.query(api.admin.getProductDetailsAdmin, { productId: resolvedParams.id as Id<"products"> });
+     
+     if (!data) {
         return notFound(); 
      }
-     product = pData[0];
-
-     const vData = await query(`SELECT * FROM product_variants WHERE product_id = ?`, [resolvedParams.id]);
-     if (vData.length > 0) {
-        variants = vData;
-     }
-
-     const mData = await query(`SELECT img_url FROM product_media WHERE product_id = ?`, [resolvedParams.id]) as any[];
-     media = mData.map(m => m.img_url);
-
-     const cData = await query(`SELECT * FROM categories ORDER BY id ASC`);
-     categories = cData;
-
+     
+     product = data.product;
+     variants = data.variants;
+     categories = data.categories;
+     media = data.media;
   } catch(e) {
      console.error("Hydration Failure:", e);
      return notFound();

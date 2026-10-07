@@ -1,26 +1,20 @@
 import React from 'react';
-import { query } from '@/lib/db';
+import { ConvexHttpClient } from "convex/browser";
+import { api } from "../../../../convex/_generated/api";
 import Link from 'next/link';
 import ProductActionTable from '@/components/command-node/ProductActionTable';
+
+const client = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
 
 export default async function ProductsModule() {
   let products: any[] = [];
   let categories: any[] = [];
 
   try {
-    products = await query(`
-      SELECT p.id, p.sku, p.title, p.price, p.base_img, p.tags, p.category, p.is_archived,
-             SUM(COALESCE(pv.stock, 0)) as total_stock, 
-             COUNT(pv.id) as variant_count 
-      FROM products p
-      LEFT JOIN product_variants pv ON p.id = pv.product_id
-      GROUP BY p.id
-      ORDER BY p.created_at DESC
-    `) as any[];
-
-    categories = await query(`SELECT * FROM categories ORDER BY id ASC`) as any[];
+     products = await client.query(api.admin.getProductsAdmin);
+     categories = await client.query(api.admin.getCategoriesAdmin);
   } catch(e) {
-    console.error("Products Database Engine Disconnected", e);
+    console.error("Products Convex Engine Disconnected", e);
   }
 
   // Calculate some dummy metrics for the UI since this is a visual clone

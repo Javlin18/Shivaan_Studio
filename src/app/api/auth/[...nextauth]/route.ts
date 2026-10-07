@@ -1,7 +1,10 @@
 import NextAuth, { AuthOptions, Session } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
-import { query } from "@/lib/db";
+import { ConvexHttpClient } from "convex/browser";
+import { api } from "../../../../../convex/_generated/api";
+
+const client = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
 
 export const authOptions: AuthOptions = {
   providers: [
@@ -20,30 +23,20 @@ export const authOptions: AuthOptions = {
            throw new Error("Missing credentials parameter.");
         }
 
-        const users: any = await query(`SELECT *, NOW() as current_db_time FROM users WHERE email = ?`, [credentials.email]);
-        const user = users[0];
-
-        if (!user) throw new Error("Identity unrecognizable.");
-        
-        // Strict Validation Checks
-        if (user.otp_code !== credentials.otp) {
-           throw new Error("OTP Access Token Invalid.");
+        try {
+           const authorizedUser = await client.mutation(api.auth.verifyOTP, { 
+               email: credentials.email, 
+               otp: credentials.otp 
+           });
+           
+           return {
+              id: authorizedUser.id,
+              email: authorizedUser.email,
+              name: authorizedUser.name
+           };
+        } catch (e: any) {
+           throw new Error(e.message || "Identity unrecognizable.");
         }
-
-        // Compare native database expiry flag against native database local time explicitly
-        if (new Date(user.otp_expiry).getTime() < new Date(user.current_db_time).getTime()) {
-           throw new Error("OTP Access Token Expired.");
-        }
-
-        // Successfully authorized - Void the OTP to prevent reuse attacks AND permanently seal the Unverified Registry Identity
-        await query(`UPDATE users SET otp_code = NULL, otp_expiry = NULL, email_verified = TRUE WHERE email = ?`, [credentials.email]);
-
-        // Handshake User Session Data To Router
-        return {
-           id: user.id || "USR",
-           email: user.email,
-           name: user.name || "Bespoke Client"
-        };
       }
     }),
     CredentialsProvider({
@@ -97,16 +90,12 @@ export const authOptions: AuthOptions = {
     async signIn({ user, account }: { user: any, account: any }) {
       if (account?.provider === 'google' && user?.email) {
         try {
-          const rows: any = await query(`SELECT id FROM users WHERE email = ?`, [user.email]);
-          
-          if (!rows || rows.length === 0) {
-             const safeId = user.id || 'usr_' + Math.random().toString(36).substring(2, 15);
-             const safeName = user.name || 'Premium Client';
-
-             await query(`INSERT INTO users (id, name, email) VALUES (?, ?, ?)`, [safeId, safeName, user.email]);
-          }
+           await client.mutation(api.auth.syncGoogleUser, { 
+               email: user.email, 
+               name: user.name || undefined 
+           });
         } catch(e) {
-          console.error("FATAL SQL INSERT ERROR ON GOOGLE LOGIN:", e);
+          console.error("FATAL CONVEX MUTATION ERROR ON GOOGLE LOGIN:", e);
         }
       }
       return true;

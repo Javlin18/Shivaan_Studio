@@ -1,4 +1,4 @@
-import { query } from "./_generated/server";
+import { query, mutation } from "./_generated/server";
 import { v } from "convex/values";
 
 export const getVault = query({
@@ -80,5 +80,73 @@ export const getVault = query({
       returns,
       recommendations: recommended
     };
+  }
+});
+
+export const toggleWishlist = mutation({
+  args: { email: v.string(), productId: v.id("products"), intent: v.string() },
+  handler: async (ctx, args) => {
+     if (args.intent === 'add') {
+         // Check idempotency natively to prevent collision nodes
+         const existing = await ctx.db.query("wishlists")
+            .withIndex("by_user_and_product", q => q.eq("user_id", args.email).eq("product_id", args.productId))
+            .first();
+
+         if (!existing) {
+             await ctx.db.insert("wishlists", {
+                user_id: args.email,
+                product_id: args.productId
+             });
+         }
+     } else if (args.intent === 'remove') {
+         const existing = await ctx.db.query("wishlists")
+            .withIndex("by_user_and_product", q => q.eq("user_id", args.email).eq("product_id", args.productId))
+            .first();
+
+         if (existing) {
+             await ctx.db.delete(existing._id);
+         }
+     }
+  }
+});
+
+export const addSubscriber = mutation({
+  args: { email: v.string(), source: v.optional(v.string()) },
+  handler: async (ctx, args) => {
+     const existing = await ctx.db.query("subscribers")
+        .withIndex("by_email", q => q.eq("email", args.email))
+        .first();
+
+     if (!existing) {
+         await ctx.db.insert("subscribers", {
+            email: args.email,
+            source: args.source || "popup"
+         });
+     }
+  }
+});
+
+export const updateProfile = mutation({
+  args: { 
+     email: v.string(), 
+     name: v.optional(v.string()), 
+     phone: v.optional(v.string()), 
+     address: v.optional(v.string()) 
+  },
+  handler: async (ctx, args) => {
+     const profile = await ctx.db.query("users")
+        .withIndex("by_email", q => q.eq("email", args.email))
+        .first();
+
+     if (!profile) throw new Error("Identity unauthorized.");
+
+     const updates: any = {};
+     if (args.name !== undefined) updates.name = args.name;
+     if (args.phone !== undefined) updates.phone = args.phone;
+     if (args.address !== undefined) updates.address = args.address;
+
+     if (Object.keys(updates).length > 0) {
+         await ctx.db.patch(profile._id, updates);
+     }
   }
 });

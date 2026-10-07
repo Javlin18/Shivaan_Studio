@@ -1,5 +1,8 @@
 import { NextResponse } from 'next/server';
-import { query } from '@/lib/db';
+import { ConvexHttpClient } from "convex/browser";
+import { api } from "../../../../convex/_generated/api";
+
+const client = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
 
 export async function GET(req: Request) {
   try {
@@ -10,18 +13,16 @@ export async function GET(req: Request) {
       return NextResponse.json({ results: [] });
     }
 
-    const wildcard = `%${q.trim()}%`;
-    const results = await query(`
-      SELECT * FROM products 
-      WHERE (title LIKE ? OR description LIKE ? OR category LIKE ?)
-      AND (is_archived = FALSE OR is_archived IS NULL)
-      ORDER BY created_at DESC 
-      LIMIT 16
-    `, [wildcard, wildcard, wildcard]);
+    // Call native Convex edge logic encapsulating the wildcard filter
+    const products = await client.query(api.catalog.getAllProducts, { 
+      q: q.trim() 
+    });
     
-    return NextResponse.json({ results });
+    // Maintain rigid API structure returning exactly 16 subset items 
+    return NextResponse.json({ results: products.slice(0, 16) });
+    
   } catch (error) {
-    console.error("Search Query Error:", error);
-    return NextResponse.json({ error: "Failed to execute search algorithm." }, { status: 500 });
+    console.error("Search API Routing Error:", error);
+    return NextResponse.json({ error: "Failed to pull catalog graphs." }, { status: 500 });
   }
 }

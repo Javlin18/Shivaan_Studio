@@ -8,7 +8,12 @@
  * @module
  */
 
+import type * as admin from "../admin.js";
+import type * as auth from "../auth.js";
 import type * as cart from "../cart.js";
+import type * as catalog from "../catalog.js";
+import type * as migration from "../migration.js";
+import type * as payments from "../payments.js";
 import type * as user from "../user.js";
 
 import type {
@@ -18,7 +23,12 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  admin: typeof admin;
+  auth: typeof auth;
   cart: typeof cart;
+  catalog: typeof catalog;
+  migration: typeof migration;
+  payments: typeof payments;
   user: typeof user;
 }>;
 

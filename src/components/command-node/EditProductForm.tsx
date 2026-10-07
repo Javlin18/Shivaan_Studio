@@ -3,6 +3,9 @@
 import React, { useState, useRef, KeyboardEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
+import { useMutation } from "convex/react";
+import { api } from "../../../convex/_generated/api";
+import { Id } from "../../../convex/_generated/dataModel";
 
 export default function EditProductForm({ product, baseVariants, categories, baseMedia = [] }: { product: any, baseVariants: any[], categories: any[], baseMedia?: string[] }) {
   const router = useRouter();
@@ -96,6 +99,8 @@ export default function EditProductForm({ product, baseVariants, categories, bas
   } catch(e) {}
   const [colors, setColors] = useState<any[]>(initialColors);
 
+  const updateProductAdmin = useMutation(api.admin.updateProductAdmin);
+
   const handleUpdate = async () => {
     if (!formData.title || !formData.price_string) {
       toast.error("Nomenclature and Pricing Matrix are strictly required.");
@@ -106,23 +111,20 @@ export default function EditProductForm({ product, baseVariants, categories, bas
     const toastId = toast.loading("Rewriting asset protocol across core tables...");
 
     try {
-      const res = await fetch(`/api/command-node/products/${product.id}`, {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-           ...formData,
-           tags: tagList.join(', '),
-           variants,
-           mediaUrls,
-           colors // Append nested color array safely to endpoint
-        })
+      await updateProductAdmin({
+         productId: product.id as Id<"products">,
+         slug: formData.slug,
+         title: formData.title,
+         description: formData.description,
+         price: formData.price_string,
+         base_img: formData.base_img_url,
+         category: formData.category,
+         tags: tagList.join(', '),
+         colors: JSON.stringify(colors||[]),
+         variantsPayload: variants,
+         mediaPayload: mediaUrls,
+         is_archived: formData.is_archived
       });
-
-      const data = await res.json();
-      
-      if (!res.ok) throw new Error(data.error);
 
       toast.success("Asset physically recorded.", { id: toastId });
       router.push('/command-node/products');

@@ -1,9 +1,12 @@
 import React from 'react';
-import { query } from '@/lib/db';
 import Link from 'next/link';
 import OrderStatusController from '@/components/command-node/OrderStatusController';
+import { ConvexHttpClient } from "convex/browser";
+import { api } from "../../../../../convex/_generated/api";
+import { Id } from "../../../../../convex/_generated/dataModel";
 
 export const dynamic = 'force-dynamic';
+const client = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
 
 export default async function OrderDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -11,44 +14,32 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
   let order: any = null;
   let items: any[] = [];
   let userTarget: any = null;
+  let timeFormatted = "";
   
   try {
-     const orderRes = await query(`
-       SELECT o.*, TO_CHAR(o.created_at, 'YYYY-MM-DD"T"HH24:MI:SS.000"Z"') as time_iso
-       FROM orders o 
-       WHERE o.id = ?
-     `, [id]);
+     const data = await client.query(api.admin.getOrderDetailsAdmin, { orderId: id as Id<"orders"> });
      
-     order = orderRes[0];
-     
-     if (order) {
-       const userRes = await query(`SELECT name, email, address FROM users WHERE id = ?`, [order.user_id]);
-       userTarget = userRes[0];
-       
-       // Try catching order_items if it exists, safely dropping if missing for legacy resilience
-       try {
-         const rawItems = await query(`
-           SELECT oi.*, p.title, p.sku, p.base_img 
-           FROM order_items oi
-           JOIN products p ON oi.product_id = p.id
-           WHERE oi.order_id = ?
-         `, [id]);
-
-         // Automatically aggregate identical assets of the same struct variant (Scaling Magnitude) 
-         const aggMap: Record<string, any> = {};
-         for (const item of rawItems) {
-            const key = `${item.product_id}_${item.size}`;
-            if (!aggMap[key]) {
-                 aggMap[key] = { ...item, quantity: 1 };
-            } else {
-                 aggMap[key].quantity += 1;
-            }
-         }
-         items = Object.values(aggMap);
-       } catch(e) {}
+     if (data) {
+        order = data;
+        userTarget = data.userTarget;
+        
+        // Dynamically compress structurally identical item permutations efficiently 
+        const aggMap: Record<string, any> = {};
+        for (const item of data.items || []) {
+           const key = `${item.product_id}_${item.size}`;
+           if (!aggMap[key]) {
+                aggMap[key] = { ...item, quantity: 1 };
+           } else {
+                aggMap[key].quantity += 1;
+           }
+        }
+        items = Object.values(aggMap);
+        
+        const ts = new Date(order.time_iso);
+        timeFormatted = ts.toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }).toUpperCase();
      }
   } catch(e) {
-    console.error("Failed to extract full order ledger target details", e);
+    console.error("Failed to extract full order ledger target details from Graph node", e);
   }
 
   if (!order) {
@@ -63,7 +54,6 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
     );
   }
   
-  // Safely parse the exact shipping address strictly inserted during checkout override, failing back to identity map
   let activeAddress: any = null;
   if (order.shipping_address) {
      try {
@@ -75,9 +65,6 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
        activeAddress = Array.isArray(parsed) ? parsed[0] : parsed;
      } catch(e){}
   }
-  
-  const ts = new Date(order.time_iso);
-  const timeFormatted = ts.toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }).toUpperCase();
   
   return (
     <div className="space-y-8 max-w-[1000px]">
@@ -107,7 +94,6 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {/* Client Identity Block */}
         <div className="border border-line bg-canvas p-6">
           <h3 className="text-[10px] font-display uppercase tracking-widest text-ink/50 mb-6 border-b border-line pb-3">Identity Entity Target</h3>
           <div className="space-y-4">
@@ -126,7 +112,6 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
           </div>
         </div>
 
-        {/* Client Routing Block */}
         <div className="border border-line bg-canvas p-6">
           <h3 className="text-[10px] font-display uppercase tracking-widest text-ink/50 mb-6 border-b border-line pb-3">Physical Routing Map</h3>
           {activeAddress ? (
@@ -144,7 +129,6 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
         </div>
       </div>
 
-      {/* Product Asset Array */}
       <h3 className="text-[11px] font-display uppercase tracking-widest text-ink font-semibold mt-12 mb-4 border-b border-ink/20 pb-4">Extracted Assets ({items.length})</h3>
       
       <div className="border border-line bg-canvas overflow-hidden">

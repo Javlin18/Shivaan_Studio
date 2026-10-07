@@ -1,31 +1,15 @@
-import { query, initializeDatabase } from '@/lib/db';
+'use client';
 
-export const dynamic = 'force-dynamic';
+import { useQuery } from "convex/react";
+import { api } from "../../../convex/_generated/api";
 
-export default async function DashboardOverview() {
-  // Gracefully validate database tables and construct them if missing via IF NOT EXISTS
-  await initializeDatabase();
-
-  let totalRevenue = 0;
-  let totalOrders = 0;
-  let returnsPending = 0;
-  let lowStockAlerts = 0;
-
-  try {
-    const revRes = await query(`SELECT SUM(total_amount) as total FROM orders WHERE status = 'Paid' AND created_at >= CURRENT_TIMESTAMP - INTERVAL '30 days'`);
-    totalRevenue = parseFloat(revRes[0]?.total || '0') || 0;
-
-    const ordRes = await query(`SELECT COUNT(*) as count FROM orders WHERE created_at >= CURRENT_TIMESTAMP - INTERVAL '30 days'`);
-    totalOrders = ordRes[0]?.count || 0;
-
-    const retRes = await query(`SELECT COUNT(*) as count FROM orders WHERE status = 'Return'`);
-    returnsPending = retRes[0]?.count || 0;
-
-    const stockRes = await query(`SELECT COUNT(*) as count FROM product_variants WHERE stock < 5`);
-    lowStockAlerts = stockRes[0]?.count || 0;
-  } catch (e) {
-    console.error("Failed to sync backend metrics:", e);
-  }
+export default function DashboardOverview() {
+  const data = useQuery(api.admin.getDashboardMetricsAdmin, {});
+  
+  const totalRevenue = data?.totalRevenue || 0;
+  const totalOrders = data?.totalOrders || 0;
+  const returnsPending = data?.returnsPending || 0;
+  const lowStockAlerts = data?.lowStockAlerts || 0;
 
   const formattedRevenue = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(totalRevenue);
 

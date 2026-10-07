@@ -1,19 +1,19 @@
 import React from 'react';
-import { query } from '@/lib/db';
 import OrderActionTable from '@/components/command-node/OrderActionTable';
+import { ConvexHttpClient } from "convex/browser";
+import { api } from "../../../../convex/_generated/api";
+
+export const dynamic = 'force-dynamic';
+const client = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
 
 export default async function OrdersModule() {
   let orders: any[] = [];
   
   try {
-    orders = await query(`
-      SELECT o.id, o.total_amount, o.status, TO_CHAR(o.created_at, 'YYYY-MM-DD"T"HH24:MI:SS.000"Z"') as created_at, u.name as client_name, u.email as client_email 
-      FROM orders o
-      LEFT JOIN users u ON o.user_id = u.id
-      ORDER BY o.created_at DESC
-    `);
+    const rawOrders = await client.query(api.admin.getOrdersAdmin, {});
+    orders = rawOrders || [];
   } catch(e) {
-    console.error("Failed to query orders", e);
+    console.error("Failed to extract orders graph nodes", e);
   }
 
   return (

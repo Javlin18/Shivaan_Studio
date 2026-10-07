@@ -3,6 +3,9 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
+import { useMutation } from "convex/react";
+import { api } from "../../../convex/_generated/api";
+import { Id } from "../../../convex/_generated/dataModel";
 
 const STATUS_DICTIONARY = [
   "Processing",
@@ -19,6 +22,9 @@ export default function OrderStatusController({ orderId, currentStatus }: { orde
 
   const [deleteStage, setDeleteStage] = useState(0);
 
+  const updateStatus = useMutation(api.admin.updateOrderStatus);
+  const destroyOrder = useMutation(api.admin.destroyOrderAdmin);
+
   const handleUpdate = async (e: React.ChangeEvent<HTMLSelectElement>) => {
     const newTarget = e.target.value;
     setVal(newTarget);
@@ -28,14 +34,7 @@ export default function OrderStatusController({ orderId, currentStatus }: { orde
     try { toastId = toast.loading("Mutating Logistics Engine..."); } catch(err){}
     
     try {
-       const res = await fetch(`/api/command-node/orders/${orderId}`, {
-         method: 'POST',
-         headers: { 'Content-Type': 'application/json' },
-         body: JSON.stringify({ status: newTarget })
-       });
-       
-       if (!res.ok) throw new Error("Sync Failed");
-       
+       await updateStatus({ orderId: orderId as Id<"orders">, status: newTarget });
        try { toast.success(`Status explicitly locked to ${newTarget}`, { id: toastId }); } catch(err){}
        router.refresh(); 
     } catch (e: any) {
@@ -49,7 +48,6 @@ export default function OrderStatusController({ orderId, currentStatus }: { orde
   const handleDestruction = async () => {
     if (deleteStage === 0) {
        setDeleteStage(1);
-       // Auto reset after 3 seconds
        setTimeout(() => setDeleteStage(0), 3000);
        return;
     }
@@ -58,11 +56,7 @@ export default function OrderStatusController({ orderId, currentStatus }: { orde
     try { toastId = toast.loading("Eradicating Ledger..."); } catch(err){}
     
     try {
-      const res = await fetch(`/api/command-node/orders/${orderId}`, {
-        method: 'DELETE'
-      });
-      if (!res.ok) throw new Error("Destruction sequence failed");
-      
+      await destroyOrder({ orderId: orderId as Id<"orders"> });
       try { toast.success("Order destroyed securely.", { id: toastId }); } catch(err){}
       router.push('/command-node/orders');
     } catch(e) {

@@ -3,6 +3,9 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
+import { useMutation } from "convex/react";
+import { api } from "../../../convex/_generated/api";
+import { Id } from "../../../convex/_generated/dataModel";
 
 export default function CategoryManager({ initialCategories }: { initialCategories: any[] }) {
   const router = useRouter();
@@ -12,8 +15,12 @@ export default function CategoryManager({ initialCategories }: { initialCategori
   const [isAdding, setIsAdding] = useState(false);
 
   // Edit State
-  const [editingId, setEditingId] = useState<number | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [editName, setEditName] = useState('');
+
+  const addCategoryAdmin = useMutation(api.admin.addCategoryAdmin);
+  const updateCategoryAdmin = useMutation(api.admin.updateCategoryAdmin);
+  const deleteCategoryAdmin = useMutation(api.admin.deleteCategoryAdmin);
 
   const addCategory = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -22,67 +29,50 @@ export default function CategoryManager({ initialCategories }: { initialCategori
     setIsAdding(true);
     const toastId = toast.loading("Injecting category cluster...");
 
+    const newSlug = newCatName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
     try {
-       const res = await fetch('/api/command-node/categories', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name: newCatName })
-       });
-       
-       const data = await res.json();
-       if (!res.ok) throw new Error(data.error);
-
+       const mappedId = await addCategoryAdmin({ name: newCatName, slug: newSlug });
        toast.success("Cluster securely appended.", { id: toastId });
-       setNewCatName('');
-       router.refresh();
        
-       // Optimistic UI Append
-       setCategories([...categories, { id: Date.now(), name: data.name, slug: data.slug, created_at: new Date().toISOString() }]);
-
+       setNewCatName('');
+       setCategories([...categories, { id: mappedId, name: newCatName, slug: newSlug, created_at: new Date().toISOString() }]);
+       router.refresh();
     } catch(err: any) {
-       toast.error(err.message, { id: toastId });
+       toast.error("Algorithm injection failed.", { id: toastId });
     } finally {
        setIsAdding(false);
     }
   };
 
-  const deleteCategory = async (id: number) => {
+  const deleteCategory = async (id: string) => {
     if(!confirm("Are you absolutely certain? This will wipe this category from existence.")) return;
     
     const toastId = toast.loading("Executing delete algorithm...");
     try {
-       const res = await fetch(`/api/command-node/categories/${id}`, { method: 'DELETE' });
-       if (!res.ok) throw new Error("Could not sever category.");
-
+       await deleteCategoryAdmin({ id: id as Id<"categories"> });
        toast.success("Category deleted cleanly.", { id: toastId });
        setCategories(categories.filter(c => c.id !== id));
        router.refresh();
     } catch(err: any) {
-       toast.error(err.message, { id: toastId });
+       toast.error("Framework Error deleting node.", { id: toastId });
     }
   };
 
-  const saveEdit = async (id: number) => {
+  const saveEdit = async (id: string) => {
      if(!editName) return setEditingId(null);
 
      const toastId = toast.loading("Rewriting definition name...");
-     try {
-       const res = await fetch(`/api/command-node/categories/${id}`, { 
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name: editName }) 
-       });
-       
-       const data = await res.json();
-       if (!res.ok) throw new Error(data.error);
+     const newSlug = editName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
+     try {
+       await updateCategoryAdmin({ id: id as Id<"categories">, name: editName, slug: newSlug });
        toast.success("Name securely committed.", { id: toastId });
-       setCategories(categories.map(c => c.id === id ? { ...c, name: editName, slug: editName.toLowerCase().replace(/[^a-z0-9]+/g, '-') } : c));
+       setCategories(categories.map(c => c.id === id ? { ...c, name: editName, slug: newSlug } : c));
        setEditingId(null);
        router.refresh();
-
      } catch(err: any) {
-       toast.error(err.message, { id: toastId });
+       toast.error("Sync Failure in Ledger.", { id: toastId });
      }
   };
 

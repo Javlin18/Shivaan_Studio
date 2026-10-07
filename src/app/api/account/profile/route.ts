@@ -1,9 +1,11 @@
 import { NextResponse } from 'next/server';
-import { query } from '@/lib/db';
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { ConvexHttpClient } from "convex/browser";
+import { api } from "../../../../../convex/_generated/api";
 
 export const dynamic = 'force-dynamic';
+const client = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
 
 export async function POST(req: Request) {
   try {
@@ -12,33 +14,18 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const email = session.user.email;
     const { name, phone, address } = await req.json();
 
-    const updates: string[] = [];
-    const values: any[] = [];
-
-    if (name !== undefined) {
-      updates.push('name = ?');
-      values.push(name);
-    }
-    if (phone !== undefined) {
-      updates.push('phone = ?');
-      values.push(phone);
-    }
-    if (address !== undefined) {
-      updates.push('address = ?');
-      values.push(address);
-    }
-
-    if (updates.length > 0) {
-      values.push(email);
-      await query(`UPDATE users SET ${updates.join(', ')} WHERE email = ?`, values);
-    }
+    await client.mutation(api.user.updateProfile, {
+       email: session.user.email,
+       name: name !== undefined ? name : undefined,
+       phone: phone !== undefined ? phone : undefined,
+       address: address !== undefined ? address : undefined
+    });
 
     return NextResponse.json({ success: true, message: "Profile successfully updated securely." });
   } catch(e) {
     console.error("Profile Mutator Error:", e);
-    return NextResponse.json({ error: "Server failed to update database." }, { status: 500 });
+    return NextResponse.json({ error: "Server failed to update profile graph." }, { status: 500 });
   }
 }

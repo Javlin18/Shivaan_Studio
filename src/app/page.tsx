@@ -1,43 +1,35 @@
 import React from 'react';
-import { query } from '@/lib/db';
 import HaldenHomeView from './HaldenHomeView';
+import { ConvexHttpClient } from "convex/browser";
+import { api } from "../../convex/_generated/api";
 
-// force-dynamic: always read fresh config from DB on every request.
-// Without this, Next.js may cache a prerendered version and skip DB reads
-// until the in-memory cache is busted by revalidatePath('/') in the CMS API.
 export const dynamic = 'force-dynamic';
+const client = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
 
 export default async function Home() {
   let config: any = null;
   let products: any[] = [];
 
-  // Load CMS layout config from Postgres
+  // Load CMS layout config securely via natively indexed Convex variables
   try {
-    const rows = await query(
-      `SELECT payload FROM cms_blocks WHERE id = 'halden_homepage' AND is_active = TRUE`
-    );
-    if (rows.length > 0) {
-      config = typeof rows[0].payload === 'string'
-        ? JSON.parse(rows[0].payload)
-        : rows[0].payload;
+    const block = await client.query(api.admin.getCmsBlock, { uid: 'halden_homepage' });
+    if (block && block.payload) {
+      config = typeof block.payload === 'string'
+        ? JSON.parse(block.payload)
+        : block.payload;
     }
   } catch (err) {
-    console.error('[Homepage] Failed to load CMS config:', err);
+    console.error('[Homepage] Failed to extract Convex CMS mappings:', err);
   }
 
-  // Load live product catalog from Postgres
+  // Bind live products via catalog graph variables dynamically mapped to native Edge parameters
   try {
-    products = await query(
-      `SELECT id, title, price, base_img, slug
-       FROM products
-       WHERE is_archived = FALSE OR is_archived IS NULL
-       ORDER BY created_at DESC`
-    );
+    products = await client.query(api.catalog.getAllProducts, {});
   } catch (err) {
-    console.error('[Homepage] Failed to load product catalog:', err);
+    console.error('[Homepage] Failed to extract products graph array natively:', err);
   }
 
-  // Fallback config when DB row doesn't exist yet
+  // Fallback layout algorithm retaining exact layout boundaries structurally mapped!
   if (!config) {
     config = {
       settings: { whatsapp: '910000000000', handle: '@shivaan.studio', announce: '' },

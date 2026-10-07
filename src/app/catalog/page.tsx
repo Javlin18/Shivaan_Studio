@@ -1,11 +1,13 @@
 import ProductCard from "@/components/ProductCard";
 import FilterBar from "@/components/FilterBar";
-import { query } from "@/lib/db";
+import { ConvexHttpClient } from "convex/browser";
+import { api } from "../../../convex/_generated/api";
 import Link from "next/link";
+
+const client = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
 
 export default async function CatalogPage({ searchParams }: { searchParams: Promise<{ category?: string, q?: string, view?: string }> }) {
   const { category, q, view } = await searchParams;
-  let products;
   
   let derivedView = view;
   if (!derivedView && category) {
@@ -13,27 +15,15 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
       if (['Sherwani', 'Jodhpuri', 'Kurta Paizama', 'Sherwanis', 'Bandhgala'].includes(category)) derivedView = 'ethnic';
   }
 
-  products = [];
+  let products: any[] = [];
   try {
-     if (q) {
-       const searchTerm = `%${q}%`;
-       products = await query(`
-         SELECT * FROM products 
-         WHERE (title LIKE ? OR category LIKE ? OR tags::text LIKE ?)
-         AND (is_archived = FALSE OR is_archived IS NULL)
-         ORDER BY created_at DESC
-       `, [searchTerm, searchTerm, searchTerm]) as any[];
-     } else if (category) {
-       products = await query('SELECT * FROM products WHERE category = ? AND (is_archived = FALSE OR is_archived IS NULL) ORDER BY created_at DESC', [category]) as any[];
-     } else if (derivedView === 'western') {
-       products = await query(`SELECT * FROM products WHERE category IN ('Suits', 'Blazers', 'Shirts', 'Pants', 'Tuxedos') AND (is_archived = FALSE OR is_archived IS NULL) ORDER BY created_at DESC`) as any[];
-     } else if (derivedView === 'ethnic') {
-       products = await query(`SELECT * FROM products WHERE category IN ('Sherwani', 'Jodhpuri', 'Kurta Paizama', 'Sherwanis', 'Bandhgala') AND (is_archived = FALSE OR is_archived IS NULL) ORDER BY created_at DESC`) as any[];
-     } else {
-       products = await query('SELECT * FROM products WHERE (is_archived = FALSE OR is_archived IS NULL) ORDER BY created_at DESC') as any[];
-     }
+     products = await client.query(api.catalog.getAllProducts, {
+        q: q || undefined,
+        category: category || undefined,
+        derivedView: derivedView || undefined
+     });
   } catch (error) {
-     console.error("Vercel Database Connection Failed on Catalog:", error);
+     console.error("Convex Cloud Query Connection Failed on Catalog:", error);
      products = [];
   }
 

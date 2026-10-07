@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
-import { query } from '@/lib/db';
+import { ConvexHttpClient } from "convex/browser";
+import { api } from "../../../../../convex/_generated/api";
 import crypto from 'crypto';
 import nodemailer from 'nodemailer';
 import emailValidator from 'deep-email-validator';
@@ -109,6 +110,8 @@ const dispatchEtherealOTP = async (email: string, otp: string) => {
   }
 };
 
+const client = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
+
 export async function POST(req: Request) {
   try {
     const { email, password, action } = await req.json();
@@ -166,48 +169,54 @@ export async function POST(req: Request) {
           return NextResponse.json({ error: "Alias matrix logically failed syntactical verification." }, { status: 406 });
        }
 
-       const existing: any = await query(`SELECT id, email_verified FROM users WHERE email = ?`, [email]);
-       
+       const existingUser = await client.query(api.auth.getUserForAuth, { email });
        const safeHash = hashPassword(password);
        
-       if (existing.length > 0) {
-          if (existing[0].email_verified) {
+       if (existingUser) {
+          if (existingUser.email_verified) {
              return NextResponse.json({ error: "Identity matrix already permanently sealed and active." }, { status: 409 });
           } else {
-             // The user attempted to register but never finished the OTP verify in the past. 
-             // We can safely overwrite the temporary unverified shell.
-             await query(
-               `UPDATE users SET password = ?, otp_code = ?, otp_expiry = CURRENT_TIMESTAMP + INTERVAL '15 minutes' WHERE email = ?`,
-               [safeHash, otp, email]
-             );
+             // Validate unverified overwrite securely
+             await client.mutation(api.auth.upsertRegistrationOTP, {
+                email,
+                passwordHash: safeHash,
+                otpCode: otp,
+                expirySpanSeconds: 900 // 15 mins
+             });
           }
        } else {
-          // Create completely fresh tentative shell
-          const tempId = 'usr_' + crypto.randomBytes(8).toString('hex');
-          await query(
-            `INSERT INTO users (id, email, password, otp_code, otp_expiry, email_verified) VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP + INTERVAL '15 minutes', FALSE)`,
-            [tempId, email, safeHash, otp]
-          );
+          // Abstract Tentative Graph Nodes
+          await client.mutation(api.auth.upsertRegistrationOTP, {
+             email,
+             passwordHash: safeHash,
+             otpCode: otp,
+             expirySpanSeconds: 900
+          });
        }
        
        await dispatchEtherealOTP(email, otp);
        return NextResponse.json({ success: true, message: 'OTP Sent successfully for Registration.' });
 
     } else if (action === 'login') {
-       // Verify against stored keys
-       const users: any = await query(`SELECT password FROM users WHERE email = ?`, [email]);
-       if (users.length === 0 || !users[0].password) {
+       // Deep Client Sync Over WebSockets!
+       const existingUser = await client.query(api.auth.getUserForAuth, { email });
+       
+       if (!existingUser || !existingUser.password) {
           return NextResponse.json({ error: "Identity matrix unrecognized." }, { status: 404 });
        }
 
-       // Strict timing safe buffer comparator
-       const isValid = verifyPassword(password, users[0].password);
+       // Strict timing safe buffer comparator natively inside Vercel Edge mapping
+       const isValid = verifyPassword(password, existingUser.password);
        if (!isValid) {
           return NextResponse.json({ error: "Cryptographic credentials mismatch." }, { status: 401 });
        }
 
-       // Update DB with fresh OTP internally routed through MySQL NOW
-       await query(`UPDATE users SET otp_code = ?, otp_expiry = CURRENT_TIMESTAMP + INTERVAL '15 minutes' WHERE email = ?`, [otp, email]);
+       // Route physical graph update inside Convex asynchronously
+       await client.mutation(api.auth.upsertLoginOTP, {
+          email,
+          otpCode: otp,
+          expirySpanSeconds: 900
+       });
        
        await dispatchEtherealOTP(email, otp);
        return NextResponse.json({ success: true, message: 'OTP Sent successfully for Authorization.' });

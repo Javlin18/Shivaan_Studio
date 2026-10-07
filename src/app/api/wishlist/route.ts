@@ -1,9 +1,12 @@
 import { NextResponse } from 'next/server';
-import { query } from '@/lib/db';
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { ConvexHttpClient } from "convex/browser";
+import { api } from "../../../../convex/_generated/api";
+import { Id } from "../../../../convex/_generated/dataModel";
 
 export const dynamic = 'force-dynamic';
+const client = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
 
 export async function POST(req: Request) {
   try {
@@ -12,13 +15,13 @@ export async function POST(req: Request) {
 
     const { productId } = await req.json();
     
-    // Get user id from email
-    const users: any = await query(`SELECT id FROM users WHERE email = ?`, [session.user.email]);
-    if (users.length === 0) return NextResponse.json({ error: "User not found" }, { status: 404 });
-    const userId = users[0].id;
+    // Abstract the exact mapping over to the Edge runtime graph mutator idempotently!
+    await client.mutation(api.user.toggleWishlist, {
+       email: session.user.email,
+       productId: productId as Id<"products">,
+       intent: "add"
+    });
 
-    // Insert idempotently
-    await query(`INSERT INTO wishlists (user_id, product_id) VALUES (?, ?) ON CONFLICT (user_id, product_id) DO NOTHING`, [userId, productId]);
     return NextResponse.json({ success: true, message: "Added to Vault" });
   } catch(e) {
     console.error("Wishlist POST Error:", e);
@@ -34,12 +37,15 @@ export async function DELETE(req: Request) {
     const { searchParams } = new URL(req.url);
     const productId = searchParams.get('productId');
     
-    const users: any = await query(`SELECT id FROM users WHERE email = ?`, [session.user.email]);
-    if (users.length === 0) return NextResponse.json({ error: "User not found" }, { status: 404 });
-    
-    await query(`DELETE FROM wishlists WHERE user_id = ? AND product_id = ?`, [users[0].id, productId]);
+    await client.mutation(api.user.toggleWishlist, {
+       email: session.user.email,
+       productId: productId as Id<"products">,
+       intent: "remove"
+    });
+
     return NextResponse.json({ success: true, message: "Removed from Vault" });
   } catch(e) {
+    console.error("Wishlist DELETE Error:", e);
     return NextResponse.json({ error: "Server Error" }, { status: 500 });
   }
 }

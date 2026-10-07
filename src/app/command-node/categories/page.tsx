@@ -1,15 +1,13 @@
-import React from 'react';
-import { query } from '@/lib/db';
-import CategoryManager from '@/components/command-node/CategoryManager';
+'use client';
 
-export default async function CategoriesModule() {
-  let categories: any[] = [];
-  
-  try {
-    categories = await query(`SELECT * FROM categories ORDER BY id ASC`);
-  } catch(e) {
-    console.error("Failed to query global categories", e);
-  }
+import React from 'react';
+import CategoryManager from '@/components/command-node/CategoryManager';
+import { useQuery } from "convex/react";
+import { api } from "../../../../convex/_generated/api";
+
+export default function CategoriesModule() {
+  const data = useQuery(api.admin.getCategoriesAdmin, {});
+  const categories = data || [];
 
   return (
     <div className="space-y-12 pb-24">

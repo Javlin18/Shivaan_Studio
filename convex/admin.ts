@@ -369,6 +369,56 @@ export const updateProductAdmin = mutation({
   }
 });
 
+// 12.5. Create Product Overrides
+export const createProductAdmin = mutation({
+  args: {
+    sku: v.optional(v.string()), 
+    slug: v.string(),
+    title: v.string(),
+    description: v.string(),
+    price: v.string(),
+    base_img: v.string(),
+    category: v.string(),
+    tags: v.string(),
+    colors: v.optional(v.string()), 
+    variantsPayload: v.array(v.any()),
+    mediaPayload: v.array(v.any()),
+    is_archived: v.boolean()
+  },
+  handler: async (ctx, args) => {
+     const productId = await ctx.db.insert("products", {
+        sku: args.sku,
+        slug: args.slug,
+        title: args.title,
+        description: args.description,
+        price: args.price,
+        base_img: args.base_img,
+        category: args.category,
+        tags: args.tags,
+        colors: args.colors,
+        is_archived: args.is_archived
+     });
+
+     for (const v of args.variantsPayload) {
+        await ctx.db.insert("product_variants", {
+           product_id: productId,
+           size: v.size,
+           stock: v.stock,
+           associated_color: v.associated_color || undefined
+        });
+     }
+
+     for (const m of args.mediaPayload) {
+        await ctx.db.insert("product_media", {
+           product_id: productId,
+           img_url: m,
+           associated_color: undefined
+        });
+     }
+     return productId;
+  }
+});
+
 // 13. Deep Inventory Mapping
 export const getInventoryAdmin = query({
   args: {},

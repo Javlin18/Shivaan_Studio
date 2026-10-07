@@ -3,7 +3,7 @@
 import React, { useState, useRef, KeyboardEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
-import { useMutation } from "convex/react";
+import { useMutation, useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import { Id } from "../../../convex/_generated/dataModel";
 
@@ -13,29 +13,7 @@ export default function EditProductForm({ product, baseVariants, categories, bas
   const [isUploading, setIsUploading] = useState(false);
 
   const handleFileUpload = async (file: File) => {
-    if (!file) return null;
-    const toastId = toast.loading("Uploading photo...");
-    setIsUploading(true);
-    try {
-      const formData = new FormData();
-      formData.append('file', file);
-      
-      const res = await fetch('/api/command-node/upload', {
-        method: 'POST',
-        body: formData
-      });
-      const data = await res.json();
-      
-      if (!res.ok) throw new Error(data.error || "Upload failed");
-      
-      toast.success("Upload complete.", { id: toastId });
-      return data.url;
-    } catch (e: any) {
-      toast.error(e.message, { id: toastId });
-      return null;
-    } finally {
-      setIsUploading(false);
-    }
+     return window.prompt("Legacy REST route suspended. Please paste the direct CDN or Image URL explicitly:");
   };
 
   // Parse tags from DB — MySQL JSON column returns a native JS array
@@ -99,7 +77,8 @@ export default function EditProductForm({ product, baseVariants, categories, bas
   } catch(e) {}
   const [colors, setColors] = useState<any[]>(initialColors);
 
-  const updateProductAdmin = useMutation(api.admin.updateProductAdmin);
+  const updateProduct = useMutation(api.admin.updateProductAdmin);
+  const categoriesCloud = useQuery(api.admin.getCategoriesAdmin) || [];
 
   const handleUpdate = async () => {
     if (!formData.title || !formData.price_string) {
@@ -108,30 +87,28 @@ export default function EditProductForm({ product, baseVariants, categories, bas
     }
 
     setIsSubmitting(true);
-    const toastId = toast.loading("Rewriting asset protocol across core tables...");
+    const toastId = toast.loading("Transmitting modifications structurally...");
 
     try {
-      await updateProductAdmin({
-         productId: product.id as Id<"products">,
-         slug: formData.slug,
+      await updateProduct({
+         productId: product.id,
+         slug: formData.slug || product.slug,
          title: formData.title,
          description: formData.description,
          price: formData.price_string,
          base_img: formData.base_img_url,
          category: formData.category,
          tags: tagList.join(', '),
-         colors: JSON.stringify(colors||[]),
+         colors: JSON.stringify(colors),
          variantsPayload: variants,
          mediaPayload: mediaUrls,
          is_archived: formData.is_archived
       });
-
-      toast.success("Asset physically recorded.", { id: toastId });
+      
+      toast.success("Structurally synced.", { id: toastId });
       router.push('/command-node/products');
-      router.refresh(); 
-
     } catch(e: any) {
-      toast.error(e.message || "Failed to finalize override.", { id: toastId });
+      toast.error(e.message || "Failed to commit modifications.", { id: toastId });
       setIsSubmitting(false);
     }
   };
@@ -488,21 +465,21 @@ export default function EditProductForm({ product, baseVariants, categories, bas
                 value={formData.category}
                 onChange={e => setFormData({...formData, category: e.target.value})}
                 className="w-full bg-transparent border border-line text-xs font-display px-4 py-3 uppercase tracking-widest text-ink focus:border-ink outline-none rounded-none cursor-pointer appearance-none">
-                 {categories.filter(c => !c.parent_id).map(parent => (
+                 {categoriesCloud.filter((c: any) => !c.parent_id).map((parent: any) => (
                     <optgroup key={parent.id} label={parent.name.toUpperCase()} className="bg-canvas text-ink">
-                       {categories.filter(c => c.parent_id === parent.id).map(child => (
+                       {categoriesCloud.filter((c: any) => c.parent_id === parent.id).map((child: any) => (
                            <option key={child.id} value={child.name}>{child.name}</option>
                        ))}
                     </optgroup>
                  ))}
-                 {categories.filter(c => !c.parent_id).length === 0 && (
+                 {categoriesCloud.filter((c: any) => !c.parent_id).length === 0 && (
                     <>
-                       {categories.map(c => (
+                       {categoriesCloud.map((c: any) => (
                           <option key={c.id} value={c.name}>{c.name}</option>
                        ))}
                     </>
                  )}
-                 {categories.length === 0 && <option value="">No Collections Exist</option>}
+                 {categoriesCloud.length === 0 && <option value="">No Collections Exist</option>}
               </select>
            </div>
            

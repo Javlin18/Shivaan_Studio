@@ -37,7 +37,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   // React State for UI & Offline Cache Validation
   const [offlineCart, setOfflineCart] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
-  const [cartTotal, setCartTotal] = useState(0);
 
   // Convex Reactive Cloud State
   // SWR `fetch()` eliminated permanently. Deep React Node Websocket bindings activated.
@@ -88,11 +87,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
   }, [status, userId, cloudCart, upsertItem]);
 
-  // Aggregate Computation Hooks
-  useEffect(() => {
-    const total = cartItems.reduce((acc, item) => acc + (parsePrice(item.price) * item.quantity), 0);
-    setCartTotal(total);
-  }, [cartItems]);
+  // Aggregate Computation (Synchronous Derived State)
+  const cartTotal = cartItems.reduce((acc, item) => acc + (parsePrice(item.price) * item.quantity), 0);
 
   const addToCart = (newItem: CartItem, silent: boolean = false) => {
     if (!newItem.id || newItem.id.toString().length < 25) {

@@ -28,15 +28,12 @@ export default function OrderActionTable({ orders }: { orders: any[] }) {
     const toastId = toast.loading("Formulating absolute CSV ledgers...");
 
     try {
-      const res = await fetch('/api/command-node/orders/export', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ids: Array.from(selectedIds) })
-      });
-
-      if (!res.ok) throw new Error("Export Gateway closed.");
-      
-      const blob = await res.blob();
+      const selectedOrders = orders.filter(o => selectedIds.has(o.id));
+      const csvRows = ['ID,Client,Email,Amount,Status,Date'];
+      for (const o of selectedOrders) {
+        csvRows.push(`${o.id},"${o.client_name || ''}","${o.client_email || ''}",${o.total_amount},${o.status},${new Date(o.created_at).toISOString()}`);
+      }
+      const blob = new Blob([csvRows.join('\n')], { type: 'text/csv' });
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;

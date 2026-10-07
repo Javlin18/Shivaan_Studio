@@ -3,6 +3,8 @@
 import React, { useState, useRef, KeyboardEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
+import { useMutation, useQuery } from "convex/react";
+import { api } from "../../../../../convex/_generated/api";
 
 export default function NewProductModule() {
   const router = useRouter();
@@ -18,30 +20,9 @@ export default function NewProductModule() {
 
   const [isUploading, setIsUploading] = useState(false);
 
+  // Internal upload server gateway deprecated. Relying on raw object URL routing.
   const handleFileUpload = async (file: File) => {
-    if (!file) return null;
-    const toastId = toast.loading("Uploading photo...");
-    setIsUploading(true);
-    try {
-      const fd = new FormData();
-      fd.append('file', file);
-      
-      const res = await fetch('/api/command-node/upload', {
-        method: 'POST',
-        body: fd
-      });
-      const data = await res.json();
-      
-      if (!res.ok) throw new Error(data.error || "Upload failed");
-      
-      toast.success("Upload complete.", { id: toastId });
-      return data.url;
-    } catch (e: any) {
-      toast.error(e.message, { id: toastId });
-      return null;
-    } finally {
-      setIsUploading(false);
-    }
+    return window.prompt("Legacy REST route suspended. Please paste the direct CDN or Image URL explicitly:");
   };
 
   const [tagList, setTagList] = useState<string[]>([]);
@@ -76,16 +57,16 @@ export default function NewProductModule() {
   const [categories, setCategories] = useState<any[]>([]);
   const [colors, setColors] = useState<any[]>([]);
 
+  const categoriesCloud = useQuery(api.admin.getCategoriesAdmin) || [];
+  const createProduct = useMutation(api.admin.createProductAdmin);
+
   React.useEffect(() => {
-     fetch('/api/command-node/categories').then(r => r.json()).then(data => {
-        if(data && data.length > 0) {
-           setCategories(data);
-           // Attempt to set a default child category initially to prevent root saving
-           const defaultChild = data.find((c: any) => c.parent_id !== null);
-           setFormData(prev => ({...prev, category: defaultChild ? defaultChild.name : data[0].name}));
-        }
-     }).catch(e => console.error(e));
-  }, []);
+     if(categoriesCloud && categoriesCloud.length > 0 && categories.length === 0) {
+        setCategories(categoriesCloud);
+        const defaultChild = categoriesCloud.find((c: any) => c.parent_id !== null);
+        setFormData(prev => ({...prev, category: defaultChild ? defaultChild.name : categoriesCloud[0].name}));
+     }
+  }, [categoriesCloud]);
 
   const handleCreate = async () => {
     if (!formData.title || !formData.price_string) {
@@ -94,31 +75,27 @@ export default function NewProductModule() {
     }
 
     setIsSubmitting(true);
-    const toastId = toast.loading("Injecting asset into MySQL core...");
+    const toastId = toast.loading("Executing Graph mutation natively...");
 
     try {
-      const res = await fetch('/api/command-node/products', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-           ...formData,
-           tags: tagList.join(', '),
-           variants,
-           mediaUrls,
-           colors
-        })
-      });
+      const generateSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
 
-      const data = await res.json();
-      
-      if (!res.ok) throw new Error(data.error);
+      await createProduct({
+         slug: generateSlug(formData.title),
+         title: formData.title,
+         description: formData.description,
+         price: formData.price_string,
+         base_img: formData.base_img_url,
+         category: formData.category,
+         tags: tagList.join(', '),
+         colors: JSON.stringify(colors),
+         variantsPayload: variants,
+         mediaPayload: mediaUrls,
+         is_archived: false
+      });
 
       toast.success("Asset physically recorded.", { id: toastId });
       router.push('/command-node/products');
-      router.refresh(); // Force RSC layout reload to pull new database rows
-
     } catch(e: any) {
       toast.error(e.message || "Failed to finalize insertion.", { id: toastId });
       setIsSubmitting(false);
@@ -186,32 +163,14 @@ export default function NewProductModule() {
                        <span className="text-[10px] uppercase tracking-widest text-ink/30">IMG</span>
                     </div>
                  )}
-                 <div
-                   onDragOver={(e) => { e.preventDefault(); e.stopPropagation(); }}
-                   onDrop={async (e) => {
-                      e.preventDefault(); e.stopPropagation();
-                      const file = e.dataTransfer.files?.[0];
-                      if (file) {
-                         const url = await handleFileUpload(file);
-                         if (url) setFormData({...formData, base_img_url: url});
-                      }
-                   }}
-                   className="w-full flex-1 border border-dashed border-ink/30 hover:border-ink/60 transition-colors flex flex-col items-center justify-center py-6 cursor-pointer relative"
-                 >
-                   <input 
-                     type="file" 
-                     className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" 
-                     accept="image/*"
-                     onChange={async (e) => {
-                       const file = e.target.files?.[0];
-                       if (file) {
-                          const url = await handleFileUpload(file);
-                          if (url) setFormData({...formData, base_img_url: url});
-                       }
-                     }}
-                   />
-                   <span className="text-sm font-display font-medium text-ink uppercase tracking-widest mb-1">{isUploading ? "UPLOADING..." : "DRAG & DROP"}</span>
-                   <span className="text-[10px] text-ink/50 font-mono tracking-widest">or browse files (100% Native Scale)</span>
+                 <div className="w-full flex-1 relative rounded-none">
+                    <input 
+                      type="url"
+                      value={formData.base_img_url}
+                      onChange={(e) => setFormData({...formData, base_img_url: e.target.value})}
+                      placeholder="https://content.shivaan.in/asset.jpg"
+                      className="w-full h-full bg-transparent border-b border-line text-sm font-mono p-4 outline-none focus:border-ink placeholder:text-ink/30"
+                    />
                  </div>
               </div>
               {formData.base_img_url && (

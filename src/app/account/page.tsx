@@ -1,4 +1,6 @@
 "use client";
+import { useQuery } from "convex/react";
+import { api } from "../../../convex/_generated/api";
 
 import { useState, useEffect } from "react";
 import useSWR from "swr";
@@ -56,7 +58,8 @@ export default function AccountDashboard() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  const { data: vault, isLoading } = useSWR('/api/account/vault', fetcher);
+  const vault = useQuery(api.user.getVault, session?.user?.email ? { email: session.user.email } : "skip");
+  const isLoading = vault === undefined && session?.user?.email;
 
   if (status === "loading" || isLoading) {
     return <div style={{ minHeight: '100vh', display: 'flex', justifyContent: 'center', alignItems: 'center', background: 'var(--color-canvas)' }}>Accessing Vault...</div>;
@@ -243,14 +246,14 @@ export default function AccountDashboard() {
             <div style={{ animation: 'fadeIn 0.6s ease' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '32px' }}>
                 <h2 className="text-lg" style={{ fontSize: '24px' }}>Order History</h2>
-                {vault?.orders?.length > 0 && <span className="text-secondary" style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>{vault.orders.length} Records Detected</span>}
+                {(vault?.orders?.length ?? 0) > 0 && <span className="text-secondary" style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>{vault?.orders?.length} Records Detected</span>}
               </div>
               
-              {!vault?.orders || vault.orders.length === 0 ? (
+              {!vault?.orders || vault?.orders?.length === 0 ? (
                 <p className="text-secondary">You haven't placed any orders yet. Proceed to our catalog to begin.</p>
               ) : (
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(380px, 1fr))', gap: '32px' }}>
-                  {vault.orders.map((order: any) => (
+                  {vault?.orders?.map((order: any) => (
                     <div key={order.id} style={{ border: '1px solid var(--color-lines)', padding: '24px', display: 'flex', flexDirection: 'column', height: '100%' }}>
                       
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '24px' }}>
@@ -305,11 +308,11 @@ export default function AccountDashboard() {
           {activeTab === 'wishlist' && (
             <div>
               <h2 className="text-lg" style={{ marginBottom: '32px' }}>Private Wishlist</h2>
-              {!vault?.wishlist || vault.wishlist.length === 0 ? (
+              {!vault?.wishlist || vault?.wishlist?.length === 0 ? (
                 <p className="text-secondary">Your wishlist is currently empty.</p>
               ) : (
                 <div className="grid-4">
-                  {vault.wishlist.map((item: any) => (
+                  {vault?.wishlist?.map((item: any) => (
                     <div key={item.id}>
                       <Link href={`/catalog/${item.slug}`}>
                         <div style={{ aspectRatio: '3/4', position: 'relative', background: 'var(--color-studio)', marginBottom: '16px' }}>
@@ -330,7 +333,7 @@ export default function AccountDashboard() {
               <h2 className="text-lg" style={{ marginBottom: '32px' }}>Reverse Logistics</h2>
               <p className="text-secondary" style={{ marginBottom: '32px' }}>Track the status of your active returns and studio collections.</p>
               
-              {!vault?.returns || vault.returns.length === 0 ? (
+              {!vault?.returns || vault?.returns?.length === 0 ? (
                 <div style={{ border: '1px solid var(--color-lines)', padding: '48px', textAlign: 'center' }}>
                   <p className="text-secondary">No active returns in processing.</p>
                 </div>
@@ -345,7 +348,7 @@ export default function AccountDashboard() {
                       </tr>
                     </thead>
                     <tbody>
-                      {vault.returns.map((ret: any) => (
+                      {vault?.returns?.map((ret: any) => (
                         <tr key={ret.id} style={{ borderBottom: '1px solid var(--color-lines)' }}>
                           <td style={{ padding: '16px' }}>#{ret.id}</td>
                           <td style={{ padding: '16px' }}>{ret.order_id.slice(0,8)}</td>

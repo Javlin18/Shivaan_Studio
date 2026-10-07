@@ -2,14 +2,17 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { useSession } from "next-auth/react";
+import { useQuery, useMutation } from "convex/react";
+import { api } from "../../convex/_generated/api";
+import { Id } from "../../convex/_generated/dataModel";
 
 export interface CartItem {
-  id: string; // Product UUID
+  id: string; // Used to be Postgres UUID, now explicitly maps to Convex String IDs
   slug: string;
   title: string;
   price: string;
   size: string;
-  color?: string; // Appended Multidimensional Matrix reference statically
+  color?: string;
   imgSrc: string;
   quantity: number;
 }
@@ -29,121 +32,104 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const { data: session, status } = useSession();
-  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const userId = session?.user?.email as string | undefined;
+
+  // React State for UI & Offline Cache Validation
+  const [offlineCart, setOfflineCart] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [cartTotal, setCartTotal] = useState(0);
 
-  // Parse price logic
+  // Convex Reactive Cloud State
+  // SWR `fetch()` eliminated permanently. Deep React Node Websocket bindings activated.
+  const cloudCartRaw = useQuery(api.cart.getCart, userId ? { userId } : "skip");
+  const cloudCart = cloudCartRaw?.cartItems as CartItem[] | undefined;
+  
+  const upsertItem = useMutation(api.cart.upsertItem);
+  const removeItem = useMutation(api.cart.removeItem);
+
+  // Zero-Latency Fallback Array Selection Matrix
+  const cartItems = userId ? (cloudCart || offlineCart) : offlineCart;
+
+  // Parse price logic strictly
   const parsePrice = (priceStr: string) => {
+    if (!priceStr) return 0;
     return parseInt(priceStr.replace(/[^0-9]/g, ''), 10);
   };
 
-  // Mount logic: Hydrate from universal cache instantly (Offline First)
+  // Mount logic: Hydrate from universal cache instantly (Offline First Rendering)
   useEffect(() => {
-    const offlineCart = localStorage.getItem('shivaan_cart_universal');
-    if (offlineCart) {
-      setCartItems(JSON.parse(offlineCart));
+    const rawCache = localStorage.getItem('shivaan_cart_universal');
+    if (rawCache) {
+      setOfflineCart(JSON.parse(rawCache));
     }
   }, []);
 
-  // Sync with SQL Database automatically on Session Load
+  // Structural Cloud Merge Logic on Authentication
   useEffect(() => {
-    if (status === 'authenticated') {
-       const offlineCartStr = localStorage.getItem('shivaan_cart_universal');
-       let offlineCart: CartItem[] = [];
-       if (offlineCartStr) {
-          offlineCart = JSON.parse(offlineCartStr);
-       }
-
-       fetch('/api/cart')
-         .then(res => res.json())
-         .then(async (data) => {
-            let cloudItems = data.cartItems || [];
-            
-            // Execute physical merge matrix
-            if (offlineCart.length > 0) {
-              for (const newItem of offlineCart) {
-                // Merge mathematically locally
-                const existingIndex = cloudItems.findIndex((item: CartItem) => item.id === newItem.id && item.size === newItem.size);
-                if (existingIndex > -1) {
-                  // Keep highest quantity if divergent
-                  cloudItems[existingIndex].quantity = Math.max(cloudItems[existingIndex].quantity, newItem.quantity);
-                } else {
-                  cloudItems.push(newItem);
-                  // Upsert missing items to DB
-                  await fetch('/api/cart', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(newItem)
-                  }).catch(e => console.error(e));
-                }
-              }
-            }
-
-            setCartItems([...cloudItems]);
-            localStorage.setItem('shivaan_cart_universal', JSON.stringify(cloudItems));
-         })
-         .catch(err => console.error("Cloud cart matrix fetch structural fail:", err));
+    if (status === 'authenticated' && userId && cloudCart) {
+      const cache = localStorage.getItem('shivaan_cart_universal');
+      if (cache) {
+        const local = JSON.parse(cache) as CartItem[];
+        local.forEach(async (item) => {
+          const exists = cloudCart.some(ci => ci.id === item.id && ci.size === item.size);
+          if (!exists) {
+            await upsertItem({
+              userId,
+              productId: item.id as Id<"products">,
+              size: item.size,
+              quantity: item.quantity
+            }).catch(console.error);
+          }
+        });
+      }
     }
-  }, [status]);
+  }, [status, userId, cloudCart, upsertItem]);
 
+  // Aggregate Computation Hooks
   useEffect(() => {
     const total = cartItems.reduce((acc, item) => acc + (parsePrice(item.price) * item.quantity), 0);
     setCartTotal(total);
   }, [cartItems]);
 
   const addToCart = (newItem: CartItem, silent: boolean = false) => {
-    setCartItems(prev => {
-      let merged = [...prev];
-      const existingParams = merged.find(item => item.id === newItem.id && item.size === newItem.size && item.color === newItem.color);
-      if (existingParams) {
-        merged = prev.map(item => 
-          item.id === newItem.id && item.size === newItem.size && item.color === newItem.color
-            ? { ...item, quantity: item.quantity + newItem.quantity }
-            : item
-        );
-      } else {
-        merged = [...prev, newItem];
-      }
+    // 1. Optimistic Offline / Unauthenticated Execution
+    let merged = [...offlineCart];
+    const existingIndex = merged.findIndex(item => item.id === newItem.id && item.size === newItem.size && item.color === newItem.color);
+    if (existingIndex > -1) {
+      merged[existingIndex].quantity += newItem.quantity;
+    } else {
+      merged = [...merged, newItem];
+    }
+    setOfflineCart(merged);
+    localStorage.setItem('shivaan_cart_universal', JSON.stringify(merged));
 
-      // Universal Offline DB Cache execution
-      localStorage.setItem('shivaan_cart_universal', JSON.stringify(merged));
-      return merged;
-    });
-    
-    // Background execution safely mapping to database
-    if (session) {
-      fetch('/api/cart', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(newItem)
-      }).catch(err => console.error("Cloud cart sync fail:", err));
+    // 2. Real-time Convex Architecture Sync
+    if (userId) {
+       upsertItem({
+         userId,
+         productId: newItem.id as Id<"products">,
+         size: newItem.size,
+         quantity: newItem.quantity
+       }).catch(console.error);
     }
 
-    if (!silent) setIsCartOpen(true); // Only open cart if not explicitly silent (for UI redirects)
+    if (!silent) setIsCartOpen(true);
   };
 
   const removeFromCart = (id: string, size?: string, color?: string) => {
-    setCartItems(prev => {
-       const mapped = prev.filter(item => {
-         if (size && color) return !(item.id === id && item.size === size && item.color === color);
-         if (size) return !(item.id === id && item.size === size);
-         return item.id !== id;
-       });
-
-       localStorage.setItem('shivaan_cart_universal', JSON.stringify(mapped));
-       return mapped;
+    // 1. Structural Local Purge
+    const mapped = offlineCart.filter(item => {
+      if (size && color) return !(item.id === id && item.size === size && item.color === color);
+      if (size) return !(item.id === id && item.size === size);
+      return item.id !== id;
     });
+    setOfflineCart(mapped);
+    localStorage.setItem('shivaan_cart_universal', JSON.stringify(mapped));
     
-    // Background database sweep
-    if (session) {
-      const qs = size ? `?id=${id}&size=${size}` : `?id=${id}`;
-      fetch(`/api/cart${qs}`, { method: 'DELETE' }).catch(err => console.error(err));
+    // 2. Convex Cloud Purge
+    if (userId) {
+       removeItem({ userId, productId: id as Id<"products">, size }).catch(console.error);
     }
-  };
-
-  const clearCart = () => {
-    setCartItems([]);
   };
 
   const updateQuantity = (id: string, size: string, quantity: number, color?: string) => {
@@ -152,24 +138,22 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       return;
     }
     
-    setCartItems(prev => {
-      const mapped = prev.map(item => 
-        (item.id === id && item.size === size && item.color === color) ? { ...item, quantity } : item
-      );
-      localStorage.setItem('shivaan_cart_universal', JSON.stringify(mapped));
-      return mapped;
-    });
+    const mapped = offlineCart.map(item => 
+      (item.id === id && item.size === size && item.color === color) ? { ...item, quantity } : item
+    );
+    setOfflineCart(mapped);
+    localStorage.setItem('shivaan_cart_universal', JSON.stringify(mapped));
 
-    if (session) {
-      const targetParams = cartItems.find(i => i.id === id && i.size === size);
-      if (targetParams) {
-         fetch('/api/cart', {
-             method: 'POST',
-             headers: { 'Content-Type': 'application/json' },
-             body: JSON.stringify({ ...targetParams, quantity, mode: 'absolute' })
-          }).catch(err => console.error(err));
-      }
+    if (userId) {
+       upsertItem({ userId, productId: id as Id<"products">, size, quantity }).catch((err) => {
+           console.error("Convex upsert desync:", err);
+       });
     }
+  };
+
+  const clearCart = () => {
+    setOfflineCart([]);
+    localStorage.removeItem('shivaan_cart_universal');
   };
 
   return (

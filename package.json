@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "convex": "^1.46.0",
     "deep-email-validator": "^0.1.27",
     "next": "16.3.5",
     "next-auth": "^4.24.15",

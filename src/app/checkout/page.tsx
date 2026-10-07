@@ -1,4 +1,6 @@
 "use client";
+import { useQuery } from "convex/react";
+import { api } from "../../../convex/_generated/api";
 
 import Link from "next/link";
 import Image from "next/image";
@@ -16,7 +18,7 @@ export default function CheckoutPage() {
   const { cartItems, cartTotal, clearCart, updateQuantity, removeFromCart } = useCart();
   const router = useRouter();
   const { data: session } = useSession();
-  const { data: vault } = useSWR(session ? '/api/account/vault' : null, fetcher);
+  const vault = useQuery(api.user.getVault, session?.user?.email ? { email: session.user.email } : "skip");
   
   // Controlled Form States
   const [email, setEmail] = useState("");

@@ -13,6 +13,8 @@ import { NextAuthProvider } from "@/components/NextAuthProvider";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const shivaan = Montserrat({ subsets: ["latin"], variable: "--font-shivaan", weight: "600" });
 
+import ConvexClientProvider from "./ConvexClientProvider";
+
 export const metadata: Metadata = {
   title: "Shivaan Studio",
   description: "Sculptural Avant-Garde Commerce",
@@ -32,14 +34,16 @@ export default async function RootLayout({
     <html lang="en" className={`scroll-smooth ${isAdminDomain ? 'admin-system' : ''}`}>
       <body className={`${inter.variable} ${shivaan.variable} antialiased`}>
         <NextAuthProvider>
-          <CartProvider>
-            <Toaster position="top-center" />
-            {!isAdminDomain && <Header />}
-            {!isAdminDomain && <CartDrawer />}
-            {children}
-            {!isAdminDomain && <Footer />}
-            {!isAdminDomain && <DiscountPopup />}
-          </CartProvider>
+          <ConvexClientProvider>
+            <CartProvider>
+              <Toaster position="top-center" />
+              {!isAdminDomain && <Header />}
+              {!isAdminDomain && <CartDrawer />}
+              {children}
+              {!isAdminDomain && <Footer />}
+              {!isAdminDomain && <DiscountPopup />}
+            </CartProvider>
+          </ConvexClientProvider>
         </NextAuthProvider>
       </body>
     </html>

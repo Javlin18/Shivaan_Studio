@@ -8,6 +8,8 @@
  */
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
+import { useMutation } from "convex/react";
+import { api } from "../../../../convex/_generated/api";
 
 /* ── types ── */
 type Cfg = Record<string, any>;
@@ -241,6 +243,7 @@ export default function CMSBuilder({ initialConfig }: { initialConfig: Cfg | nul
   const [justSaved, setJustSaved] = useState(false);
   const [saving, setSaving] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+  const upsertBlock = useMutation(api.admin.upsertCmsBlock);
 
   /* dirty guard — matches window.onbeforeunload in original */
   useEffect(() => {
@@ -281,20 +284,14 @@ export default function CMSBuilder({ initialConfig }: { initialConfig: Cfg | nul
     setStatus("Unsaved changes");
   }, []);
 
-  /* Save → PUT /api/command-node/cms */
+  /* Save → Network Graph Node */
   const save = async () => {
     if (saving) return;
     setSaving(true);
     setStatus('Saving…');
     try {
-      const r = await fetch('/api/command-node/cms', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(S),
-      });
-      if (!r.ok) throw new Error('Server returned ' + r.status);
-      const data = await r.json();
-      const ts = data.savedAt ? new Date(data.savedAt).toLocaleTimeString() : new Date().toLocaleTimeString();
+      await upsertBlock({ uid: "halden_homepage", payload: JSON.stringify(S) });
+      const ts = new Date().toLocaleTimeString();
       setDirty(false);
       setSavedAt(ts);
       setStatus('Live · saved at ' + ts);

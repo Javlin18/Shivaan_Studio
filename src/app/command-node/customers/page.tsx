@@ -74,7 +74,7 @@ export default function CustomersModule() {
                     <td className="p-5 text-[11px] font-display text-ink/60">{dateStr}</td>
                     <td className="p-5 text-[11px] font-display text-ink tracking-wide">{user.order_count} ORDERS</td>
                     <td className="p-5 text-[12px] font-display font-medium text-ink tracking-wide">
-                        INR {parseInt(user.lifetime_value).toLocaleString()}
+                        INR {((user as any).lifetime_value || 0).toLocaleString()}
                     </td>
                   </tr>
                 );

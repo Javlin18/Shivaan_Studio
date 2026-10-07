@@ -69,7 +69,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     if (status === 'authenticated' && userId && cloudCart) {
       const cache = localStorage.getItem('shivaan_cart_universal');
       if (cache) {
-        const local = JSON.parse(cache) as CartItem[];
+        let local = JSON.parse(cache) as CartItem[];
+        // Eradicate postgres legacy schema ghosts safely
+        local = local.filter(ci => ci.id && ci.id.toString().length > 25);
+        
         local.forEach(async (item) => {
           const exists = cloudCart.some(ci => ci.id === item.id && ci.size === item.size);
           if (!exists) {
@@ -92,6 +95,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, [cartItems]);
 
   const addToCart = (newItem: CartItem, silent: boolean = false) => {
+    if (!newItem.id || newItem.id.toString().length < 25) {
+      import('react-hot-toast').then(({ default: toast }) => {
+        if (!silent) toast.error("Error: Demo CMS items cannot be purchased.");
+      });
+      return;
+    }
+
     // 1. Optimistic Offline / Unauthenticated Execution
     let merged = [...offlineCart];
     const existingIndex = merged.findIndex(item => item.id === newItem.id && item.size === newItem.size && item.color === newItem.color);

@@ -109,7 +109,14 @@ export default function HaldenHomeView({ config, products }: { config: any; prod
   const P: Record<string, any> = Object.fromEntries(products.map(p => [p.id, p]));
   // Merge config products with live db products: config product overlays live data
   const allProducts: Record<string, any> = {};
-  products.forEach(p => { allProducts[p.id] = { ...p }; });
+  products.forEach(p => { 
+    allProducts[p.id] = { 
+      ...p,
+      name: p.title || p.name,
+      image: p.base_img || p.image,
+      link: p.slug ? `/catalog/${p.slug}` : (p.link || "#")
+    }; 
+  });
   (config.products || []).forEach((cp: any) => {
     if (allProducts[cp.id]) {
       const dbProd = allProducts[cp.id];
@@ -183,7 +190,7 @@ export default function HaldenHomeView({ config, products }: { config: any; prod
   const ann = config.settings?.announce;
 
   /* slider slot helper */
-  const activeConfigProducts = on<any>(config.products).map((cp: any) => allProducts[cp.id]).filter(Boolean);
+  const activeConfigProducts = Object.values(allProducts).filter((p: any) => p && p.on !== false);
   const sliderSlot = (place: string) =>
     on<any>(config.sliders)
       .filter((s: any) => s.place === place)

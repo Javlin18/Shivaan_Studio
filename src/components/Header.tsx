@@ -10,7 +10,7 @@ import Image from 'next/image';
 import { useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
 
-export default function Header() {
+export default function Header({ initialCategories = [] }: { initialCategories?: any[] }) {
   const pathname = usePathname();
   if (pathname?.startsWith('/command-node')) return null;
   
@@ -20,12 +20,14 @@ export default function Header() {
   const [accountHover, setAccountHover] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [searchPlaceholder, setSearchPlaceholder] = useState("Search...");
   const [isFadingOut, setIsFadingOut] = useState(false);
   const [searchValue, setSearchValue] = useState("");
   
   // Real-Time Collections
-  const allCategories = useQuery(api.catalog.getCategories) || [];
+  const liveCategories = useQuery(api.catalog.getCategories) || [];
+  const allCategories = liveCategories.length > 0 ? liveCategories : initialCategories;
   const rootCategories = allCategories.filter(c => !c.parent_id).sort((a,b) => a.sort_order - b.sort_order);
 
   // Megamenu Engine State

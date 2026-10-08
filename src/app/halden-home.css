@@ -48,7 +48,7 @@
 .hr .harr{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:#fff9;display:grid;place-items:center;font-size:22px}
 .hr .harr.l{left:20px}.hr .harr.r{right:20px}
 /* sections */
-.hr .ph{background:var(--soft);position:relative;overflow:hidden}
+.hr .ph{background:var(--soft);position:relative;overflow:hidden;border-radius:8px;}
 .hr section{padding:72px 28px 0}
 .hr .sh{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px;gap:16px;flex-wrap:wrap}
 .hr h2{font:400 clamp(30px,4vw,52px)/1.1 Poppins;letter-spacing:-.02em}

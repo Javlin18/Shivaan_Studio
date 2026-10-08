@@ -54,7 +54,8 @@ export default function ProductCard({ id, slug, title, price, imgSrc }: ProductC
           width: '100%', 
           aspectRatio: '2/3', 
           position: 'relative',
-          overflow: 'hidden'
+          overflow: 'hidden',
+          borderRadius: '8px'
         }}>
           {imgSrc && imgSrc.trim() !== '' ? (
             <Image 

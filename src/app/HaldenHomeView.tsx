@@ -295,6 +295,24 @@ export default function HaldenHomeView({ config, products }: { config: any; prod
 
       {sliderSlot("after-banner")}
 
+      {/* Bespoke */}
+      <section id="bespoke" style={{ padding: 0 }}>
+        <div className="bespoke">
+          <div>
+            <h2>Want it made <i className="s">your way?</i></h2>
+            <p>Every piece here is ready to ship. If you love a design but want a different fit, fabric or colour, message our team and we will make it for you.</p>
+            <a className="wabtn" href={waBespoke} target="_blank" rel="noopener">
+              Talk to our team on WhatsApp
+            </a>
+          </div>
+          <ul>
+            <li><b>Pick a piece</b><span>Tap "Customise" on any product and the message is pre-filled for you.</span></li>
+            <li><b>Chat with management</b><span>Share your measurements, fabric and timeline directly.</span></li>
+            <li><b>Approve and wait</b><span>We confirm price and date before we cut.</span></li>
+          </ul>
+        </div>
+      </section>
+
       {/* Collection tabs */}
       {configTabs.length > 0 && (
         <section id="new">
@@ -318,24 +336,6 @@ export default function HaldenHomeView({ config, products }: { config: any; prod
       )}
 
       {sliderSlot("after-tabs")}
-
-      {/* Bespoke */}
-      <section id="bespoke" style={{ padding: 0 }}>
-        <div className="bespoke">
-          <div>
-            <h2>Want it made <i className="s">your way?</i></h2>
-            <p>Every piece here is ready to ship. If you love a design but want a different fit, fabric or colour, message our team and we will make it for you.</p>
-            <a className="wabtn" href={waBespoke} target="_blank" rel="noopener">
-              Talk to our team on WhatsApp
-            </a>
-          </div>
-          <ul>
-            <li><b>Pick a piece</b><span>Tap "Customise" on any product and the message is pre-filled for you.</span></li>
-            <li><b>Chat with management</b><span>Share your measurements, fabric and timeline directly.</span></li>
-            <li><b>Approve and wait</b><span>We confirm price and date before we cut.</span></li>
-          </ul>
-        </div>
-      </section>
 
       {sliderSlot("after-bespoke")}
 

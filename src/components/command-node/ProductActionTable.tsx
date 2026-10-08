@@ -107,18 +107,17 @@ export default function ProductActionTable({ products, categories }: { products:
                   </td>
                   <td className="p-3">
                      <div className="flex flex-col">
-                        <span className="text-[12px] font-display font-semibold text-gray-900">#{prod.sku || `KMI662266`}</span>
-                        <span className="text-[11px] font-display text-gray-500 mt-0.5">Jan 01, 2024</span>
+                        <span className="text-[12px] font-display font-semibold text-gray-900">#{prod.sku || prod.id.slice(-8).toUpperCase()}</span>
+                        <span className="text-[11px] font-display text-gray-500 mt-0.5">{prod._creationTime ? new Date(prod._creationTime).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }) : 'Unknown Date'}</span>
                      </div>
                   </td>
                   <td className="p-3">
                      <div className="flex flex-col">
                         <span className="text-[12px] font-display font-semibold text-gray-900">{prod.price}</span>
-                        <span className="text-[11px] font-display text-gray-500 mt-0.5">Sell Price <span className="font-medium">$10,600.00</span></span>
                      </div>
                   </td>
                   <td className="p-3 text-[13px] font-display font-medium text-gray-700">
-                     {prod.total_stock?.toLocaleString() || "120,120"}
+                     {prod.total_stock !== undefined && prod.total_stock !== null ? prod.total_stock.toLocaleString() : "0"}
                   </td>
                   <td className="p-3">
                      <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold tracking-wide ${statusPill}`}>

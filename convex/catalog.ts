@@ -23,14 +23,22 @@ export const getAllProducts = query({
          (p.category && p.category.toLowerCase().includes(qs)) || 
          (p.tags && JSON.stringify(p.tags).toLowerCase().includes(qs))
       );
-    } else if (args.category) {
-      products = products.filter(p => p.category === args.category);
-    } else if (args.derivedView === 'western') {
-      const wt = ['Suits', 'Blazers', 'Shirts', 'Pants', 'Tuxedos'];
-      products = products.filter(p => p.category && wt.includes(p.category));
-    } else if (args.derivedView === 'ethnic') {
-      const et = ['Sherwani', 'Jodhpuri', 'Kurta Paizama', 'Sherwanis', 'Bandhgala'];
-      products = products.filter(p => p.category && et.includes(p.category));
+    } else {
+       const allCategories = await ctx.db.query("categories").collect();
+       
+       if (args.category) {
+         // Direct lookup by slug
+         const catObj = allCategories.find(c => c.slug === args.category);
+         const targetName = catObj ? catObj.name : args.category;
+         products = products.filter(p => p.category?.toLowerCase() === targetName.toLowerCase());
+       } else if (args.derivedView) {
+         // Resolve all children of this parent view
+         const parentObj = allCategories.find(c => c.slug === args.derivedView);
+         if (parentObj) {
+            const childNames = allCategories.filter(c => c.parent_id === parentObj._id).map(c => c.name.toLowerCase());
+            products = products.filter(p => p.category && childNames.includes(p.category.toLowerCase()));
+         }
+       }
     }
 
     // 3. Replicate deterministic DESC sorting algorithm via Convex _creationTime
@@ -78,5 +86,13 @@ export const getSuggestions = query({
       .take(4);
     
     return suggestions.map(p => ({ ...p, id: p._id }));
+  }
+});
+
+export const getCategories = query({
+  args: {},
+  handler: async (ctx) => {
+    const categories = await ctx.db.query("categories").collect();
+    return categories.map(c => ({ ...c, id: c._id }));
   }
 });

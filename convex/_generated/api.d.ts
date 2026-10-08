@@ -15,6 +15,7 @@ import type * as catalog from "../catalog.js";
 import type * as files from "../files.js";
 import type * as migration from "../migration.js";
 import type * as payments from "../payments.js";
+import type * as seed from "../seed.js";
 import type * as user from "../user.js";
 
 import type {
@@ -31,6 +32,7 @@ declare const fullApi: ApiFromModules<{
   files: typeof files;
   migration: typeof migration;
   payments: typeof payments;
+  seed: typeof seed;
   user: typeof user;
 }>;
 

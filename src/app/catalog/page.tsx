@@ -9,10 +9,25 @@ const client = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
 export default async function CatalogPage({ searchParams }: { searchParams: Promise<{ category?: string, q?: string, view?: string }> }) {
   const { category, q, view } = await searchParams;
   
+  let activeCategoryObj: any = null;
+  let activeParentObj: any = null;
+  let allCategories: any[] = [];
+  
+  try {
+     allCategories = await client.query(api.catalog.getCategories);
+  } catch(e) {
+     console.error("Categories lookup failed");
+  }
+
   let derivedView = view;
   if (!derivedView && category) {
-      if (['Suits', 'Blazers', 'Shirts', 'Pants', 'Tuxedos'].includes(category)) derivedView = 'western';
-      if (['Sherwani', 'Jodhpuri', 'Kurta Paizama', 'Sherwanis', 'Bandhgala'].includes(category)) derivedView = 'ethnic';
+      activeCategoryObj = allCategories.find((c: any) => c.slug === category);
+      if (activeCategoryObj && activeCategoryObj.parent_id) {
+         activeParentObj = allCategories.find((c: any) => c.id === activeCategoryObj.parent_id);
+         if (activeParentObj) derivedView = activeParentObj.slug;
+      }
+  } else if (derivedView) {
+      activeParentObj = allCategories.find((c: any) => c.slug === derivedView);
   }
 
   let products: any[] = [];
@@ -27,9 +42,13 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
      products = [];
   }
 
-  let activeSubcategories: string[] = [];
-  if (derivedView === 'western') activeSubcategories = ['Suits', 'Blazers', 'Shirts', 'Pants'];
-  if (derivedView === 'ethnic') activeSubcategories = ['Sherwani', 'Jodhpuri', 'Kurta Paizama'];
+  let activeSubcategories: {slug: string, name: string}[] = [];
+  if (activeParentObj) {
+     activeSubcategories = allCategories
+        .filter((c: any) => c.parent_id === activeParentObj.id)
+        .sort((a,b) => a.sort_order - b.sort_order)
+        .map((c: any) => ({ slug: c.slug, name: c.name }));
+  }
 
   return (
     <main key={category || 'all'} className="page-transition-wrapper mobile-edge-to-edge-plp" style={{ paddingTop: '80px', paddingBottom: '128px', minHeight: '100vh', background: 'var(--color-canvas)' }}>
@@ -45,10 +64,10 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
         </div>
         
         <h1 style={{ fontSize: '28px', letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '24px', fontWeight: 300, color: 'var(--color-dark)' }}>
-          {q ? `SEARCH RESULTS: ${q}` : derivedView ? derivedView : category || 'COLLECTION'}
+          {q ? `SEARCH RESULTS: ${q}` : (activeParentObj ? activeParentObj.name : category || 'COLLECTION')}
         </h1>
         <p className="text-secondary" style={{ fontSize: '13px', maxWidth: '500px', margin: '0 auto', lineHeight: '1.8', marginBottom: '40px' }}>
-           {q ? `Viewing products tagged or matching "${q}".` : `Discover designer ${derivedView || category ? String(derivedView || category).toLowerCase() : "collections"} by Shivan Man for luxury events, weddings, and receptions.`}
+           {q ? `Viewing products tagged or matching "${q}".` : `Discover designer ${activeParentObj ? String(activeParentObj.name).toLowerCase() : (category || "collections")} by Shivan Man for luxury events, weddings, and receptions.`}
         </p>
 
         {/* Dynamic View Filtering Tabs */}
@@ -62,19 +81,19 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
                   borderBottom: !category ? '1px solid var(--color-dark)' : '1px solid transparent',
                   paddingBottom: '4px', textDecoration: 'none'
                }}>
-               All {derivedView}
+               All {activeParentObj?.name || derivedView}
              </Link>
              {activeSubcategories.map(cat => (
                <Link 
-                 key={cat}
-                 href={`/catalog?category=${cat}`}
+                 key={cat.slug}
+                 href={`/catalog?category=${cat.slug}`}
                  style={{ 
                     fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase',
-                    color: category === cat ? 'var(--color-dark)' : 'var(--color-text-secondary)',
-                    borderBottom: category === cat ? '1px solid var(--color-dark)' : '1px solid transparent',
+                    color: category === cat.slug ? 'var(--color-dark)' : 'var(--color-text-secondary)',
+                    borderBottom: category === cat.slug ? '1px solid var(--color-dark)' : '1px solid transparent',
                     paddingBottom: '4px', textDecoration: 'none'
                  }}>
-                 {cat}
+                 {cat.name}
                </Link>
              ))}
            </div>

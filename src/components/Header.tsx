@@ -7,6 +7,8 @@ import { usePathname } from 'next/navigation';
 import { useCart } from '@/context/CartContext';
 import { useSession, signOut } from 'next-auth/react';
 import Image from 'next/image';
+import { useQuery } from "convex/react";
+import { api } from "../../convex/_generated/api";
 
 export default function Header() {
   const pathname = usePathname();
@@ -21,6 +23,10 @@ export default function Header() {
   const [searchPlaceholder, setSearchPlaceholder] = useState("Search...");
   const [isFadingOut, setIsFadingOut] = useState(false);
   const [searchValue, setSearchValue] = useState("");
+  
+  // Real-Time Collections
+  const allCategories = useQuery(api.catalog.getCategories) || [];
+  const rootCategories = allCategories.filter(c => !c.parent_id).sort((a,b) => a.sort_order - b.sort_order);
 
   // Megamenu Engine State
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -127,12 +133,11 @@ export default function Header() {
           
           {/* Desktop Links */}
           <nav className="nav-links hide-on-mobile" style={{ display: 'flex', gap: '32px', height: '100%' }}>
-            <div onMouseEnter={() => handleMouseEnter('western')} style={{ display: 'flex', alignItems: 'center', cursor: 'pointer' }}>
-               <Link href="/catalog?view=western" style={linkStyle}>WESTERN</Link>
-            </div>
-            <div onMouseEnter={() => handleMouseEnter('ethnic')} style={{ display: 'flex', alignItems: 'center', cursor: 'pointer' }}>
-               <Link href="/catalog?view=ethnic" style={linkStyle}>ETHNIC</Link>
-            </div>
+            {rootCategories.map(root => (
+               <div key={root.id} onMouseEnter={() => handleMouseEnter(root.slug)} style={{ display: 'flex', alignItems: 'center', cursor: 'pointer' }}>
+                  <Link href={`/catalog?view=${root.slug}`} style={linkStyle}>{root.name.toUpperCase()}</Link>
+               </div>
+            ))}
             <div onMouseEnter={() => handleMouseEnter('discover')} style={{ display: 'flex', alignItems: 'center', cursor: 'pointer' }}>
                <Link href="/catalog" style={linkStyle}>DISCOVER</Link>
             </div>
@@ -284,27 +289,16 @@ export default function Header() {
             {/* Left Nav Map */}
             <div style={{ flex: '0 0 250px', display: 'flex', gap: '100px' }}>
                {/* Column 1 */}
-               <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+               <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '20px' }}>
                   <h4 style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 600, color: 'var(--color-text-secondary)', marginBottom: '8px' }}>
-                     {activeDropdown === 'western' && 'Western Wear'}
-                     {activeDropdown === 'ethnic' && 'Ethnic Wear'}
-                     {activeDropdown === 'discover' && 'Explore'}
+                     {rootCategories.find(c => c.slug === activeDropdown)?.name || (activeDropdown === 'discover' ? 'Explore' : '')}
                   </h4>
                   
-                  {activeDropdown === 'western' && (
+                  {activeDropdown !== 'discover' && rootCategories.find(c => c.slug === activeDropdown) && (
                      <>
-                        <Link href="/catalog?category=Suits" onClick={() => setActiveDropdown(null)} style={{ fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>Suits</Link>
-                        <Link href="/catalog?category=Blazers" onClick={() => setActiveDropdown(null)} style={{ fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>Blazers</Link>
-                        <Link href="/catalog?category=Shirts" onClick={() => setActiveDropdown(null)} style={{ fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>Shirts</Link>
-                        <Link href="/catalog?category=Pants" onClick={() => setActiveDropdown(null)} style={{ fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>Pants</Link>
-                     </>
-                  )}
-
-                  {activeDropdown === 'ethnic' && (
-                     <>
-                        <Link href="/catalog?category=Sherwani" onClick={() => setActiveDropdown(null)} style={{ fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>Sherwanis</Link>
-                        <Link href="/catalog?category=Jodhpuri" onClick={() => setActiveDropdown(null)} style={{ fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>Jodhpuris</Link>
-                        <Link href="/catalog?category=Kurta Paizama" onClick={() => setActiveDropdown(null)} style={{ fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>Kurta Paizamas</Link>
+                        {allCategories.filter(child => child.parent_id === rootCategories.find(c => c.slug === activeDropdown)?.id).sort((a,b) => a.sort_order - b.sort_order).map(child => (
+                           <Link key={child.id} href={`/catalog?category=${child.slug}`} onClick={() => setActiveDropdown(null)} style={{ fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>{child.name}</Link>
+                        ))}
                      </>
                   )}
 
@@ -375,14 +369,12 @@ export default function Header() {
             
             {/* Primary Navigation */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
-              <Link href="/catalog?view=western" onClick={() => setIsMobileMenuOpen(false)} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '13px', color: 'var(--color-canvas)', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 500 }}>
-                WESTERN
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M9 18l6-6-6-6"/></svg>
-              </Link>
-              <Link href="/catalog?view=ethnic" onClick={() => setIsMobileMenuOpen(false)} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '13px', color: 'var(--color-canvas)', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 500 }}>
-                ETHNIC
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M9 18l6-6-6-6"/></svg>
-              </Link>
+              {rootCategories.map(root => (
+                 <Link key={root.id} href={`/catalog?view=${root.slug}`} onClick={() => setIsMobileMenuOpen(false)} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '13px', color: 'var(--color-canvas)', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 500 }}>
+                   {root.name.toUpperCase()}
+                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M9 18l6-6-6-6"/></svg>
+                 </Link>
+              ))}
               <Link href="/catalog" onClick={() => setIsMobileMenuOpen(false)} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '13px', color: 'var(--color-canvas)', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 500 }}>
                 DISCOVER
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M9 18l6-6-6-6"/></svg>

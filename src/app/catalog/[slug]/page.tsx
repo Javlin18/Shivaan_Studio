@@ -84,7 +84,7 @@ export default async function ProductDetailPage({ params, searchParams }: { para
         </div>
 
         {/* Title & Price (Override price dynamically if color matrix defines it) */}
-        <div style={{ paddingBottom: '32px', marginBottom: '16px' }}>
+        <div style={{ marginBottom: '24px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <h1 className="text-lg" style={{ fontSize: '18px', marginBottom: '8px', textTransform: 'capitalize', letterSpacing: '0.05em' }}>{product.title}</h1>
           </div>

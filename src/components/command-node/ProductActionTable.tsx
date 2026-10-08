@@ -4,51 +4,55 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
+import { useMutation } from "convex/react";
+import { api } from "../../../convex/_generated/api";
 
 export default function ProductActionTable({ products, categories }: { products: any[], categories: any[] }) {
   const router = useRouter();
-  const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [activeTab, setActiveTab] = useState('All');
+  
+  const destroyProduct = useMutation(api.admin.destroyProductAdmin);
+  const archiveProduct = useMutation(api.admin.archiveProductAdmin);
 
   const handleSelectAll = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.checked) setSelectedIds(new Set(products.map(p => p.id)));
     else setSelectedIds(new Set());
   };
 
-  const handleSelect = (id: number) => {
+  const handleSelect = (id: string) => {
     const next = new Set(selectedIds);
     if (next.has(id)) next.delete(id);
     else next.add(id);
     setSelectedIds(next);
   };
 
-  const executeBulkAction = async (action: 'hide' | 'delete', customSelected?: Set<number>) => {
+  const executeBulkAction = async (action: 'hide' | 'delete', customSelected?: Set<string>) => {
     const targets = customSelected || selectedIds;
     if (targets.size === 0) return;
     
     const toastId = toast.loading("Executing terminal sequence...");
     try {
-        const endpoint = action === 'delete' ? '/api/command-node/products/delete' : '/api/command-node/products/archive';
-        const payload: any = { ids: Array.from(targets) };
-        if (action === 'hide') payload.archive_state = true;
-        
-        const res = await fetch(endpoint, {
-           method: 'POST',
-           headers: { 'Content-Type': 'application/json' },
-           body: JSON.stringify(payload)
-        });
-        
-        if (!res.ok) throw new Error("Backend synchronization aborted.");
+        const idArray = Array.from(targets);
+        if (action === 'delete') {
+            for (const id of idArray) {
+               await destroyProduct({ id });
+            }
+        } else {
+            for (const id of idArray) {
+               await archiveProduct({ id, is_archived: true });
+            }
+        }
         
         toast.success("Sector clear. Resources expunged.", { id: toastId });
         if (!customSelected) setSelectedIds(new Set());
         router.refresh();
-    } catch (e) {
-        toast.error("System architecture anomaly.", { id: toastId });
+    } catch (e: any) {
+        toast.error(e.message || "System architecture anomaly.", { id: toastId });
     }
   };
 
-  const executeDelete = (id: number) => {
+  const executeDelete = (id: string) => {
      if (confirm("WARNING: Irreversible data deletion. Proceed?")) {
         executeBulkAction('delete', new Set([id]));
      }

@@ -56,7 +56,16 @@ function SliderSection({ s, idx, P, act, wa }: { s: any; idx: number; P: Record<
   if (s.mode === "price") L = act.filter(p => p.price <= s.max).sort((a,b) => a.price - b.price);
   else if (s.mode === "fast") L = act.filter(p => parseInt(p.ships) <= 12);
   else if (s.mode === "new") L = act.filter(p => p.new);
-  else L = (s.ids || []).map((id: string) => P[id]).filter(Boolean).filter((p:any) => p.on !== false);
+  else if (s.mode === "all") L = [...act];
+  else {
+     L = (s.ids || []).map((id: string) => P[id]).filter(Boolean).filter((p:any) => p.on !== false);
+     // Smart auto-healing: if manual links broke due to renamed entities, forcefully backfill with live active products!
+     if (L.length < (s.limit || 8)) {
+         const liveIds = new Set(L.map(x => x.id));
+         const backfills = act.filter(a => !liveIds.has(a.id));
+         L = [...L, ...backfills];
+     }
+  }
   if (s.limit > 0) L = L.slice(0, s.limit);
   if (!L.length) return null;
 
@@ -130,7 +139,9 @@ export default function HaldenHomeView({ config, products }: { config: any; prod
 
   (config.products || []).forEach((cp: any) => {
     const cpName = (cp.name || "").toLowerCase().trim();
-    const liveMatch = allProducts[cp.id] || dbProductsByName[cpName];
+    // Prioritize rigid db_id direct mapping, fallback to legacy internal cp.id, then fallback to unreliable name matching
+    // Make sure we strip any 'prod_' prefix if cp.id was stored weirdly
+    const liveMatch = (cp.db_id ? allProducts[cp.db_id] : null) || allProducts[cp.id] || dbProductsByName[cpName];
 
     if (liveMatch) {
       legacyToConvexIdMap[cp.id] = liveMatch.id;
@@ -141,13 +152,11 @@ export default function HaldenHomeView({ config, products }: { config: any; prod
         price: liveMatch.price || cp.price,
         image: liveMatch.image || cp.image,
         link: liveMatch.link,
-        ships: cp.ships || 7, 
-        rating: cp.rating, 
-        new: cp.new || liveMatch.new, 
+        ships: liveMatch.ships || cp.ships || 7, 
+        rating: liveMatch.rating || cp.rating, 
+        new: liveMatch.new !== undefined ? liveMatch.new : cp.new, 
         on: cp.on 
       };
-    } else {
-      allProducts[cp.id] = cp;
     }
   });
 

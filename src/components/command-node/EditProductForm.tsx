@@ -391,17 +391,21 @@ export default function EditProductForm({ product, baseVariants, categories, bas
                     }} className="absolute top-4 right-4 text-[9px] uppercase tracking-widest text-red-500 hover:underline">Remove Color</button>
                     
                     <div className="flex gap-4">
-                       <div className="flex-1 space-y-2">
-                          <label className="text-[9px] uppercase tracking-widest text-ink/40 font-mono">Color Name</label>
-                          <input type="text" value={colorBlock.name} onChange={e => { const nc = [...colors]; nc[colIndex].name = e.target.value; setColors(nc); }} className="w-full bg-transparent border-b border-line text-xs font-display uppercase tracking-widest px-0 py-2 focus:border-ink outline-none" placeholder="E.G. MIDNIGHT BLUE" />
-                       </div>
-                       <div className="w-32 space-y-2">
-                          <label className="text-[9px] uppercase tracking-widest text-ink/40 font-mono">Hex Code</label>
-                          <div className="flex items-center gap-2">
-                             <input type="color" value={colorBlock.hex} onChange={e => { const nc = [...colors]; nc[colIndex].hex = e.target.value; setColors(nc); }} className="w-8 h-8 cursor-pointer bg-transparent border-0 p-0" />
-                             <input type="text" value={colorBlock.hex} onChange={e => { const nc = [...colors]; nc[colIndex].hex = e.target.value; setColors(nc); }} className="w-full bg-transparent border-b border-line text-xs font-mono px-0 py-2 focus:border-ink outline-none" />
-                          </div>
-                       </div>
+                        <div className="flex-1 space-y-2">
+                           <label className="text-[9px] uppercase tracking-widest text-ink/40 font-mono">Color Name</label>
+                           <input type="text" value={colorBlock.name} onChange={e => { const nc = [...colors]; nc[colIndex].name = e.target.value; setColors(nc); }} className="w-full bg-transparent border-b border-line text-xs font-display uppercase tracking-widest px-0 py-2 focus:border-ink outline-none" placeholder="E.G. MIDNIGHT BLUE" />
+                        </div>
+                        <div className="flex-1 space-y-2">
+                           <label className="text-[9px] uppercase tracking-widest text-[#B38D4F] font-mono">Target Route (Slug)</label>
+                           <input type="text" value={colorBlock.linkedProductSlug || ''} onChange={e => { const nc = [...colors]; nc[colIndex].linkedProductSlug = e.target.value.toLowerCase(); setColors(nc); }} className="w-full bg-transparent border-b border-line text-xs font-mono lowercase tracking-widest px-0 py-2 focus:border-[#B38D4F] outline-none" placeholder="e.g. yellow-kurta" />
+                        </div>
+                        <div className="w-32 space-y-2">
+                           <label className="text-[9px] uppercase tracking-widest text-ink/40 font-mono">Hex Code</label>
+                           <div className="flex items-center gap-2">
+                              <input type="color" value={colorBlock.hex} onChange={e => { const nc = [...colors]; nc[colIndex].hex = e.target.value; setColors(nc); }} className="w-8 h-8 cursor-pointer bg-transparent border-0 p-0" />
+                              <input type="text" value={colorBlock.hex} onChange={e => { const nc = [...colors]; nc[colIndex].hex = e.target.value; setColors(nc); }} className="w-full bg-transparent border-b border-line text-xs font-mono px-0 py-2 focus:border-ink outline-none" />
+                           </div>
+                        </div>
                     </div>
 
                     <div className="flex gap-4">

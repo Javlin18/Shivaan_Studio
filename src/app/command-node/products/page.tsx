@@ -4,6 +4,9 @@ import { api } from "../../../../convex/_generated/api";
 import Link from 'next/link';
 import ProductActionTable from '@/components/command-node/ProductActionTable';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 const client = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
 
 export default async function ProductsModule() {

@@ -17,8 +17,45 @@ export default function ProductInteraction({ product, activeColor, colors = [] }
 
   return (
     <>
+      {/* Colors Section - Placed Above Sizes */}
+      {colors && colors.length > 0 && (
+         <div style={{ marginBottom: '32px' }}>
+             <span style={{ fontSize: '12px', letterSpacing: '0.05em', display: 'block', marginBottom: '12px', textTransform: 'uppercase' }}>COLOUR VARIATIONS</span>
+              <div style={{ display: 'flex', gap: '12px' }}>
+                {colors.map((c: any, i: number) => {
+                   const isSelected = activeColor ? activeColor.name === c.name : i === 0;
+                   return (
+                      <button 
+                        key={i}
+                        onClick={() => {
+                           if (c.linkedProductSlug) {
+                              router.push(`/catalog/${c.linkedProductSlug}`);
+                           } else {
+                              router.push(`${pathname}?color=${encodeURIComponent(c.name)}`, { scroll: false });
+                           }
+                        }}
+                        style={{ 
+                           width: '24px', 
+                           height: '24px', 
+                           borderRadius: '50%', 
+                           backgroundColor: c.hex,
+                           border: isSelected ? '1px solid var(--color-ink)' : '1px solid transparent',
+                           boxShadow: isSelected ? '0 0 0 2px var(--color-canvas)' : 'none',
+                           outline: isSelected ? '1px solid var(--color-ink)' : 'none',
+                           transition: 'all 0.2s',
+                           padding: 0,
+                           cursor: 'pointer'
+                        }} 
+                        title={c.name}
+                      />
+                   );
+                })}
+             </div>
+         </div>
+      )}
+
       {/* Sizes Section - Gaurav Gupta Style */}
-      <div style={{ marginTop: '32px' }}>
+      <div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
           <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap', alignItems: 'center' }}>
             {['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', 'CUSTOM'].map(size => (
@@ -41,43 +78,13 @@ export default function ProductInteraction({ product, activeColor, colors = [] }
           </div>
           <button onClick={() => setIsSizeGuideOpen(true)} className="text-secondary" style={{ fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', borderBottom: '1px solid var(--color-text-secondary)', paddingBottom: '2px', whiteSpace: 'nowrap', marginLeft: '16px' }}>SIZE GUIDE</button>
         </div>
-        
-        {colors && colors.length > 0 && (
-           <div style={{ marginTop: '24px', marginBottom: '32px' }}>
-               <span style={{ fontSize: '12px', letterSpacing: '0.05em', display: 'block', marginBottom: '12px', textTransform: 'uppercase' }}>COLOR - {activeColor ? activeColor.name : colors[0].name}</span>
-               <div style={{ display: 'flex', gap: '12px' }}>
-                  {colors.map((c: any, i: number) => {
-                     const isSelected = activeColor ? activeColor.name === c.name : i === 0;
-                     return (
-                        <button 
-                          key={i}
-                          onClick={() => router.push(`${pathname}?color=${encodeURIComponent(c.name)}`, { scroll: false })}
-                          style={{ 
-                             width: '24px', 
-                             height: '24px', 
-                             borderRadius: '50%', 
-                             backgroundColor: c.hex,
-                             border: isSelected ? '1px solid var(--color-ink)' : '1px solid transparent',
-                             boxShadow: isSelected ? '0 0 0 2px var(--color-canvas)' : 'none',
-                             outline: isSelected ? '1px solid var(--color-ink)' : 'none',
-                             transition: 'all 0.2s',
-                             padding: 0,
-                             cursor: 'pointer'
-                          }} 
-                          title={c.name}
-                        />
-                     );
-                  })}
-               </div>
-           </div>
-        )}
 
         {/* Dynamic Description Placed Structurally Below Color Block */}
         <div style={{ marginBottom: '40px' }}>
           <p className="text-secondary" style={{ lineHeight: '1.6', fontSize: '13px' }}>
             {product.description || "Antique gold net lehenga adorned with floral embroidery in layered gold tones, enriched with pearls and mixed stones. Finished with a richly embellished blouse and a scalloped veil."}
           </p>
-          <p className="text-secondary" style={{ marginTop: '12px', fontSize: '13px' }}>Model Height: 5'8"</p>
+          <p className="text-secondary" style={{ marginTop: '12px', fontSize: '13px' }}>Model Height: 6'3"</p>
         </div>
       </div>
 

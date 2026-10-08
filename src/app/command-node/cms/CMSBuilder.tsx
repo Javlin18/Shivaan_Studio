@@ -107,7 +107,7 @@ const SECS: Record<string, any> = {
                n: () => ({ name:"New occasion", link:"#", image:"", on:true }),
                lab: (i:any) => i.name },
   products:  { t: "Products",          hint: "Your catalogue. Add products here, then place them in a collection tab.",
-               f: [["name","Name","text","w"],["price","Price (₹)","number"],["ships","Ships in (days, e.g. 10-12)","text"],["rating","Rating label (e.g. 4.5 ★ | 2)","text"],["link","Product link","text"],["image","Image URL","image","w"],["new","Show NEW badge","check"]],
+               f: [["db_id", "Link to Live Database Product", "db_product", "w"], ["name","Name (Overrides DB)","text","w"],["price","Price (₹)","number"],["ships","Ships in (days)","text"],["rating","Rating label","text"],["link","Product link","text"],["image","Image URL","image","w"],["new","Show NEW badge","check"]],
                n: () => ({ id:"p"+Date.now(), name:"New product", price:0, ships:"10-12", rating:"", image:"", link:"#", new:true, on:true }),
                lab: (i:any) => i.name + " · ₹" + Number(i.price).toLocaleString("en-IN") },
   reviews:   { t: "Customer reviews",  hint: "",
@@ -170,7 +170,7 @@ function mv(arr: any[], i: number, d: number) {
 }
 
 /* ── Field renderer ── */
-function Field({ path, spec, val, onChange }: { path: string; spec: any[]; val: any; onChange: (p: string, v: any) => void }) {
+function Field({ path, spec, val, onChange, allDbProducts = [] }: { path: string; spec: any[]; val: any; onChange: (p: string, v: any) => void; allDbProducts?: any[] }) {
   const [k, label, type, w, options, rr] = spec;
   const fullPath = `${path}.${k}`;
   const isWide = w === "w";
@@ -200,6 +200,16 @@ function Field({ path, spec, val, onChange }: { path: string; spec: any[]; val: 
       <span style={{ fontSize: '11px', color: 'var(--color-ink)', opacity: 0.6, marginBottom: 8, display: 'block', textTransform: 'uppercase', letterSpacing: '0.1em' }}>{label}</span>
       <ImageUploader value={val ?? ""} onChange={(url) => onChange(fullPath, url)} />
     </div>
+  );
+  if (type === "db_product") return (
+    <label className={`f${isWide ? " w" : ""}`}>{label}
+      <select value={val ?? ""} onChange={e => { onChange(fullPath, e.target.value); }}>
+        <option value="">(None - Manual Entry)</option>
+        {allDbProducts.map((p: any) => (
+          <option key={p._id || p.id} value={p._id || p.id}>{p.title || p.name}</option>
+        ))}
+      </select>
+    </label>
   );
   return (
     <label className={`f${isWide ? " w" : ""}`}>{label}
@@ -428,7 +438,7 @@ export default function CMSBuilder({ initialConfig, allProducts = [] }: { initia
               )}
               {D.f.map((spec: any[]) => (
                 <Field key={spec[0]} path={`${secKey}.${i}`} spec={spec}
-                  val={it[spec[0]]} onChange={handleChange} />
+                  val={it[spec[0]]} onChange={handleChange} allDbProducts={allProducts} />
               ))}
             </div>
           </div>

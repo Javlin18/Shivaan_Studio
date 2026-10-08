@@ -578,3 +578,32 @@ export const createReferralCodeAdmin = mutation({
      return { success: true };
   }
 });
+
+export const destroyProductAdmin = mutation({
+  args: { id: v.string() },
+  handler: async (ctx, args) => {
+     const pId = ctx.db.normalizeId("products", args.id);
+     if (!pId) return { success: false, error: "Invalid ID Structure" };
+     
+     // Wipe dependent variants
+     const vs = await ctx.db.query("product_variants").withIndex("by_product", q => q.eq("product_id", pId as any)).collect();
+     for (const v of vs) await ctx.db.delete(v._id);
+     
+     const medias = await ctx.db.query("product_media").withIndex("by_product", q => q.eq("product_id", pId as any)).collect();
+     for (const m of medias) await ctx.db.delete(m._id);
+     
+     // Wipe root product
+     await ctx.db.delete(pId);
+     return { success: true };
+  }
+});
+
+export const archiveProductAdmin = mutation({
+  args: { id: v.string(), is_archived: v.boolean() },
+  handler: async (ctx, args) => {
+     const pId = ctx.db.normalizeId("products", args.id);
+     if (!pId) return { success: false, error: "Invalid ID Structure" };
+     await ctx.db.patch(pId, { is_archived: args.is_archived });
+     return { success: true };
+  }
+});

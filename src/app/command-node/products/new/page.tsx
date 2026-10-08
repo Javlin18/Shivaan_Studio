@@ -370,6 +370,10 @@ export default function NewProductModule() {
                            <label className="text-[9px] uppercase tracking-widest text-ink/40 font-mono">Color Name</label>
                            <input type="text" value={colorBlock.name} onChange={e => { const nc = [...colors]; nc[colIndex].name = e.target.value; setColors(nc); }} className="w-full bg-transparent border-b border-line text-xs font-display uppercase tracking-widest px-0 py-2 focus:border-ink outline-none" placeholder="E.G. MIDNIGHT BLUE" />
                         </div>
+                        <div className="flex-1 space-y-2">
+                           <label className="text-[9px] uppercase tracking-widest text-[#B38D4F] font-mono">Target Route (Slug)</label>
+                           <input type="text" value={colorBlock.linkedProductSlug || ''} onChange={e => { const nc = [...colors]; nc[colIndex].linkedProductSlug = e.target.value.toLowerCase(); setColors(nc); }} className="w-full bg-transparent border-b border-line text-xs font-mono lowercase tracking-widest px-0 py-2 focus:border-[#B38D4F] outline-none" placeholder="e.g. yellow-kurta" />
+                        </div>
                         <div className="w-32 space-y-2">
                            <label className="text-[9px] uppercase tracking-widest text-ink/40 font-mono">Hex Code</label>
                            <div className="flex items-center gap-2">

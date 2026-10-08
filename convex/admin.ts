@@ -141,7 +141,7 @@ export const getOrdersAdmin = query({
         }
 
         return {
-           id: o._id,
+           id: o.display_id || o._id,
            total_amount: o.total_amount,
            status: o.status,
            created_at: new Date(o._creationTime).toISOString(),
@@ -156,9 +156,20 @@ export const getOrdersAdmin = query({
 
 // 6. Deep Order Ledger extraction Node mappings
 export const getOrderDetailsAdmin = query({
-  args: { orderId: v.id("orders") },
+  args: { orderId: v.string() },
   handler: async (ctx, args) => {
-     const order = await ctx.db.get(args.orderId);
+     let order: any = null;
+     
+     // 1. Try fetching via native Convex Hash
+     try {
+        order = await ctx.db.get(args.orderId as Id<"orders">);
+     } catch(e) {}
+     
+     // 2. Fallback to SQL-style Display ID
+     if (!order) {
+        order = await ctx.db.query("orders").filter(q => q.eq(q.field("display_id"), args.orderId)).first();
+     }
+     
      if (!order) return null;
 
      let userTarget = null;
@@ -184,7 +195,7 @@ export const getOrderDetailsAdmin = query({
 
      return {
         ...order,
-        id: order._id,
+        id: order.display_id || order._id,
         time_iso: new Date(order._creationTime).toISOString(),
         userTarget,
         items
@@ -194,26 +205,66 @@ export const getOrderDetailsAdmin = query({
 
 // 7. Mutate Ledger status securely
 export const updateOrderStatus = mutation({
-  args: { orderId: v.id("orders"), status: v.string() },
+  args: { orderId: v.string(), status: v.string() },
   handler: async (ctx, args) => {
-     await ctx.db.patch(args.orderId, { status: args.status });
+     let targetId: any = null;
+     try { targetId = await ctx.db.get(args.orderId as Id<"orders">); } catch(e) {}
+     
+     if (!targetId) {
+         const o = await ctx.db.query("orders").filter(q => q.eq(q.field("display_id"), args.orderId)).first();
+         if (o) targetId = o;
+     }
+     
+     if (targetId) {
+         await ctx.db.patch(targetId._id, { status: args.status });
+     }
   }
 });
 
 // 8. Destruct Edge Node
 export const destroyOrderAdmin = mutation({
-  args: { orderId: v.id("orders") },
+  args: { orderId: v.string() },
   handler: async (ctx, args) => {
-     // A. Delete items
-     const items = await ctx.db.query("order_items")
-        .withIndex("by_order", q => q.eq("order_id", args.orderId))
-        .collect();
-     for (const item of items) {
-         await ctx.db.delete(item._id);
+     let targetId: any = null;
+     try { targetId = await ctx.db.get(args.orderId as Id<"orders">); } catch(e) {}
+     
+     if (!targetId) {
+         const o = await ctx.db.query("orders").filter(q => q.eq(q.field("display_id"), args.orderId)).first();
+         if (o) targetId = o;
+     }
+
+     if (targetId) {
+         // A. Delete items
+         const items = await ctx.db.query("order_items")
+            .withIndex("by_order", q => q.eq("order_id", targetId._id))
+            .collect();
+         for (const item of items) {
+             await ctx.db.delete(item._id);
+         }
+         // B. Delete ledger
+         await ctx.db.delete(targetId._id);
+     }
+  }
+});
+
+export const patchLegacyOrder = mutation({
+  args: {},
+  handler: async (ctx) => {
+     // Surgically fix hijacked order immediately
+     const badOrder = await ctx.db.get("jh79g37pgmxcam303xeynscv9d8ftbgg" as Id<"orders">);
+     if (badOrder) {
+         await ctx.db.patch(badOrder._id, { user_id: 'kush.busines.18@gmaill.com' });
      }
      
-     // B. Delete ledger
-     await ctx.db.delete(args.orderId);
+     // Retroactively bind display_ids
+     const orders = await ctx.db.query("orders").order("asc").collect();
+     let count = 1;
+     for (const o of orders) {
+        if (!o.display_id) {
+           await ctx.db.patch(o._id, { display_id: `ORD_${String(count).padStart(2, '0')}` });
+        }
+        count++;
+     }
   }
 });
 

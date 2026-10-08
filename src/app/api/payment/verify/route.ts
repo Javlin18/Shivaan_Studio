@@ -54,7 +54,7 @@ export async function POST(req: Request) {
                  <h1 style="text-align: center; text-transform: uppercase; letter-spacing: 2px;">Shivaan Couture</h1>
                  <h2 style="font-weight: 300; border-bottom: 1px solid #eee; padding-bottom: 20px;">Order Confirmation</h2>
                  <p>Dear ${orderMetadata.userTarget.name || 'Client'},</p>
-                 <p>Your order <strong>${internal_order_id}</strong> has been successfully processed and verified.</p>
+                 <p>Your order <strong>${orderMetadata.display_id || internal_order_id}</strong> has been successfully processed and verified.</p>
                  <table style="width: 100%; border-collapse: collapse; margin-top: 30px; margin-bottom: 30px;">
                     <tr style="border-bottom: 1px solid #ddd;">
                       <th style="padding: 10px; text-align: left; text-transform: uppercase; font-size: 11px;">Item</th>
@@ -82,7 +82,7 @@ export async function POST(req: Request) {
               body: JSON.stringify({
                 sender: { name: "Shivaan Couture", email: process.env.BREVO_SENDER_EMAIL || "concierge@shivan.in" },
                 to: [{ email: orderMetadata.userTarget.email }],
-                subject: `Order Confirmed: ${internal_order_id}`,
+                subject: `Order Confirmed: ${orderMetadata.display_id || internal_order_id}`,
                 htmlContent: emailLayout
               })
             });

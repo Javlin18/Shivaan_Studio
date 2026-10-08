@@ -17,6 +17,7 @@ export default defineSchema({
 
   orders: defineTable({
     user_id: v.string(), // Legacy NextAuth UUID compat
+    display_id: v.optional(v.string()), // Sequential user-friendly ID (e.g. ORD_01)
     total_amount: v.number(), // DECIMAL(10, 2)
     status: v.string(), // Default 'Pending Payment'
     razorpay_id: v.optional(v.string()),

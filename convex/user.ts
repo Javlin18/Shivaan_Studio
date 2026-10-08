@@ -33,8 +33,13 @@ export const getVault = query({
            };
        }));
 
-       // Maintain legacy field mappings
-       return { ...o, id: o._id, items }; 
+       // Maintain legacy field mappings and hook display_ids properly
+       return { 
+           ...o, 
+           id: o.display_id || o._id, 
+           created_at: o._creationTime,
+           items 
+       }; 
     }));
 
     // 3. Fetch Wishlists & join product metadata

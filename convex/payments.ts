@@ -46,8 +46,12 @@ export const createOrder = mutation({
     }
 
     // 2. Generate Order Node
+    const allHistoricalOrders = await ctx.db.query("orders").collect();
+    const sequentialId = `ORD_${String(allHistoricalOrders.length + 1).padStart(2, '0')}`;
+
     const orderId = await ctx.db.insert("orders", {
         user_id: args.email, // using explicit authenticated email matrix
+        display_id: sequentialId,
         total_amount: args.cartTotal,
         status: "Pending Payment",
         referral_code: verifiedReferral || undefined,

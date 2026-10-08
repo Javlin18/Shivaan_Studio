@@ -17,7 +17,21 @@ import ConvexClientProvider from "./ConvexClientProvider";
 import { ConvexHttpClient } from "convex/browser";
 import { api } from "../../convex/_generated/api";
 
+import { unstable_cache } from 'next/cache';
+
 const client = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
+
+const getCachedCategories = unstable_cache(
+  async () => {
+    try {
+      return await client.query(api.catalog.getCategories);
+    } catch (e) {
+      return [];
+    }
+  },
+  ['layout-categories-matrix'],
+  { revalidate: 60 }
+);
 
 export const metadata: Metadata = {
   title: "Shivaan Studio",
@@ -34,10 +48,7 @@ export default async function RootLayout({
   const headersList = await Promise.resolve(headers());
   const isAdminDomain = headersList.get("x-is-admin") === "true";
 
-  let serverCategories: any[] = [];
-  try {
-     serverCategories = await client.query(api.catalog.getCategories);
-  } catch(e) { console.error("Initial nav binding fault"); }
+  const serverCategories = await getCachedCategories();
 
   return (
     <html lang="en" className={`scroll-smooth ${isAdminDomain ? 'admin-system' : ''}`}>

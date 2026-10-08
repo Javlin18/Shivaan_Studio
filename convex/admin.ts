@@ -299,21 +299,39 @@ export const deleteCategoryAdmin = mutation({
 
 // 10. Dashboard Telemetry Graph Reader
 export const getDashboardMetricsAdmin = query({
-  args: {},
-  handler: async (ctx) => {
+  args: {
+    timeframe: v.optional(v.union(v.literal("today"), v.literal("7d"), v.literal("30d"), v.literal("this_month"), v.literal("all_time")))
+  },
+  handler: async (ctx, args) => {
      const orders = await ctx.db.query("orders").collect();
      
-     // 30 days filter math
-     const thirtyDaysAgo = Date.now() - (30 * 24 * 60 * 60 * 1000);
+     const now = new Date();
+     let startTime = 0;
+     
+     if (args.timeframe === "today") {
+       const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+       startTime = startOfToday.getTime();
+     } else if (args.timeframe === "7d") {
+       startTime = now.getTime() - (7 * 24 * 60 * 60 * 1000);
+     } else if (args.timeframe === "this_month") {
+       const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+       startTime = startOfMonth.getTime();
+     } else if (args.timeframe === "all_time") {
+       startTime = 0;
+     } else {
+       // Default 30d
+       startTime = now.getTime() - (30 * 24 * 60 * 60 * 1000);
+     }
 
      let totalRevenue = 0;
      let totalOrders = 0;
      let returnsPending = 0;
      
      for (const o of orders) {
-        if (o._creationTime >= thirtyDaysAgo) {
+        if (o._creationTime >= startTime) {
            totalOrders++;
-           if (o.status === "Paid" || o.status === "Delivered") {
+           // User Request: Count total money if the transaction ID is actively collected
+           if (o.razorpay_id || o.status === "Paid" || o.status === "Delivered") {
               totalRevenue += o.total_amount;
            }
         }

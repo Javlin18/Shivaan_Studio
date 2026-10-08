@@ -375,7 +375,7 @@ export const getProductDetailsAdmin = query({
      return {
         product: { ...product, id: product._id },
         variants: variants.map(v => ({ ...v, id: v._id })),
-        categories,
+        categories: categories.map(c => ({ ...c, id: c._id })),
         media: media.map(m => m.img_url)
      };
   }

@@ -31,3 +31,13 @@ export const categories = mutation({
     return "Collections Matrix Seeded.";
   }
 });
+
+export const wipeCategories = mutation({
+  handler: async (ctx) => {
+    const categories = await ctx.db.query("categories").collect();
+    for (const cat of categories) {
+       await ctx.db.delete(cat._id);
+    }
+    return "Collections Matrix Purged.";
+  }
+});

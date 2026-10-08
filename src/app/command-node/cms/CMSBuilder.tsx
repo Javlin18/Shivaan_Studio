@@ -8,8 +8,9 @@
  */
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { useMutation } from "convex/react";
+import { useQuery, useMutation } from "convex/react";
 import { api } from "../../../../convex/_generated/api";
+import ImageUploader from "../../../components/command-node/ImageUploader";
 
 /* ── types ── */
 type Cfg = Record<string, any>;
@@ -98,15 +99,15 @@ const DEFAULT: Cfg = {
 /* ── section schema matching halden-admin.html SECS ── */
 const SECS: Record<string, any> = {
   hero:      { t: "Hero slides",       hint: "Shown in a rotating slider at the top. Hidden slides stay saved.",
-               f: [["title","Heading (use Enter for a new line)","area","w"],["sub","Subtext","text"],["btn","Button text","text"],["link","Button link","text"],["image","Image URL","text"]],
+               f: [["title","Heading (use Enter for a new line)","area","w"],["sub","Subtext","text"],["btn","Button text","text"],["link","Button link","text"],["image","Image URL","image"]],
                n: () => ({ title:"New slide", sub:"", btn:"Shop now", link:"#", image:"", on:true }),
                lab: (i:any) => i.title.split("\n").join(" ") },
   occasions: { t: "Shop by occasion",  hint: "Tiles in the occasion carousel.",
-               f: [["name","Name","text"],["link","Link","text"],["image","Image URL","text","w"]],
+               f: [["name","Name","text"],["link","Link","text"],["image","Image URL","image","w"]],
                n: () => ({ name:"New occasion", link:"#", image:"", on:true }),
                lab: (i:any) => i.name },
   products:  { t: "Products",          hint: "Your catalogue. Add products here, then place them in a collection tab.",
-               f: [["name","Name","text","w"],["price","Price (₹)","number"],["ships","Ships in (days, e.g. 10-12)","text"],["rating","Rating label (e.g. 4.5 ★ | 2)","text"],["link","Product link","text"],["image","Image URL","text","w"],["new","Show NEW badge","check"]],
+               f: [["name","Name","text","w"],["price","Price (₹)","number"],["ships","Ships in (days, e.g. 10-12)","text"],["rating","Rating label (e.g. 4.5 ★ | 2)","text"],["link","Product link","text"],["image","Image URL","image","w"],["new","Show NEW badge","check"]],
                n: () => ({ id:"p"+Date.now(), name:"New product", price:0, ships:"10-12", rating:"", image:"", link:"#", new:true, on:true }),
                lab: (i:any) => i.name + " · ₹" + Number(i.price).toLocaleString("en-IN") },
   reviews:   { t: "Customer reviews",  hint: "",
@@ -114,7 +115,7 @@ const SECS: Record<string, any> = {
                n: () => ({ name:"Customer", stars:5, text:"", on:true }),
                lab: (i:any) => i.name + " · " + i.stars + "★" },
   instagram: { t: "Instagram grid",    hint: "Up to 6 posts show on the homepage.",
-               f: [["image","Image URL","text"],["link","Post link","text"]],
+               f: [["image","Image URL","image"],["link","Post link","text"]],
                n: () => ({ image:"", link:"#", on:true }),
                lab: (i:any) => i.link || "Post" },
   socials:   { t: "Social links",      hint: "",
@@ -125,7 +126,7 @@ const SECS: Record<string, any> = {
 
 const SINGLE: Record<string, any> = {
   banner:   { t: "Banner",   hint: "The full-width banner under the occasion carousel.",
-              f: [["title","Heading","text","w"],["sub","Subtext","text"],["btn","Button text","text"],["link","Button link","text"],["image","Image URL","text"],["on","Show banner","check"]] },
+              f: [["title","Heading","text","w"],["sub","Subtext","text"],["btn","Button text","text"],["link","Button link","text"],["image","Image URL","image"],["on","Show banner","check"]] },
   settings: { t: "Settings", hint: "Used for every WhatsApp button, including Customise this piece.",
               f: [["whatsapp","WhatsApp number with country code, no + (e.g. 919876543210)","text"],["handle","Instagram handle","text"],["announce","Announcement bar text (leave empty to hide)","text","w"]] },
 };
@@ -193,6 +194,12 @@ function Field({ path, spec, val, onChange }: { path: string; spec: any[]; val: 
     <label className={`f${isWide ? " w" : ""}`}>{label}
       <textarea rows={k === "title" ? 3 : 2} value={val ?? ""} onChange={e => onChange(fullPath, e.target.value)} />
     </label>
+  );
+  if (type === "image") return (
+    <div className={`f${isWide ? " w" : ""}`}>
+      <span style={{ fontSize: '11px', color: 'var(--color-ink)', opacity: 0.6, marginBottom: 8, display: 'block', textTransform: 'uppercase', letterSpacing: '0.1em' }}>{label}</span>
+      <ImageUploader value={val ?? ""} onChange={(url) => onChange(fullPath, url)} />
+    </div>
   );
   return (
     <label className={`f${isWide ? " w" : ""}`}>{label}

@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
 import { useMutation, useQuery } from "convex/react";
 import { api } from "../../../../../convex/_generated/api";
+import ImageUploader from "../../../../components/command-node/ImageUploader";
 
 export default function NewProductModule() {
   const router = useRouter();
@@ -20,9 +21,30 @@ export default function NewProductModule() {
 
   const [isUploading, setIsUploading] = useState(false);
 
-  // Internal upload server gateway deprecated. Relying on raw object URL routing.
+  const generateUploadUrl = useMutation(api.files.generateUploadUrl);
+  const getFileUrl = useMutation(api.files.getFileUrl);
+
   const handleFileUpload = async (file: File) => {
-    return window.prompt("Legacy REST route suspended. Please paste the direct CDN or Image URL explicitly:");
+    if (!file.type.startsWith("image/")) {
+      toast.error("Valid image binding required.");
+      return null;
+    }
+    const toastId = toast.loading("Encrypting asset to Native Node...");
+    try {
+      const postUrl = await generateUploadUrl();
+      const result = await fetch(postUrl, {
+        method: "POST",
+        headers: { "Content-Type": file.type },
+        body: file,
+      });
+      const { storageId } = await result.json();
+      const actualUrl = await getFileUrl({ storageId: storageId });
+      toast.success("Asset Encrypted.", { id: toastId });
+      return actualUrl;
+    } catch(e: any) {
+      toast.error(e.message || "Upload sequence failed.", { id: toastId });
+      return null;
+    }
   };
 
   const [tagList, setTagList] = useState<string[]>([]);
@@ -154,28 +176,13 @@ export default function NewProductModule() {
            <div className="space-y-6">
               <h2 className="text-[11px] font-display font-semibold uppercase tracking-widest text-ink/50">Asset Media Link (Hero)</h2>
               <div className="flex gap-4 items-center w-full">
-                 {formData.base_img_url ? (
-                    <div className="w-24 h-32 bg-gray-200 border border-line overflow-hidden shrink-0 relative group">
-                       <img src={formData.base_img_url} className="w-full h-full object-cover" />
-                    </div>
-                 ) : (
-                    <div className="w-24 h-32 bg-gray-100 border border-line flex items-center justify-center shrink-0">
-                       <span className="text-[10px] uppercase tracking-widest text-ink/30">IMG</span>
-                    </div>
-                 )}
                  <div className="w-full flex-1 relative rounded-none">
-                    <input 
-                      type="url"
-                      value={formData.base_img_url}
-                      onChange={(e) => setFormData({...formData, base_img_url: e.target.value})}
-                      placeholder="https://content.shivaan.in/asset.jpg"
-                      className="w-full h-full bg-transparent border-b border-line text-sm font-mono p-4 outline-none focus:border-ink placeholder:text-ink/30"
+                    <ImageUploader 
+                       value={formData.base_img_url}
+                       onChange={(url) => setFormData({...formData, base_img_url: url})}
                     />
                  </div>
               </div>
-              {formData.base_img_url && (
-                <p className="text-[10px] font-mono text-ink/40">Current Root: {formData.base_img_url}</p>
-              )}
            </div>
 
            <div className="space-y-6 pt-6 border-t border-line">

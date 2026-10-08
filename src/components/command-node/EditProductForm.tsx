@@ -5,15 +5,36 @@ import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
 import { useMutation, useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
+import ImageUploader from "./ImageUploader";
 import { Id } from "../../../convex/_generated/dataModel";
 
 export default function EditProductForm({ product, baseVariants, categories, baseMedia = [] }: { product: any, baseVariants: any[], categories: any[], baseMedia?: string[] }) {
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isUploading, setIsUploading] = useState(false);
+  const generateUploadUrl = useMutation(api.files.generateUploadUrl);
+  const getFileUrl = useMutation(api.files.getFileUrl);
 
   const handleFileUpload = async (file: File) => {
-     return window.prompt("Legacy REST route suspended. Please paste the direct CDN or Image URL explicitly:");
+    if (!file.type.startsWith("image/")) {
+      toast.error("Valid image binding required.");
+      return null;
+    }
+    const toastId = toast.loading("Encrypting asset to Native Node...");
+    try {
+      const postUrl = await generateUploadUrl();
+      const result = await fetch(postUrl, {
+        method: "POST",
+        headers: { "Content-Type": file.type },
+        body: file,
+      });
+      const { storageId } = await result.json();
+      const actualUrl = await getFileUrl({ storageId: storageId });
+      toast.success("Asset Encrypted.", { id: toastId });
+      return actualUrl;
+    } catch(e: any) {
+      toast.error(e.message || "Upload sequence failed.", { id: toastId });
+      return null;
+    }
   };
 
   // Parse tags from DB — MySQL JSON column returns a native JS array
@@ -176,44 +197,12 @@ export default function EditProductForm({ product, baseVariants, categories, bas
 
            <div className="space-y-6">
               <h2 className="text-[11px] font-display font-semibold uppercase tracking-widest text-ink/50">Asset Media Link (Hero)</h2>
-              <div 
-                className="flex gap-4 items-center w-full"
-              >
-                 {formData.base_img_url ? (
-                    <div className="w-24 h-32 bg-gray-200 border border-line overflow-hidden shrink-0 relative group">
-                       <img src={formData.base_img_url} className="w-full h-full object-cover" />
-                    </div>
-                 ) : (
-                    <div className="w-24 h-32 bg-gray-100 border border-line flex items-center justify-center shrink-0">
-                       <span className="text-[10px] uppercase tracking-widest text-ink/30">IMG</span>
-                    </div>
-                 )}
-                 <div
-                   onDragOver={(e) => { e.preventDefault(); e.stopPropagation(); }}
-                   onDrop={async (e) => {
-                      e.preventDefault(); e.stopPropagation();
-                      const file = e.dataTransfer.files?.[0];
-                      if (file) {
-                         const url = await handleFileUpload(file);
-                         if (url) setFormData({...formData, base_img_url: url});
-                      }
-                   }}
-                   className="w-full flex-1 border border-dashed border-line hover:border-ink/40 transition-colors flex flex-col items-center justify-center py-6 cursor-pointer relative"
-                 >
-                   <input 
-                     type="file" 
-                     className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" 
-                     accept="image/*"
-                     onChange={async (e) => {
-                       const file = e.target.files?.[0];
-                       if (file) {
-                          const url = await handleFileUpload(file);
-                          if (url) setFormData({...formData, base_img_url: url});
-                       }
-                     }}
-                   />
-                   <span className="text-sm font-display font-medium text-ink uppercase tracking-widest mb-1">{isUploading ? "UPLOADING..." : "DRAG & DROP"}</span>
-                   <span className="text-[10px] text-ink/50 font-mono tracking-widest">or browse files (100% Native Scale)</span>
+              <div className="flex gap-4 items-center w-full">
+                 <div className="w-full flex-1 relative rounded-none">
+                    <ImageUploader 
+                       value={formData.base_img_url}
+                       onChange={(url) => setFormData({...formData, base_img_url: url})}
+                    />
                  </div>
               </div>
               {formData.base_img_url && (

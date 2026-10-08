@@ -12,6 +12,7 @@ import type * as admin from "../admin.js";
 import type * as auth from "../auth.js";
 import type * as cart from "../cart.js";
 import type * as catalog from "../catalog.js";
+import type * as files from "../files.js";
 import type * as migration from "../migration.js";
 import type * as payments from "../payments.js";
 import type * as user from "../user.js";
@@ -27,6 +28,7 @@ declare const fullApi: ApiFromModules<{
   auth: typeof auth;
   cart: typeof cart;
   catalog: typeof catalog;
+  files: typeof files;
   migration: typeof migration;
   payments: typeof payments;
   user: typeof user;

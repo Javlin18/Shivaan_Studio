@@ -29,14 +29,27 @@ export const getAllProducts = query({
        if (args.category) {
          // Direct lookup by slug
          const catObj = allCategories.find(c => c.slug === args.category);
-         const targetName = catObj ? catObj.name : args.category;
-         products = products.filter(p => p.category?.toLowerCase() === targetName.toLowerCase());
+         const targetName = catObj ? catObj.name.toLowerCase() : args.category.toLowerCase();
+         const targetSlug = args.category.toLowerCase();
+         
+         products = products.filter(p => {
+             if (!p.category) return false;
+             const pCat = p.category.toLowerCase();
+             return pCat === targetName || pCat === targetSlug;
+         });
        } else if (args.derivedView) {
          // Resolve all children of this parent view
          const parentObj = allCategories.find(c => c.slug === args.derivedView);
          if (parentObj) {
-            const childNames = allCategories.filter(c => c.parent_id === parentObj._id).map(c => c.name.toLowerCase());
-            products = products.filter(p => p.category && childNames.includes(p.category.toLowerCase()));
+            const children = allCategories.filter(c => c.parent_id === parentObj._id);
+            const childNames = children.map(c => c.name.toLowerCase());
+            const childSlugs = children.map(c => c.slug.toLowerCase());
+            
+            products = products.filter(p => {
+               if (!p.category) return false;
+               const pCat = p.category.toLowerCase();
+               return childNames.includes(pCat) || childSlugs.includes(pCat);
+            });
          }
        }
     }
@@ -79,12 +92,35 @@ export const getProductMedia = query({
 export const getSuggestions = query({
   args: { currentProductId: v.id("products") },
   handler: async (ctx, args) => {
-    // Natively pulling limits directly from the DB layer
-    const suggestions = await ctx.db.query("products")
+    const currentProduct = await ctx.db.get(args.currentProductId);
+    if (!currentProduct) return [];
+    
+    const parsePrice = (val?: string) => {
+      if (!val) return 0;
+      return parseInt(val.replace(/[^\d]/g, ""), 10) || 0;
+    };
+    
+    const currentPrice = parsePrice(currentProduct.price);
+    
+    let minLimit = 0;
+    let maxLimit = 3500;
+    if (currentPrice > 3000) {
+       minLimit = 3000;
+       maxLimit = 6000;
+    }
+
+    const allProducts = await ctx.db.query("products")
       .filter(q => q.neq(q.field("_id"), args.currentProductId))
       .filter(q => q.eq(q.field("is_archived"), false))
-      .take(4);
-    
+      .collect();
+      
+    const suggestions = allProducts
+       .filter(p => {
+          const px = parsePrice(p.price);
+          return px >= minLimit && px <= maxLimit;
+       })
+       .slice(0, 4);
+       
     return suggestions.map(p => ({ ...p, id: p._id }));
   }
 });

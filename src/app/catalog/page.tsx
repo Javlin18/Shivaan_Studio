@@ -7,18 +7,14 @@ import { unstable_cache } from "next/cache";
 
 const client = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
 
-const getCachedCategories = unstable_cache(
-  async () => {
+const getCachedCategories = async () => {
     try {
       return await client.query(api.catalog.getCategories);
     } catch(e) {
       console.error("Categories lookup failed");
       return [];
     }
-  },
-  ['catalog-categories-matrix'],
-  { revalidate: 60 }
-);
+  };
 
 export default async function CatalogPage({ searchParams }: { searchParams: Promise<{ category?: string, q?: string, view?: string }> }) {
   const { category, q, view } = await searchParams;
@@ -38,8 +34,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
       activeParentObj = allCategories.find((c: any) => c.slug === derivedView);
   }
 
-  const getCachedProducts = unstable_cache(
-    async () => {
+  const getCachedProducts = async () => {
       try {
          return await client.query(api.catalog.getAllProducts, {
             q: q || undefined,
@@ -50,10 +45,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
          console.error("Convex Cloud Query Connection Failed on Catalog:", error);
          return [];
       }
-    },
-    ['catalog-products-matrix', q || 'none', category || 'none', derivedView || 'none'],
-    { revalidate: 60 }
-  );
+    };
 
   let products = await getCachedProducts();
 

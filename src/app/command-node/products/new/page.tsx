@@ -116,6 +116,8 @@ export default function NewProductModule() {
          is_archived: false
       });
 
+      try { await fetch('/api/revalidate', { method: 'POST' }); } catch(err){}
+
       toast.success("Asset physically recorded.", { id: toastId });
       router.push('/command-node/products');
     } catch(e: any) {

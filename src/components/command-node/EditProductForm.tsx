@@ -126,6 +126,8 @@ export default function EditProductForm({ product, baseVariants, categories, bas
          is_archived: formData.is_archived
       });
       
+      try { await fetch('/api/revalidate', { method: 'POST' }); } catch(err){}
+
       toast.success("Structurally synced.", { id: toastId });
       router.push('/command-node/products');
     } catch(e: any) {

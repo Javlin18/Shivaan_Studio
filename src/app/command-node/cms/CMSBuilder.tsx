@@ -241,14 +241,14 @@ function ProductPicker({ cfg, containerKey, idx, ids, onChange }:
 }
 
 /* ── Main CMS component ── */
-export default function CMSBuilder({ initialConfig }: { initialConfig: Cfg | null }) {
+export default function CMSBuilder({ initialConfig, allProducts = [] }: { initialConfig: Cfg | null, allProducts?: any[] }) {
   const [S, setS] = useState<Cfg>(() => initialConfig || JSON.parse(JSON.stringify(DEFAULT)));
-  const [sec, setSec] = useState("hero");
+  const [sec, setSec] = useState<string>("hero");
   const [dirty, setDirty] = useState(false);
-  const [status, setStatus] = useState("");
-  const [savedAt, setSavedAt] = useState<string | null>(null);
-  const [justSaved, setJustSaved] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [status, setStatus] = useState(initialConfig ? "Live config loaded" : "Using defaults");
+  const [justSaved, setJustSaved] = useState(false);
+  const [savedAt, setSavedAt] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const upsertBlock = useMutation(api.admin.upsertCmsBlock);
 
@@ -298,6 +298,7 @@ export default function CMSBuilder({ initialConfig }: { initialConfig: Cfg | nul
     setStatus('Saving…');
     try {
       await upsertBlock({ uid: "halden_homepage", payload: JSON.stringify(S) });
+      try { await fetch('/api/revalidate', { method: 'POST' }); } catch(err){}
       const ts = new Date().toLocaleTimeString();
       setDirty(false);
       setSavedAt(ts);
@@ -402,6 +403,29 @@ export default function CMSBuilder({ initialConfig }: { initialConfig: Cfg | nul
               </span>
             </div>
             <div className="fs">
+              {secKey === "products" && (
+                <label className="f" style={{ marginBottom: "16px", paddingBottom: "12px", borderBottom: "1px dashed rgba(0,0,0,0.1)" }}>
+                  <span style={{color: "var(--color-ink)", fontWeight: 600}}>Database Linker</span> <span style={{fontSize: "10px", color: "var(--color-subtext)"}}>(Select real asset to auto-sync)</span>
+                  <select 
+                     style={{ marginTop: "6px", width: "100%", padding: "8px", border: "1px solid var(--color-line)", borderRadius: "4px" }}
+                     onChange={e => {
+                        const match = allProducts.find(p => p.id === e.target.value);
+                        if (match) {
+                           // structurally hard-bind ID
+                           handleChange(`${secKey}.${i}.id`, match.id);
+                           handleChange(`${secKey}.${i}.name`, match.title || match.name);
+                           handleChange(`${secKey}.${i}.price`, match.price);
+                           handleChange(`${secKey}.${i}.link`, `/catalog/${match.slug}`);
+                           if(match.base_img) handleChange(`${secKey}.${i}.image`, match.base_img);
+                        }
+                     }}
+                     value={allProducts.find(p => p.id === it.id) ? it.id : ""}
+                  >
+                     <option value="">Manual Entry (Unlinked)</option>
+                     {allProducts.map(p => <option key={p.id} value={p.id}>{p.title || p.name}</option>)}
+                  </select>
+                </label>
+              )}
               {D.f.map((spec: any[]) => (
                 <Field key={spec[0]} path={`${secKey}.${i}`} spec={spec}
                   val={it[spec[0]]} onChange={handleChange} />

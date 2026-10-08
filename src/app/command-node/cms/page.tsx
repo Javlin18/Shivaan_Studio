@@ -7,6 +7,8 @@ const client = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
 
 export default async function CMSPage() {
   let initialConfig = null;
+  let allProducts: any[] = [];
+  
   try {
     const block = await client.query(api.admin.getCmsBlock, { uid: 'halden_homepage' });
     if (block && block.payload) {
@@ -16,5 +18,11 @@ export default async function CMSPage() {
     console.error("CMS page: failed to load config from DB", e);
   }
 
-  return <CMSBuilder initialConfig={initialConfig} />;
+  try {
+    allProducts = await client.query(api.catalog.getAllProducts, {});
+  } catch (e) {
+    console.error("CMS page: failed to load products config", e);
+  }
+
+  return <CMSBuilder initialConfig={initialConfig} allProducts={allProducts} />;
 }

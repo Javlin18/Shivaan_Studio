@@ -129,7 +129,7 @@ export default function HaldenHomeView({ config, products }: { config: any; prod
 
   (config.products || []).forEach((cp: any) => {
     const cpName = (cp.name || "").toLowerCase().trim();
-    const liveMatch = dbProductsByName[cpName];
+    const liveMatch = allProducts[cp.id] || dbProductsByName[cpName];
 
     if (liveMatch) {
       legacyToConvexIdMap[cp.id] = liveMatch.id;

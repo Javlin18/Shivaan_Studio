@@ -432,14 +432,14 @@ export default function NewProductModule() {
                  {categories.filter(c => !c.parent_id).map(parent => (
                     <optgroup key={parent.id} label={parent.name.toUpperCase()} className="bg-canvas text-ink">
                        {categories.filter(c => c.parent_id === parent.id).map(child => (
-                           <option key={child.id} value={child.name}>{child.name}</option>
+                           <option key={child.id} value={child.slug}>{child.name}</option>
                        ))}
                     </optgroup>
                  ))}
                  {categories.filter(c => !c.parent_id).length === 0 && (
                     <>
                        {categories.map(c => (
-                          <option key={c.id} value={c.name}>{c.name}</option>
+                          <option key={c.id} value={c.slug}>{c.name}</option>
                        ))}
                     </>
                  )}

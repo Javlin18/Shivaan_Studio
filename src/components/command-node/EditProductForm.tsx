@@ -99,7 +99,7 @@ export default function EditProductForm({ product, baseVariants, categories, bas
   const [colors, setColors] = useState<any[]>(initialColors);
 
   const updateProduct = useMutation(api.admin.updateProductAdmin);
-  const categoriesCloud = useQuery(api.admin.getCategoriesAdmin) || [];
+
 
   const handleUpdate = async () => {
     if (!formData.title || !formData.price_string) {
@@ -454,21 +454,21 @@ export default function EditProductForm({ product, baseVariants, categories, bas
                 value={formData.category}
                 onChange={e => setFormData({...formData, category: e.target.value})}
                 className="w-full bg-transparent border border-line text-xs font-display px-4 py-3 uppercase tracking-widest text-ink focus:border-ink outline-none rounded-none cursor-pointer appearance-none">
-                 {categoriesCloud.filter((c: any) => !c.parent_id).map((parent: any) => (
+                 {categories.filter((c: any) => !c.parent_id).map((parent: any) => (
                     <optgroup key={parent.id} label={parent.name.toUpperCase()} className="bg-canvas text-ink">
-                       {categoriesCloud.filter((c: any) => c.parent_id === parent.id).map((child: any) => (
-                           <option key={child.id} value={child.name}>{child.name}</option>
+                       {categories.filter((c: any) => c.parent_id === parent.id).map((child: any) => (
+                           <option key={child.id} value={child.slug}>{child.name}</option>
                        ))}
                     </optgroup>
                  ))}
-                 {categoriesCloud.filter((c: any) => !c.parent_id).length === 0 && (
+                 {categories.filter((c: any) => !c.parent_id).length === 0 && (
                     <>
-                       {categoriesCloud.map((c: any) => (
-                          <option key={c.id} value={c.name}>{c.name}</option>
+                       {categories.map((c: any) => (
+                          <option key={c.id} value={c.slug}>{c.name}</option>
                        ))}
                     </>
                  )}
-                 {categoriesCloud.length === 0 && <option value="">No Collections Exist</option>}
+                 {categories.length === 0 && <option value="">No Collections Exist</option>}
               </select>
            </div>
            

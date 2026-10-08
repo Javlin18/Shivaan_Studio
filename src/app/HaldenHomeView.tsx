@@ -120,8 +120,9 @@ export default function HaldenHomeView({ config, products }: { config: any; prod
       price: numPrice,
       image: p.base_img || p.image || null,
       link: p.slug ? `/catalog/${p.slug}` : (p.link || "#"),
-      new: idx < 10, 
-      ships: 7, 
+      new: p.is_new_badge !== undefined ? p.is_new_badge : (idx < 10), 
+      ships: p.ships_in || 7, 
+      rating: p.rating || null
     }; 
     allProducts[p.id] = dbP;
     if (dbP.name) dbProductsByName[dbP.name.toLowerCase().trim()] = dbP;

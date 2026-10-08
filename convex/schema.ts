@@ -43,6 +43,9 @@ export default defineSchema({
     category: v.optional(v.string()),
     tags: v.optional(v.any()), // JSON
     colors: v.optional(v.string()), 
+    rating: v.optional(v.string()),
+    ships_in: v.optional(v.number()),
+    is_new_badge: v.optional(v.boolean()),
     is_archived: v.boolean(),
   }).index("by_slug", ["slug"])
     .index("by_category", ["category"]),

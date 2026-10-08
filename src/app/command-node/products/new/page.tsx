@@ -17,6 +17,9 @@ export default function NewProductModule() {
     price_string: '',
     base_img_url: '',
     category: '',
+    rating: '',
+    ships_in: '',
+    is_new_badge: false
   });
 
   const [isUploading, setIsUploading] = useState(false);
@@ -111,6 +114,9 @@ export default function NewProductModule() {
          category: formData.category,
          tags: tagList.join(', '),
          colors: JSON.stringify(colors),
+         rating: formData.rating || undefined,
+         ships_in: formData.ships_in ? parseInt(formData.ships_in) : undefined,
+         is_new_badge: formData.is_new_badge || false,
          variantsPayload: variants,
          mediaPayload: mediaUrls,
          is_archived: false
@@ -166,12 +172,55 @@ export default function NewProductModule() {
                  />
               </div>
               <div>
-                 <textarea 
+                 <span className="text-[10px] uppercase font-mono tracking-widest text-[#B38D4F] mb-4 block">SEO Metadata</span>
+                 <textarea
                    value={formData.description}
                    onChange={e => setFormData({...formData, description: e.target.value})}
-                   placeholder="Define the structural and narrative properties of this asset..."
-                   className="w-full bg-transparent border border-ink/20 text-sm font-display tracking-wide text-ink focus:border-ink outline-none p-4 h-32 placeholder:text-ink/30 resize-none rounded-none"
+                   className="w-full bg-white border outline-none min-h-[140px] border-line p-4 text-xs font-display text-ink"
+                   placeholder="Insert meta-description..."
                  />
+              </div>
+              
+              {/* Embedded Homepage CMS Feature Bounds */}
+              <div className="pt-6 border-t border-line mt-6">
+                 <h2 className="text-[11px] font-display font-semibold uppercase tracking-widest text-[#B38D4F] mb-6">Storefront CMS Attributes (Optional)</h2>
+                 <div className="grid grid-cols-2 gap-6">
+                    <div>
+                      <span className="text-[10px] uppercase font-mono tracking-widest text-ink/50 mb-3 block">Rating Label</span>
+                      <input
+                         type="text"
+                         value={formData.rating}
+                         onChange={e => setFormData({...formData, rating: e.target.value})}
+                         placeholder="e.g. 5.0 ★ | 12"
+                         className="w-full bg-white border border-line outline-none px-4 py-3 text-xs font-display text-ink"
+                      />
+                    </div>
+                    <div>
+                      <span className="text-[10px] uppercase font-mono tracking-widest text-ink/50 mb-3 block">Ships In (Days)</span>
+                      <input
+                         type="number"
+                         min="0"
+                         value={formData.ships_in}
+                         onChange={e => setFormData({...formData, ships_in: e.target.value})}
+                         placeholder="e.g. 10"
+                         className="w-full bg-white border border-line outline-none px-4 py-3 text-xs font-display text-ink"
+                      />
+                    </div>
+                    <div className="col-span-2 pt-2">
+                      <label className="flex items-center gap-3 cursor-pointer group w-max">
+                         <div className={`w-10 h-5 rounded-full p-1 transition-colors ${formData.is_new_badge ? 'bg-[#556B2F]' : 'bg-gray-300'}`}>
+                           <div className={`w-3 h-3 bg-white rounded-full transition-transform ${formData.is_new_badge ? 'translate-x-5' : 'translate-x-0'}`} />
+                         </div>
+                         <span className="text-xs uppercase font-display font-medium tracking-widest text-ink/70 group-hover:text-ink">Display "NEW" Storefront Badge</span>
+                         <input 
+                           type="checkbox" 
+                           checked={formData.is_new_badge}
+                           className="hidden"
+                           onChange={(e) => setFormData({...formData, is_new_badge: e.target.checked})}
+                         />
+                      </label>
+                    </div>
+                 </div>
               </div>
            </div>
 

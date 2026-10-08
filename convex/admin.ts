@@ -394,6 +394,9 @@ export const updateProductAdmin = mutation({
     category: v.string(),
     tags: v.string(),
     colors: v.optional(v.string()), 
+    rating: v.optional(v.string()),
+    ships_in: v.optional(v.number()),
+    is_new_badge: v.optional(v.boolean()),
     variantsPayload: v.array(v.any()),
     mediaPayload: v.array(v.any()),
     is_archived: v.boolean()
@@ -408,6 +411,9 @@ export const updateProductAdmin = mutation({
         category: args.category,
         tags: args.tags,
         colors: args.colors,
+        rating: args.rating,
+        ships_in: args.ships_in,
+        is_new_badge: args.is_new_badge,
         is_archived: args.is_archived
      });
 
@@ -450,6 +456,9 @@ export const createProductAdmin = mutation({
     category: v.string(),
     tags: v.string(),
     colors: v.optional(v.string()), 
+    rating: v.optional(v.string()),
+    ships_in: v.optional(v.number()),
+    is_new_badge: v.optional(v.boolean()),
     variantsPayload: v.array(v.any()),
     mediaPayload: v.array(v.any()),
     is_archived: v.boolean()
@@ -465,6 +474,9 @@ export const createProductAdmin = mutation({
         category: args.category,
         tags: args.tags,
         colors: args.colors,
+        rating: args.rating,
+        ships_in: args.ships_in,
+        is_new_badge: args.is_new_badge,
         is_archived: args.is_archived
      });
 

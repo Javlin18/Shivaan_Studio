@@ -98,7 +98,15 @@ export default function ImageUploader({
       />
       
       {value ? (
-        <div className="flex flex-col items-center gap-4">
+        <div className="flex flex-col items-center gap-4 relative w-full h-full justify-center">
+           <button 
+             type="button"
+             onClick={(e) => { e.stopPropagation(); onChange(''); }}
+             className="absolute top-2 right-2 bg-red-500 text-white w-6 h-6 rounded-full flex items-center justify-center text-[10px] hover:bg-red-600 transition-colors z-10"
+             title="Remove Image"
+           >
+             ✕
+           </button>
            {/* eslint-disable-next-line @next/next/no-img-element */}
            <img src={value} alt="Preview" className="h-24 object-contain" />
            <p className="text-[10px] uppercase tracking-widest text-ink/50 font-display">Click or Drop to Override Matrix</p>

@@ -5,9 +5,11 @@ import toast from "react-hot-toast";
 import { useCart } from "@/context/CartContext";
 import { useRouter, usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
+import SizeGuideDrawer from "./SizeGuideDrawer";
 
 export default function ProductInteraction({ product, activeColor, colors = [] }: { product: any, activeColor?: any, colors?: any[] }) {
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
+  const [isSizeGuideOpen, setIsSizeGuideOpen] = useState(false);
   const { addToCart, setIsCartOpen } = useCart();
   const router = useRouter();
   const { data: session } = useSession();
@@ -37,7 +39,7 @@ export default function ProductInteraction({ product, activeColor, colors = [] }
               </button>
             ))}
           </div>
-          <button onClick={() => toast("Size guide coming soon")} className="text-secondary" style={{ fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', borderBottom: '1px solid var(--color-text-secondary)', paddingBottom: '2px', whiteSpace: 'nowrap', marginLeft: '16px' }}>SIZE GUIDE</button>
+          <button onClick={() => setIsSizeGuideOpen(true)} className="text-secondary" style={{ fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', borderBottom: '1px solid var(--color-text-secondary)', paddingBottom: '2px', whiteSpace: 'nowrap', marginLeft: '16px' }}>SIZE GUIDE</button>
         </div>
         
         {colors && colors.length > 0 && (
@@ -115,6 +117,8 @@ export default function ProductInteraction({ product, activeColor, colors = [] }
           ADD TO CART
         </button>
       </div>
+
+      <SizeGuideDrawer isOpen={isSizeGuideOpen} onClose={() => setIsSizeGuideOpen(false)} />
     </>
   );
 }

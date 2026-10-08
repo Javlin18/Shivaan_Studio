@@ -8,8 +8,7 @@ import { unstable_cache } from "next/cache";
 export const dynamic = 'force-dynamic';
 const client = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
 
-const getCachedConfig = unstable_cache(
-  async () => {
+const getCachedConfig = async () => {
     try {
       const block = await client.query(api.admin.getCmsBlock, { uid: 'halden_homepage' });
       if (block && block.payload) {
@@ -19,23 +18,16 @@ const getCachedConfig = unstable_cache(
       console.error('[Homepage] Failed to extract Convex CMS mappings:', err);
     }
     return null;
-  },
-  ['homepage-config-matrix'],
-  { revalidate: 60 }
-);
+  };
 
-const getCachedProducts = unstable_cache(
-  async () => {
+const getCachedProducts = async () => {
     try {
       return await client.query(api.catalog.getAllProducts, {});
     } catch (err) {
       console.error('[Homepage] Failed to extract products graph array natively:', err);
       return [];
     }
-  },
-  ['homepage-products-matrix'],
-  { revalidate: 60 }
-);
+  };
 
 export default async function Home() {
   let config: any = await getCachedConfig();

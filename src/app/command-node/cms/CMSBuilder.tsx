@@ -131,7 +131,7 @@ const SINGLE: Record<string, any> = {
               f: [["whatsapp","WhatsApp number with country code, no + (e.g. 919876543210)","text"],["handle","Instagram handle","text"],["announce","Announcement bar text (leave empty to hide)","text","w"]] },
 };
 
-const ORDER = ["hero","occasions","banner","products","tabs","sliders","reviews","instagram","socials","settings"];
+const ORDER = ["hero","occasions","banner","tabs","sliders","reviews","instagram","socials","settings"];
 const NAMES: Record<string,string> = { tabs: "Collection tabs", sliders: "Product sliders" };
 
 const OPT = {
@@ -219,10 +219,10 @@ function Field({ path, spec, val, onChange, allDbProducts = [] }: { path: string
 }
 
 /* ── Product picker for tabs & manual sliders ── */
-function ProductPicker({ cfg, containerKey, idx, ids, onChange }:
-  { cfg: Cfg; containerKey: string; idx: number; ids: string[]; onChange: (newIds: string[]) => void }) {
-  const P: Record<string,any> = Object.fromEntries((cfg.products || []).map((p:any) => [p.id, p]));
-  const free = (cfg.products || []).filter((p:any) => !ids.includes(p.id));
+function ProductPicker({ ids, onChange, allDbProducts }:
+  { ids: string[]; onChange: (newIds: string[]) => void; allDbProducts: any[] }) {
+  const P: Record<string,any> = Object.fromEntries((allDbProducts || []).map((p:any) => [p.id, p]));
+  const free = (allDbProducts || []).filter((p:any) => !ids.includes(p.id));
   return (
     <div style={{ marginTop:12 }}>
       <div className="chips">
@@ -232,7 +232,7 @@ function ProductPicker({ cfg, containerKey, idx, ids, onChange }:
           if (!p) return null;
           return (
             <div key={j} className={`chip${p.on === false ? " off" : ""}`}>
-              <span>{p.name}</span>
+              <span>{p.title || p.name}</span>
               <button title="Move up" onClick={() => onChange(mv(ids, j, -1))} disabled={j === 0}>↑</button>
               <button title="Move down" onClick={() => onChange(mv(ids, j, 1))} disabled={j === ids.length - 1}>↓</button>
               <button className="del" onClick={() => onChange(ids.filter((_,x) => x !== j))}>Remove</button>
@@ -243,7 +243,7 @@ function ProductPicker({ cfg, containerKey, idx, ids, onChange }:
       <label className="f">Add a product
         <select value="" onChange={e => { if (e.target.value) onChange([...ids, e.target.value]); }}>
           <option value="">Choose a product…</option>
-          {free.map((p:any) => <option key={p.id} value={p.id}>{p.name}</option>)}
+          {free.map((p:any) => <option key={p.id} value={p.id}>{p.title || p.name}</option>)}
         </select>
       </label>
     </div>
@@ -492,8 +492,8 @@ export default function CMSBuilder({ initialConfig, allProducts = [] }: { initia
                 }}>Delete</button>
               </span>
             </div>
-            <ProductPicker cfg={S} containerKey="tabs" idx={i} ids={t.ids || []}
-              onChange={newIds => handleChange(`tabs.${i}.ids`, newIds)} />
+            <ProductPicker ids={t.ids || []}
+              onChange={newIds => handleChange(`tabs.${i}.ids`, newIds)} allDbProducts={allProducts} />
           </div>
         ))}
       </>
@@ -537,8 +537,8 @@ export default function CMSBuilder({ initialConfig, allProducts = [] }: { initia
             </div>
             {/* Manual product picker only shown when mode = manual */}
             {s.mode === "manual" && (
-              <ProductPicker cfg={S} containerKey="sliders" idx={i} ids={s.ids || []}
-                onChange={newIds => handleChange(`sliders.${i}.ids`, newIds)} />
+              <ProductPicker ids={s.ids || []}
+                onChange={newIds => handleChange(`sliders.${i}.ids`, newIds)} allDbProducts={allProducts} />
             )}
           </div>
         ))}

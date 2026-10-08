@@ -585,15 +585,23 @@ export const destroyProductAdmin = mutation({
      const pId = ctx.db.normalizeId("products", args.id);
      if (!pId) return { success: false, error: "Invalid ID Structure" };
      
-     // Wipe dependent variants
-     const vs = await ctx.db.query("product_variants").withIndex("by_product", q => q.eq("product_id", pId as any)).collect();
-     for (const v of vs) await ctx.db.delete(v._id);
+     const prod = await ctx.db.get(pId);
+     if (!prod) return { success: true }; // Bulletproof: already deleted
      
+     // Wipe dependent variants safely
+     const vs = await ctx.db.query("product_variants").withIndex("by_product", q => q.eq("product_id", pId as any)).collect();
+     for (const v of vs) {
+         if (await ctx.db.get(v._id)) await ctx.db.delete(v._id);
+     }
+     
+     // Wipe dependent media safely
      const medias = await ctx.db.query("product_media").withIndex("by_product", q => q.eq("product_id", pId as any)).collect();
-     for (const m of medias) await ctx.db.delete(m._id);
+     for (const m of medias) {
+         if (await ctx.db.get(m._id)) await ctx.db.delete(m._id);
+     }
      
      // Wipe root product
-     await ctx.db.delete(pId);
+     if (await ctx.db.get(pId)) await ctx.db.delete(pId);
      return { success: true };
   }
 });

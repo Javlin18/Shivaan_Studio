@@ -60,7 +60,9 @@ function SliderSection({ s, idx, P, act, wa }: { s: any; idx: number; P: Record<
   else {
      L = (s.ids || []).map((id: string) => P[id]).filter(Boolean).filter((p:any) => p.on !== false);
      // Smart auto-healing: if manual links broke due to renamed entities, forcefully backfill with live active products!
-     if (L.length < (s.limit || 8)) {
+     const expectedLength = (s.ids || []).length;
+     // Only backfill if they literally linked NOTHING, or if more than half of their links broke aggressively.
+     if (L.length === 0 || (expectedLength > 0 && L.length < Math.min(3, expectedLength))) {
          const liveIds = new Set(L.map(x => x.id));
          const backfills = act.filter(a => !liveIds.has(a.id));
          L = [...L, ...backfills];

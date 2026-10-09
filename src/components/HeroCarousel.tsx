@@ -54,7 +54,6 @@ export default function HeroCarousel({ slides = [] }: { slides: Slide[] }) {
              fill 
              style={{ objectFit: 'cover', objectPosition: 'center 30%' }} 
              priority={idx === 0} 
-             unoptimized 
            />
            <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.65) 100%)' }} />
          </div>

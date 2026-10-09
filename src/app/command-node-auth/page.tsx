@@ -51,7 +51,7 @@ function AdminAuth() {
         
         <div style={{ position: 'relative', zIndex: 10, padding: '48px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', height: '100%' }}>
           <div style={{ position: 'relative', width: '80px', height: '80px', filter: 'brightness(0) invert(1)' }}>
-            <Image src="/shivaan-logo-accurate.svg" alt="Shivaan Logo" fill style={{ objectFit: 'contain' }} priority unoptimized />
+            <Image src="/shivaan-logo-accurate.svg" alt="Shivaan Logo" fill style={{ objectFit: 'contain' }} priority />
           </div>
           
           <div style={{ maxWidth: '400px' }}>

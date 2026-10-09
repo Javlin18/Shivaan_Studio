@@ -86,7 +86,7 @@ export default function Sidebar() {
         {/* Brand Header */}
         <div style={{ marginBottom: '40px', padding: '0 24px' }}>
            <div style={{ position: 'relative', width: '48px', height: '48px', marginBottom: '24px' }}>
-              <Image src="/shivaan-logo-accurate.svg" alt="Shivaan Logo" fill style={{ objectFit: 'contain' }} priority unoptimized />
+              <Image src="/shivaan-logo-accurate.svg" alt="Shivaan Logo" fill style={{ objectFit: 'contain' }} priority />
            </div>
 
            <p className="text-secondary" style={{ textTransform: 'uppercase', letterSpacing: '0.15em', fontSize: '11px', lineHeight: '1.6' }}>

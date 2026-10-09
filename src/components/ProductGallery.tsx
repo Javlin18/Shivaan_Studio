@@ -38,7 +38,7 @@ export default function ProductGallery({ images }: { images: string[] }) {
               }}
             >
               {img && img.trim() !== '' && (
-                 <Image src={img} alt={`Gallery Thumbnail ${i}`} fill style={{ objectFit: 'cover', objectPosition: 'top' }} unoptimized />
+                 <Image src={img} alt={`Gallery Thumbnail ${i}`} fill style={{ objectFit: 'cover', objectPosition: 'top' }} />
               )}
             </button>
           ))}
@@ -57,7 +57,7 @@ export default function ProductGallery({ images }: { images: string[] }) {
             {/* Desktop Engine ONLY shows active image */}
             <div className="mobile-hide-thumbnails" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
                 {activeImg && activeImg.trim() !== '' && (
-                   <Image key={activeImg} src={activeImg} alt="Primary Showcase" fill style={{ objectFit: 'cover', objectPosition: 'top' }} unoptimized />
+                   <Image key={activeImg} src={activeImg} alt="Primary Showcase" fill style={{ objectFit: 'cover', objectPosition: 'top' }} />
                 )}
             </div>
 
@@ -65,7 +65,7 @@ export default function ProductGallery({ images }: { images: string[] }) {
             {images.map((img, idx) => (
                <div key={idx} className="mobile-only" style={{ position: 'relative', width: '100%', height: '100%', flexShrink: 0 }}>
                   {img && img.trim() !== '' && (
-                     <Image src={img} alt={`Mobile Swipe Image ${idx}`} fill style={{ objectFit: 'cover', objectPosition: 'top' }} unoptimized />
+                     <Image src={img} alt={`Mobile Swipe Image ${idx}`} fill style={{ objectFit: 'cover', objectPosition: 'top' }} />
                   )}
                </div>
             ))}

@@ -148,7 +148,7 @@ export default function Header({ initialCategories = [] }: { initialCategories?:
         
         <Link href="/" className={`logo ${isSearchOpen ? 'search-active-logo' : ''}`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0, color: '#221600' }}>
           <span className="brand-text" style={{ fontSize: '12px' }}>Shivaan</span>
-          <Image src="/shivaanjustlogo.svg" alt="Shivaan Logo" width={56} height={36} className="brand-logo-img" style={{ objectFit: 'contain', flexShrink: 0, margin: '0 -4px' }} priority unoptimized />
+          <Image src="/shivaanjustlogo.svg" alt="Shivaan Logo" width={56} height={36} className="brand-logo-img" style={{ objectFit: 'contain', flexShrink: 0, margin: '0 -4px' }} priority />
           <span className="brand-text" style={{ fontSize: '12px' }}>Studio</span>
         </Link>
         

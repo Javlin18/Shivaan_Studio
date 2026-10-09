@@ -101,7 +101,7 @@ export default async function ProductDetailPage({ params, searchParams }: { para
                 <Link href={`/catalog/${item.slug}`} key={item.id} style={{ display: 'block', textDecoration: 'none', color: 'inherit', flex: '0 0 70%' }}>
                   <div style={{ position: 'relative', aspectRatio: '3/4', background: 'var(--color-studio)', marginBottom: '12px' }}>
                     {item.base_img && item.base_img.trim() !== '' ? (
-                      <Image src={item.base_img} alt={item.title} fill style={{ objectFit: 'cover' }} unoptimized />
+                      <Image src={item.base_img} alt={item.title} fill style={{ objectFit: 'cover' }} />
                     ) : (
                       <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--mute)' }}>
                         <span style={{ fontSize: '10px', textTransform: 'uppercase' }}>No Image</span>

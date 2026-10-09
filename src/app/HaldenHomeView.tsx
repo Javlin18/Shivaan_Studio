@@ -2,6 +2,7 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import "./halden-home.css";
 
 /* ── helpers ── */
@@ -31,7 +32,8 @@ function Card({ p, rank, wa }: { p: any; rank?: number; wa: string }) {
   const link = p.link && p.link !== "#" ? p.link : `/catalog/${p.slug || ""}`;
   return (
     <div className="card">
-      <Link href={link} className="ph" style={{ display:"block", ...bgi(p.image || "", tone[name.length % 6] + "22") }}>
+      <Link href={link} className="ph" style={{ display:"block", position: "relative", backgroundColor: tone[name.length % 6] + "22" }}>
+        {p.image && <Image src={p.image} alt={name} fill style={{ objectFit: 'cover' }} />}
         {p.new && <span className="badge">NEW</span>}
         <span className="heart">♡</span>
         {p.rating && <span className="rate">{p.rating}</span>}
@@ -283,9 +285,11 @@ export default function HaldenHomeView({ config, products }: { config: any; prod
 
       {/* Banner */}
       {config.banner && config.banner.on !== false && (
-        <div className="banner"
-          style={{ ...bgi(config.banner.image || "", ""), display:"flex" }}>
-          <div>
+        <div className="banner" style={{ position: 'relative', display: "flex", overflow: 'hidden' }}>
+          {config.banner.image && (
+             <Image src={config.banner.image} alt="Banner Graphic" fill style={{ objectFit: 'cover' }} priority />
+          )}
+          <div style={{ position: 'relative', zIndex: 10 }}>
             <h2>{config.banner.title}</h2>
             <p>{config.banner.sub}</p>
             <a className="btn" href={config.banner.link || "#"}>{config.banner.btn}</a>

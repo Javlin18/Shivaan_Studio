@@ -33,18 +33,18 @@ export async function middleware(req: NextRequest) {
       
       // Admin Dashboard Protection
       if (isAdminDomain) {
-         const isAuthPage = pathname === "/login" || pathname === "/admin-login" || pathname === "/";
+         const isAuthPage = pathname === "/login" || pathname === "/admin-login";
          
          // Block unauthenticated users OR normal consumer accounts without root clearance
          if (!token || token.email !== 'root@shivaan.in') {
             if (!isAuthPage) {
                // Redirect to auth page natively
-               return NextResponse.redirect(new URL("/", req.url));
+               return NextResponse.redirect(new URL("/login", req.url));
             }
          } else {
-            // Already logged in as root => Force them to products page if they land on login
+            // Already logged in as root => Force them to homepage if they land on login
             if (isAuthPage) {
-               return NextResponse.redirect(new URL("/products", req.url));
+               return NextResponse.redirect(new URL("/", req.url));
             }
          }
       }
@@ -62,15 +62,16 @@ export async function middleware(req: NextRequest) {
          return NextResponse.next({ request: { headers: requestHeaders } });
       }
 
-      const isAuthPage = pathname === "/login" || pathname === "/admin-login" || pathname === "/";
+      const isAuthPage = pathname === "/login" || pathname === "/admin-login";
       
       if (isAuthPage) {
          return NextResponse.rewrite(new URL(`/admin-login`, req.url), { request: { headers: requestHeaders } });
       }
       
-      // Mask all internal admin routing securely
+      // Mask all internal admin routing securely (including root mapping)
       if (!pathname.startsWith("/admin")) {
-         return NextResponse.rewrite(new URL(`/admin${pathname}`, req.url), { request: { headers: requestHeaders } });
+         const rewritePath = pathname === "/" ? "/admin" : `/admin${pathname}`;
+         return NextResponse.rewrite(new URL(rewritePath, req.url), { request: { headers: requestHeaders } });
       }
   }
 

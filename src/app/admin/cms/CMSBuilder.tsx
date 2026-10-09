@@ -10,7 +10,7 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { useQuery, useMutation } from "convex/react";
 import { api } from "../../../../convex/_generated/api";
-import ImageUploader from "../../../components/command-node/ImageUploader";
+import ImageUploader from "../../../components/admin/ImageUploader";
 
 /* ── types ── */
 type Cfg = Record<string, any>;

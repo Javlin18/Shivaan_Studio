@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import OrderStatusController from '@/components/command-node/OrderStatusController';
+import OrderStatusController from '@/components/admin/OrderStatusController';
 import { ConvexHttpClient } from "convex/browser";
 import { api } from "../../../../../convex/_generated/api";
 import { Id } from "../../../../../convex/_generated/dataModel";
@@ -47,7 +47,7 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
       <div className="flex flex-col items-center justify-center p-20 border border-line bg-canvas">
          <p className="text-xl font-display font-medium text-ink tracking-widest uppercase mb-4">Ledger Missing</p>
          <p className="text-xs font-display text-ink/60 uppercase tracking-widest">Transaction {id} was not cleanly recovered from the architecture.</p>
-         <Link href="/command-node/orders" className="mt-8 px-6 py-3 border border-ink text-ink text-xs font-display font-semibold uppercase tracking-widest hover:bg-ink hover:text-canvas transition-colors">
+         <Link href="/orders" className="mt-8 px-6 py-3 border border-ink text-ink text-xs font-display font-semibold uppercase tracking-widest hover:bg-ink hover:text-canvas transition-colors">
             Return to Protocol
          </Link>
       </div>
@@ -71,7 +71,7 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
       
       {/* Editorial Trace Node */}
       <div className="flex items-center gap-4 mb-8">
-        <Link href="/command-node/orders" className="text-xs font-display uppercase tracking-widest text-ink hover:text-ink/60 transition-colors border-b border-ink/20 pb-0.5">Orders Protocol</Link>
+        <Link href="/orders" className="text-xs font-display uppercase tracking-widest text-ink hover:text-ink/60 transition-colors border-b border-ink/20 pb-0.5">Orders Protocol</Link>
         <span className="text-xs text-ink/30">/</span>
         <span className="text-xs font-display uppercase tracking-widest text-ink/50">{id}</span>
       </div>

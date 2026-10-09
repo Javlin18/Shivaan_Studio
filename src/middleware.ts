@@ -7,20 +7,13 @@ export async function middleware(req: NextRequest) {
   const pathname = url.pathname;
   const hostname = req.headers.get("host") || "";
 
-  // 0. Convenience Subdomain Router
-  // If the user navigates to admin.shivaan.in or admin.localhost, redirect them to the Command Node
-  if (hostname.startsWith("admin.")) {
-     const standardHost = hostname.replace("admin.", "");
-     const destinationPath = pathname === "/" ? "/command-node" : (pathname.startsWith("/command-node") ? pathname : `/command-node${pathname}`);
-     return NextResponse.redirect(`http://${standardHost}${destinationPath}`);
+  // 0. Subdomain Multi-Tenant Router (Isolate Admin)
+  const isAdminDomain = hostname.startsWith("admin.");
+
+  // Strict Network Blocking: If a user types shivaanstudio.in/admin directly on main site, violently block them
+  if (!isAdminDomain && (pathname.startsWith("/admin") || pathname.startsWith("/admin-login"))) {
+     return NextResponse.redirect(new URL("/", req.url));
   }
-
-  const isAccessingAdminPath = pathname.startsWith("/admin") || pathname.startsWith("/command-node") || pathname.startsWith("/admin-login");
-
-  // Pass critical context headers to the Server Components
-  const requestHeaders = new Headers(req.headers);
-  requestHeaders.set("x-is-admin", isAccessingAdminPath ? "true" : "false");
-  requestHeaders.set("x-pathname", pathname);
 
   // 1. RBAC Session Enforcement
   if (!pathname.startsWith("/api/auth")) {
@@ -30,7 +23,7 @@ export async function middleware(req: NextRequest) {
       });
       
       // Storefront Account Protection
-      if (pathname.startsWith("/account")) {
+      if (pathname.startsWith("/account") && !isAdminDomain) {
          if (!token) {
             const loginUrl = new URL("/login", req.url);
             loginUrl.searchParams.set("callbackUrl", req.url);
@@ -38,21 +31,46 @@ export async function middleware(req: NextRequest) {
          }
       }
       
-      // Admin Dashboard Protection (Strict Root Enforcement)
-      const isAdminProtectedPage = (pathname.startsWith("/admin") || pathname.startsWith("/command-node")) && !pathname.startsWith("/admin-login") && !pathname.startsWith("/command-node-auth");
-      
-      if (isAdminProtectedPage) {
+      // Admin Dashboard Protection
+      if (isAdminDomain) {
+         const isAuthPage = pathname === "/login" || pathname === "/admin-login" || pathname === "/";
+         
          // Block unauthenticated users OR normal consumer accounts without root clearance
          if (!token || token.email !== 'root@shivaan.in') {
-            const adminLoginUrl = new URL("/command-node-auth", req.url);
-            adminLoginUrl.searchParams.set("callbackUrl", req.url);
-            return NextResponse.redirect(adminLoginUrl);
+            if (!isAuthPage) {
+               // Redirect to auth page natively
+               return NextResponse.redirect(new URL("/", req.url));
+            }
+         } else {
+            // Already logged in as root => Force them to products page if they land on login
+            if (isAuthPage) {
+               return NextResponse.redirect(new URL("/products", req.url));
+            }
          }
       }
+  }
 
-      // If they are already root and hit the login page, rapidly bounce them straight to the Command Node
-      if (pathname.startsWith("/command-node-auth") && token && token.email === 'root@shivaan.in') {
-         return NextResponse.redirect(new URL("/command-node", req.url));
+  // Pass critical context headers to the Server Components
+  const requestHeaders = new Headers(req.headers);
+  requestHeaders.set("x-is-admin", isAdminDomain ? "true" : "false");
+  requestHeaders.set("x-pathname", pathname);
+
+  // 2. Next.js App Router Native Subdomain Rewriter
+  if (isAdminDomain) {
+      // Preserve NextAuth and raw API execution boundaries without proxy interference
+      if (pathname.startsWith("/api")) {
+         return NextResponse.next({ request: { headers: requestHeaders } });
+      }
+
+      const isAuthPage = pathname === "/login" || pathname === "/admin-login" || pathname === "/";
+      
+      if (isAuthPage) {
+         return NextResponse.rewrite(new URL(`/admin-login`, req.url), { request: { headers: requestHeaders } });
+      }
+      
+      // Mask all internal admin routing securely
+      if (!pathname.startsWith("/admin")) {
+         return NextResponse.rewrite(new URL(`/admin${pathname}`, req.url), { request: { headers: requestHeaders } });
       }
   }
 

@@ -1,6 +1,6 @@
-import Sidebar from "@/components/command-node/Sidebar";
+import Sidebar from "@/components/admin/Sidebar";
 import { headers } from "next/headers";
-import "./command-node.css"; // Enforces Tailwind CSS purely to the admin wrapper
+import "./admin.css"; // Enforces Tailwind CSS purely to the admin wrapper
 
 export default async function DashboardLayout({
   children,

@@ -103,7 +103,7 @@ export default function OrderActionTable({ orders }: { orders: any[] }) {
               return (
                 <tr 
                   key={order.id} 
-                  onClick={() => router.push('/command-node/orders/' + order.id)}
+                  onClick={() => router.push('/orders/' + order.id)}
                   className={`transition-colors group cursor-pointer ${isSelected ? 'bg-gray-100' : 'hover:bg-[#fafafa]'}`}
                 >
                   <td className="p-5" onClick={(e) => e.stopPropagation()}>

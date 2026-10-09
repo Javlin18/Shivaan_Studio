@@ -93,7 +93,7 @@ export default function ProductActionTable({ products, categories }: { products:
               }
 
               return (
-                <tr key={prod.id} className={`hover:bg-gray-50 transition-colors cursor-pointer group ${checked ? 'bg-indigo-50/20' : ''}`} onClick={() => router.push(`/command-node/products/${prod.id}`)}>
+                <tr key={prod.id} className={`hover:bg-gray-50 transition-colors cursor-pointer group ${checked ? 'bg-indigo-50/20' : ''}`} onClick={() => router.push(`/products/${prod.id}`)}>
                   <td className="p-3">
                      <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-lg bg-gray-100 overflow-hidden shrink-0 border border-gray-100">

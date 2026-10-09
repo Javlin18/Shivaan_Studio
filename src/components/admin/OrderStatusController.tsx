@@ -58,7 +58,7 @@ export default function OrderStatusController({ orderId, currentStatus }: { orde
     try {
       await destroyOrder({ orderId: orderId as Id<"orders"> });
       try { toast.success("Order destroyed securely.", { id: toastId }); } catch(err){}
-      router.push('/command-node/orders');
+      router.push('/orders');
     } catch(e) {
       try { toast.error("Framework Error deleting node.", { id: toastId }); } catch(err){}
       setDeleteStage(0);

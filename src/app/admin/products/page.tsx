@@ -2,7 +2,7 @@ import React from 'react';
 import { ConvexHttpClient } from "convex/browser";
 import { api } from "../../../../convex/_generated/api";
 import Link from 'next/link';
-import ProductActionTable from '@/components/command-node/ProductActionTable';
+import ProductActionTable from '@/components/admin/ProductActionTable';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -36,7 +36,7 @@ export default async function ProductsModule() {
             <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
             Export
           </button>
-          <Link href="/command-node/products/new">
+          <Link href="/products/new">
             <button className="px-5 py-2 bg-indigo-600 text-white rounded-lg text-sm font-display font-medium hover:bg-indigo-700 transition-colors shadow-sm flex items-center gap-2">
               <span className="text-lg leading-none mb-0.5">+</span> Add product
             </button>

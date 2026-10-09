@@ -9,7 +9,7 @@ import Image from "next/image";
 function AdminAuth() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const callbackUrl = searchParams.get('callbackUrl') || '/command-node';
+  const callbackUrl = searchParams.get('callbackUrl') || '/';
   
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

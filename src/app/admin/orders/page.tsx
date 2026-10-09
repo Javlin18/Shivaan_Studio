@@ -1,5 +1,5 @@
 import React from 'react';
-import OrderActionTable from '@/components/command-node/OrderActionTable';
+import OrderActionTable from '@/components/admin/OrderActionTable';
 import { ConvexHttpClient } from "convex/browser";
 import { api } from "../../../../convex/_generated/api";
 

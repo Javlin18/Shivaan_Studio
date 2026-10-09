@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import CategoryManager from '@/components/command-node/CategoryManager';
+import CategoryManager from '@/components/admin/CategoryManager';
 import { useQuery } from "convex/react";
 import { api } from "../../../../convex/_generated/api";
 

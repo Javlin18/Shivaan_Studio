@@ -12,7 +12,7 @@ import { api } from "../../convex/_generated/api";
 
 export default function Header({ initialCategories = [] }: { initialCategories?: any[] }) {
   const pathname = usePathname();
-  if (pathname?.startsWith('/command-node')) return null;
+  if (pathname?.startsWith('/admin')) return null;
   
   const isHome = pathname === '/';
   const { cartItems, setIsCartOpen } = useCart();

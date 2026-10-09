@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import ReferralCodeManager from '@/components/command-node/ReferralCodeManager';
+import ReferralCodeManager from '@/components/admin/ReferralCodeManager';
 import { useQuery } from "convex/react";
 import { api } from "../../../../convex/_generated/api";
 

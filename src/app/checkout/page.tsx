@@ -45,6 +45,22 @@ export default function CheckoutPage() {
     }
   }, [session?.user?.email, email, vault?.profile?.phone, phone]);
   
+  // Auto-fetch City & State from PIN Code dynamically
+  useEffect(() => {
+    if (zip.length === 6 && /^\d+$/.test(zip)) {
+      fetch(`https://api.postalpincode.in/pincode/${zip}`)
+        .then(res => res.json())
+        .then(data => {
+          if (data && data[0] && data[0].Status === "Success") {
+            const postOffice = data[0].PostOffice[0];
+            if (!city) setCity(postOffice.District || postOffice.Block);
+            if (!state) setState(postOffice.State);
+          }
+        })
+        .catch(err => console.error("PIN code lookup failed:", err));
+    }
+  }, [zip, city, state]);
+  
   let savedAddresses: any[] = [];
   if (vault?.profile?.address) {
     try { 

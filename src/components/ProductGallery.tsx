@@ -17,7 +17,35 @@ export default function ProductGallery({ images }: { images: string[] }) {
   };
 
   return (
-    <div style={{ flex: 1.2, display: 'flex', gap: '24px', height: 'fit-content', position: 'relative' }}>
+    <div className="product-mobile-wrapper" style={{ flex: 1.2, display: 'flex', gap: '24px', height: 'fit-content', position: 'relative' }}>
+      <style dangerouslySetInnerHTML={{ __html: `
+        @media (max-width: 900px) {
+          .product-mobile-wrapper {
+            margin-top: -24px !important;
+            margin-left: -16px !important;
+            margin-right: -16px !important;
+            width: 100vw !important;
+          }
+          .product-mobile-track {
+            display: flex !important;
+            flex-direction: row !important;
+            overflow-x: auto !important;
+            overflow-y: hidden !important;
+            scroll-snap-type: x mandatory !important;
+            scrollbar-width: none !important;
+            width: 100vw !important;
+          }
+          .product-mobile-track::-webkit-scrollbar { display: none !important; }
+          .product-mobile-slide {
+            flex: 0 0 100vw !important;
+            scroll-snap-align: center !important;
+            position: relative;
+          }
+          .product-mobile-dots {
+            flex-direction: row !important;
+          }
+        }
+      `}} />
       
       {/* Desktop Thumbnail Bar */}
       {images.length > 0 && (
@@ -46,7 +74,7 @@ export default function ProductGallery({ images }: { images: string[] }) {
       )}
 
       {/* Main Massive Image (Desktop Single View) / Mobile Swipe Gallery */}
-      <div ref={scrollRef} className="mobile-swipe-gallery" style={{ flex: 1, position: 'relative', aspectRatio: '3/4', background: 'var(--color-studio)', overflow: 'hidden' }}>
+      <div ref={scrollRef} className="product-mobile-track" style={{ flex: 1, position: 'relative', aspectRatio: '3/4', background: 'var(--color-studio)', overflow: 'hidden' }}>
         
         {images.length === 0 ? (
           <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--mute)' }}>
@@ -63,7 +91,7 @@ export default function ProductGallery({ images }: { images: string[] }) {
 
             {/* Mobile Engine explicitly maps ALL images inside the scroll-snap framework */}
             {images.map((img, idx) => (
-               <div key={idx} className="mobile-only swipe-item" style={{ position: 'relative', width: '100%', height: '100%', flexShrink: 0 }}>
+               <div key={idx} className="mobile-only product-mobile-slide" style={{ position: 'relative', width: '100%', height: '100%', flexShrink: 0 }}>
                   {img && img.trim() !== '' && (
                      <Image src={img} alt={`Mobile Swipe Image ${idx}`} fill style={{ objectFit: 'cover', objectPosition: 'top' }} />
                   )}
@@ -75,7 +103,7 @@ export default function ProductGallery({ images }: { images: string[] }) {
 
 
         {/* Gallery Pagination Dots */}
-        <div className="mobile-only" style={{ position: 'absolute', bottom: '16px', left: 0, width: '100%', display: 'flex', justifyContent: 'center', gap: '8px', zIndex: 10 }}>
+        <div className="mobile-only product-mobile-dots" style={{ position: 'absolute', bottom: '16px', left: 0, width: '100%', display: 'flex', justifyContent: 'center', gap: '8px', zIndex: 10 }}>
            {images.map((_, idx) => (
              <div key={idx} style={{ width: '6px', height: '6px', borderRadius: '50%', background: idx === 0 ? '#fff' : 'rgba(255,255,255,0.4)', boxShadow: '0 1px 3px rgba(0,0,0,0.3)' }} />
            ))}

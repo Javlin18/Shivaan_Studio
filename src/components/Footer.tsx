@@ -15,19 +15,19 @@ export default function Footer() {
         {/* Policies */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <h4 className="text-base" style={{ marginBottom: '8px' }}>Policies</h4>
-          <Link href="#" className="text-secondary">Terms of Service</Link>
-          <Link href="#" className="text-secondary">Privacy Policy</Link>
-          <Link href="#" className="text-secondary">Shipping</Link>
-          <Link href="#" className="text-secondary">Returns & Refund</Link>
+          <Link href="/pages/terms" className="text-secondary">Terms of Service</Link>
+          <Link href="/pages/privacy" className="text-secondary">Privacy Policy</Link>
+          <Link href="/pages/shipping" className="text-secondary">Shipping</Link>
+          <Link href="/pages/returns" className="text-secondary">Returns & Refund</Link>
         </div>
 
         {/* The Brand */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <h4 className="text-base" style={{ marginBottom: '8px' }}>The Brand</h4>
-          <Link href="#" className="text-secondary">About Us</Link>
-          <Link href="#" className="text-secondary">Store Locator</Link>
-          <Link href="#" className="text-secondary">Contact</Link>
-          <Link href="#" className="text-secondary">Careers</Link>
+          <Link href="/pages/about" className="text-secondary">About Us</Link>
+          <Link href="/pages/locator" className="text-secondary">Store Locator</Link>
+          <Link href="/pages/contact" className="text-secondary">Contact</Link>
+          <Link href="/pages/careers" className="text-secondary">Careers</Link>
         </div>
 
         {/* Newsletter */}

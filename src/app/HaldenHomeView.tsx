@@ -241,10 +241,10 @@ export default function HaldenHomeView({ config, products }: { config: any; prod
   return (
     <div className="hr">
       <style>{`
-        .hero-bg.mobile-bg { display: none; }
+        .hero-bg.mobile-bg { opacity: 0; visibility: hidden; pointer-events: none; }
         @media (max-width: 768px) {
-          .hero-bg.desktop-bg { display: none !important; }
-          .hero-bg.mobile-bg { display: block !important; }
+          .hero-bg.desktop-bg { opacity: 0 !important; visibility: hidden !important; }
+          .hero-bg.mobile-bg { opacity: 1 !important; visibility: visible !important; }
         }
       `}</style>
       {SVG_LOGO}
@@ -259,8 +259,8 @@ export default function HaldenHomeView({ config, products }: { config: any; prod
             
             {h.mobileImage && (
                <>
-                 <div className="hero-bg desktop-bg" style={{...bgi(h.image, ""), position:"absolute", inset:0, zIndex:-1}} />
-                 <div className="hero-bg mobile-bg" style={{...bgi(h.mobileImage, ""), position:"absolute", inset:0, zIndex:-1}} />
+                 <div className="hero-bg desktop-bg" style={{...bgi(h.image, ""), position:"absolute", inset:0, zIndex:0}} />
+                 <div className="hero-bg mobile-bg" style={{...bgi(h.mobileImage, ""), position:"absolute", inset:0, zIndex:0}} />
                </>
             )}
 

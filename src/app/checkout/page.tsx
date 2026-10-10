@@ -231,9 +231,9 @@ export default function CheckoutPage() {
               <input required type="text" placeholder="Address" value={address} onChange={e => setAddress(e.target.value)} style={{ padding: '12px', border: '1px solid var(--color-lines)', background: 'transparent' }} />
               <input type="text" placeholder="Apartment, suite, etc. (optional)" value={apt} onChange={e => setApt(e.target.value)} style={{ padding: '12px', border: '1px solid var(--color-lines)', background: 'transparent' }} />
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(100px, 1fr))', gap: '16px' }}>
+                <input required type="text" placeholder="PIN Code" value={zip} onChange={e => setZip(e.target.value)} style={{ padding: '12px', border: '1px solid var(--color-lines)', background: 'transparent', minWidth: 0 }} />
                 <input required type="text" placeholder="City" value={city} onChange={e => setCity(e.target.value)} style={{ padding: '12px', border: '1px solid var(--color-lines)', background: 'transparent', minWidth: 0 }} />
                 <input required type="text" placeholder="State" value={state} onChange={e => setState(e.target.value)} style={{ padding: '12px', border: '1px solid var(--color-lines)', background: 'transparent', minWidth: 0 }} />
-                <input required type="text" placeholder="PIN Code" value={zip} onChange={e => setZip(e.target.value)} style={{ padding: '12px', border: '1px solid var(--color-lines)', background: 'transparent', minWidth: 0 }} />
               </div>
               <input required type="tel" placeholder="Phone" value={phone} onChange={e => setPhone(e.target.value)} style={{ padding: '12px', border: '1px solid var(--color-lines)', background: 'transparent' }} />
             </section>

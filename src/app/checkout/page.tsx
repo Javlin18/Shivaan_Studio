@@ -10,7 +10,7 @@ import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import useSWR from "swr";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const fetcher = (url: string) => fetch(url).then(res => res.json());
 
@@ -34,6 +34,13 @@ export default function CheckoutPage() {
   const [selectedAddressIndex, setSelectedAddressIndex] = useState<number | null>(null);
   const [saveToVault, setSaveToVault] = useState<boolean>(false);
   const [referralCode, setReferralCode] = useState("");
+  
+  // Auto-populate email from active logged-in session
+  useEffect(() => {
+    if (session?.user?.email && !email) {
+      setEmail(session.user.email);
+    }
+  }, [session?.user?.email, email]);
   
   let savedAddresses: any[] = [];
   if (vault?.profile?.address) {

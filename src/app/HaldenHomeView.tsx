@@ -241,17 +241,25 @@ export default function HaldenHomeView({ config, products }: { config: any; prod
   return (
     <div className="hr">
       <style>{`
-        .hero-bg.mobile-bg { opacity: 0; visibility: hidden; pointer-events: none; }
-        .hr .hero { display: flex; width: 100%; min-height: 75vh; }
+        .hr .hero { display: grid; grid-template-columns: 1fr; border: none; }
+        .hr .hslide { 
+           position: relative !important; grid-row: 1; grid-column: 1; 
+           display: grid !important; padding: 0 !important;
+        }
+        .hr .hslide > * { grid-row: 1; grid-column: 1; }
+        
+        .hero-img { width: 100%; height: auto; display: block; }
+        .hero-img.mobile-bg { display: none; }
+        .hero-img.desktop-bg { display: block; height: 100%; object-fit: cover; }
+        
+        .hslide-content { 
+           display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+           padding: 0 7vw; z-index: 10;
+        }
+
         @media (max-width: 768px) {
-          .hero-bg.desktop-bg { display: none !important; }
-          .hero-bg.mobile-bg { 
-            opacity: 1 !important; 
-            visibility: visible !important; 
-            background-size: contain !important; 
-            background-position: center !important; 
-            background-repeat: no-repeat !important;
-          }
+          .hero-img.desktop-bg { display: none !important; }
+          .hero-img.mobile-bg { display: block !important; }
         }
       `}</style>
       {SVG_LOGO}
@@ -262,17 +270,19 @@ export default function HaldenHomeView({ config, products }: { config: any; prod
       <div className="hero" id="hero">
 
         {heroOn.map((h: any, i: number) => (
-          <div key={i} className={`hslide ${i === hIdx ? "on" : ""}`}
-            style={h.image && !h.mobileImage ? bgi(h.image, "") : undefined}>
+          <div key={i} className={`hslide ${i === hIdx ? "on" : ""}`}>
             
-            {h.mobileImage && (
-               <>
-                 <div className="hero-bg desktop-bg" style={{...bgi(h.image, ""), position:"absolute", inset:0, zIndex:0}} />
-                 <div className="hero-bg mobile-bg" style={{...bgi(h.mobileImage, ""), position:"absolute", inset:0, zIndex:0}} />
-               </>
-            )}
+             {/* Render intrinsic structure via Grid layers */}
+             {h.image && !h.mobileImage ? (
+                <img src={h.image} className="hero-img desktop-bg" style={{height: 'auto'}} alt="bg" />
+             ) : h.mobileImage ? (
+                <>
+                  <img src={h.image} className="hero-img desktop-bg" alt="bg" />
+                  <img src={h.mobileImage} className="hero-img mobile-bg" alt="bg mobile" />
+                </>
+             ) : null}
 
-            <div style={{ position: 'relative', zIndex: 1 }}>
+            <div className="hslide-content" style={{ zIndex: 5 }}>
               <h1 dangerouslySetInnerHTML={{ __html: (h.title || "").replace(/\n/g, "<br>") }} />
               <p>{h.sub}</p>
               <a className="pill" href={h.link || "#"}>{h.btn}</a>

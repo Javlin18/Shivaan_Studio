@@ -98,11 +98,15 @@
 .hr .wabtn{display:inline-flex;gap:10px;align-items:center;background:var(--wa);color:#fff;padding:14px 28px;font-size:14px;font-weight:500;min-height:44px}
 .hr .wabtn:hover{filter:brightness(.93)}
 /* reviews */
-.hr .rev{background:var(--soft);margin-top:72px;padding:72px 28px;text-align:center}
-.hr .rev .track{margin-top:44px;text-align:left}
-.hr .rc{flex:0 0 calc((100% - 36px)/3);background:#fff;padding:28px 30px;scroll-snap-align:start;min-height:190px}
-.hr .rc b{font-weight:500;font-size:18px;display:block}
-.hr .rc em{display:block;letter-spacing:3px;font-style:normal;margin:6px 0 14px}
+.hr .rev{background:var(--soft);margin-top:72px;padding:72px 0;text-align:center;overflow:hidden}
+.hr .rev h2 { padding: 0 28px; }
+.hr .rev .track{margin-top:44px;text-align:left;display:flex;width:max-content;gap:20px;padding:0;overflow:visible;animation:marquee 40s linear infinite}
+.hr .rev .track:hover { animation-play-state: paused; }
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(calc(-50% - 10px)); } }
+.hr .rc{flex:none;width:340px;background:#fff;padding:24px 28px;min-height:170px;font-size:14px;box-shadow:0 4px 20px rgba(0,0,0,0.03)}
+.hr .rc header{display:flex;justify-content:space-between;align-items:center}
+.hr .rc b{font-weight:500;font-size:16px;display:block}
+.hr .rc em{display:block;letter-spacing:3px;font-size:13px;font-style:normal;margin:6px 0 14px;color:#fbbc04}
 /* instagram */
 .hr .ig{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:32px;max-width:1600px;width:100%;padding:0 24px;margin-inline:auto;box-sizing:border-box}
 .hr .ig a{aspect-ratio:3/4;background:var(--soft)}
@@ -156,7 +160,7 @@
 .hr .tabs{gap:6px 18px;margin-bottom:22px;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
 .hr .tabs button{font-size:26px;white-space:nowrap}
 .hr .bespoke{grid-template-columns:1fr;margin:48px 16px 0;padding:36px 20px;gap:28px}.hr .wabtn{width:100%;justify-content:center}
-.hr .rev{margin-top:48px;padding:48px 16px}.hr .rc{flex-basis:86%;padding:22px}
+.hr .rev{margin-top:48px;padding:48px 0}.hr .rc{width:280px;padding:22px;min-height:150px}
 .hr .ig{grid-template-columns:repeat(3,1fr);gap:3px}
 .hr .soc a{padding:10px 16px}
 .hr footer{padding:36px 16px 96px;margin-top:56px;display:grid;grid-template-columns:1fr 1fr}.hr footer>div:first-child{grid-column:1/-1}

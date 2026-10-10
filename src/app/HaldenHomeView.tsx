@@ -394,11 +394,14 @@ export default function HaldenHomeView({ config, products }: { config: any; prod
         <div className="rev" id="revs">
           <h2>What customers <i className="s">say</i></h2>
           <div className="track" id="rtrack">
-            {on<any>(config.reviews).map((r: any, i: number) => (
+            {([...on<any>(config.reviews), ...on<any>(config.reviews), ...on<any>(config.reviews), ...on<any>(config.reviews)]).map((r: any, i: number) => (
               <div key={i} className="rc">
-                <b>{r.name}</b>
+                <header>
+                  <b>{r.name}</b>
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google Review" style={{ width: '16px', height: '16px' }} />
+                </header>
                 <em>{"★".repeat(r.stars)}{"☆".repeat(Math.max(0, 5 - r.stars))}</em>
-                {r.text}
+                <p style={{ margin: 0, lineHeight: 1.6, color: 'var(--mute)' }}>{r.text}</p>
               </div>
             ))}
           </div>

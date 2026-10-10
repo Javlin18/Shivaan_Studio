@@ -242,9 +242,13 @@ export default function HaldenHomeView({ config, products }: { config: any; prod
     <div className="hr">
       <style>{`
         .hero-bg.mobile-bg { opacity: 0; visibility: hidden; pointer-events: none; }
+        .mobile-structural-ghost { display: block !important; }
         @media (max-width: 768px) {
           .hero-bg.desktop-bg { opacity: 0 !important; visibility: hidden !important; }
           .hero-bg.mobile-bg { opacity: 1 !important; visibility: visible !important; }
+        }
+        @media (min-width: 769px) {
+          .mobile-structural-ghost { display: none !important; }
         }
       `}</style>
       {SVG_LOGO}
@@ -253,6 +257,17 @@ export default function HaldenHomeView({ config, products }: { config: any; prod
 
       {/* Hero */}
       <div className="hero" id="hero">
+        
+        {/* Structural ghost image to native-scale mobile height perfectly independently of uploaded aspect ratios */}
+        {(heroOn[0] as any)?.mobileImage || (heroOn[0] as any)?.image ? (
+          <img 
+            src={(heroOn[0] as any)?.mobileImage || (heroOn[0] as any)?.image} 
+            className="mobile-structural-ghost" 
+            style={{ width: '100%', height: 'auto', visibility: 'hidden', position: 'relative', display: 'block', zIndex: -5, opacity: 0 }} 
+            alt="ghost"
+          />
+        ) : null}
+
         {heroOn.map((h: any, i: number) => (
           <div key={i} className={`hslide ${i === hIdx ? "on" : ""}`}
             style={h.image && !h.mobileImage ? bgi(h.image, "") : undefined}>

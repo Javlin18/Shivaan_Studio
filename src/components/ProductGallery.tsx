@@ -15,6 +15,18 @@ export default function ProductGallery({ images }: { images: string[] }) {
       });
     }
   };
+  const desktopSlide = (direction: 'left' | 'right') => {
+    const currentIndex = images.indexOf(activeImg);
+    if (currentIndex === -1) return;
+    
+    if (direction === 'left') {
+      const prevIndex = currentIndex === 0 ? images.length - 1 : currentIndex - 1;
+      setActiveImg(images[prevIndex]);
+    } else {
+      const nextIndex = currentIndex === images.length - 1 ? 0 : currentIndex + 1;
+      setActiveImg(images[nextIndex]);
+    }
+  };
 
   return (
     <div className="product-mobile-wrapper" style={{ flex: 1.2, display: 'flex', gap: '24px', height: 'fit-content', position: 'relative' }}>
@@ -80,10 +92,22 @@ export default function ProductGallery({ images }: { images: string[] }) {
           </div>
         ) : (
           <>
-            {/* Desktop Engine ONLY shows active image */}
+            {/* Desktop Engine ONLY shows active image natively, but now accepts slider buttons */}
             <div className="mobile-hide-thumbnails" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 5 }}>
                 {activeImg && activeImg.trim() !== '' && (
                    <Image key={activeImg} src={activeImg} alt="Primary Showcase" fill style={{ objectFit: 'cover', objectPosition: 'top' }} />
+                )}
+                
+                {/* Desktop UX Arrow Overlays */}
+                {images.length > 1 && (
+                  <>
+                    <button onClick={() => desktopSlide('left')} style={{ position: 'absolute', top: '50%', left: '24px', transform: 'translateY(-50%)', width: '40px', height: '40px', borderRadius: '50%', background: 'rgba(255,255,255,0.85)', color: 'rgba(0,0,0,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)', cursor: 'pointer', zIndex: 10, transition: 'background 0.2s' }} onMouseOver={(e) => e.currentTarget.style.background = '#fff'} onMouseOut={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.85)'}>
+                      <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg>
+                    </button>
+                    <button onClick={() => desktopSlide('right')} style={{ position: 'absolute', top: '50%', right: '24px', transform: 'translateY(-50%)', width: '40px', height: '40px', borderRadius: '50%', background: 'rgba(255,255,255,0.85)', color: 'rgba(0,0,0,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)', cursor: 'pointer', zIndex: 10, transition: 'background 0.2s' }} onMouseOver={(e) => e.currentTarget.style.background = '#fff'} onMouseOut={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.85)'}>
+                      <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg>
+                    </button>
+                  </>
                 )}
             </div>
 

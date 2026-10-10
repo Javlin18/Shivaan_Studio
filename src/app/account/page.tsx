@@ -87,7 +87,7 @@ export default function AccountDashboard() {
     
     const mutationId = toast.loading("Updating Address Book...");
     try {
-      const serializedJson = newAddresses.length > 0 ? JSON.stringify(newAddresses) : null;
+      const serializedJson = newAddresses.length > 0 ? JSON.stringify(newAddresses) : "";
       const res = await fetch('/api/account/profile', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },

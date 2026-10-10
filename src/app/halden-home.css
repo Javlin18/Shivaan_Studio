@@ -103,7 +103,7 @@
 .hr .rev .track{margin-top:44px;text-align:left;display:flex;width:max-content;gap:20px;padding:0;overflow:visible;animation:marquee 40s linear infinite}
 .hr .rev .track:hover { animation-play-state: paused; }
 @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(calc(-50% - 10px)); } }
-.hr .rc{flex:none;width:340px;background:#fff;padding:24px 28px;min-height:170px;font-size:14px;box-shadow:0 4px 20px rgba(0,0,0,0.03)}
+.hr .rc{flex:none;width:340px;background:#fff;padding:24px 28px;min-height:170px;font-size:14px;box-shadow:0 4px 20px rgba(0,0,0,0.03);border-radius:12px}
 .hr .rc header{display:flex;justify-content:space-between;align-items:center}
 .hr .rc b{font-weight:500;font-size:16px;display:block}
 .hr .rc em{display:block;letter-spacing:3px;font-size:13px;font-style:normal;margin:6px 0 14px;color:#fbbc04}

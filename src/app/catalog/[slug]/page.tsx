@@ -99,7 +99,7 @@ export default async function ProductDetailPage({ params, searchParams }: { para
 
     {/* Suggested Cross-Sell Module Extrapolated to Monolithic Block */}
     {suggested && suggested.length > 0 && (
-      <section className="mobile-p-16" style={{ borderTop: '1px solid var(--color-lines)', paddingTop: '48px', paddingBottom: '128px', maxWidth: '1400px', margin: '0 auto', paddingLeft: '16px', paddingRight: '16px' }}>
+      <section style={{ borderTop: '1px solid var(--color-lines)', paddingTop: '48px', paddingBottom: '220px', maxWidth: '1400px', margin: '0 auto', paddingLeft: '16px', paddingRight: '16px' }}>
           <h2 style={{ marginBottom: '24px', textAlign: 'center', fontSize: '15px', letterSpacing: '0.15em', fontWeight: 400 }}>RECOMMENDATIONS</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '8px' }}>
             {suggested.map((item: any) => (

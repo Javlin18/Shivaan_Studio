@@ -99,9 +99,9 @@ export default async function ProductDetailPage({ params, searchParams }: { para
 
     {/* Suggested Cross-Sell Module Extrapolated to Monolithic Block */}
     {suggested && suggested.length > 0 && (
-      <section style={{ borderTop: '1px solid var(--color-lines)', paddingTop: '96px', paddingBottom: '128px', maxWidth: '1400px', margin: '0 auto', paddingLeft: '32px', paddingRight: '32px' }}>
+      <section className="mobile-p-16" style={{ borderTop: '1px solid var(--color-lines)', paddingTop: '96px', paddingBottom: '128px', maxWidth: '1400px', margin: '0 auto', paddingLeft: '16px', paddingRight: '16px' }}>
           <h2 style={{ marginBottom: '64px', textAlign: 'center', fontSize: '15px', letterSpacing: '0.15em', fontWeight: 400 }}>RECOMMENDATIONS</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '8px' }}>
             {suggested.map((item: any) => (
               <Link href={`/catalog/${item.slug}`} key={item.id} style={{ display: 'flex', flexDirection: 'column', textDecoration: 'none', color: 'inherit' }}>
                 <div style={{ position: 'relative', aspectRatio: '3/4', background: 'var(--color-studio)', marginBottom: '16px' }}>
@@ -113,8 +113,8 @@ export default async function ProductDetailPage({ params, searchParams }: { para
                     </div>
                   )}
                 </div>
-                <h3 className="text-sm" style={{ fontSize: '12px', marginBottom: '6px', textTransform: 'capitalize', letterSpacing: '0.05em' }}>{item.title}</h3>
-                <p className="text-secondary" style={{ fontSize: '12px' }}>{item.price}</p>
+                <h3 className="text-sm" style={{ fontSize: '9px', marginBottom: '4px', textTransform: 'capitalize', letterSpacing: '0.05em', lineHeight: '1.4' }}>{item.title}</h3>
+                <p className="text-secondary" style={{ fontSize: '9px' }}>{item.price}</p>
               </Link>
             ))}
           </div>

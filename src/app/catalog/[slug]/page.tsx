@@ -71,7 +71,7 @@ export default async function ProductDetailPage({ params, searchParams }: { para
 
   return (
     <>
-    <main style={{ padding: '64px 32px 128px 32px', minHeight: '80vh', display: 'flex', gap: '64px' }} className="container flex-adaptive mobile-p-0">
+    <main style={{ padding: '64px 32px 64px 32px', minHeight: '80vh', display: 'flex', gap: '64px' }} className="container flex-adaptive mobile-p-0">
       
       {/* Dynamic Interactive Gallery Framework */}
       <ProductGallery images={galleryImages} />
@@ -99,8 +99,8 @@ export default async function ProductDetailPage({ params, searchParams }: { para
 
     {/* Suggested Cross-Sell Module Extrapolated to Monolithic Block */}
     {suggested && suggested.length > 0 && (
-      <section className="mobile-p-16" style={{ borderTop: '1px solid var(--color-lines)', paddingTop: '96px', paddingBottom: '128px', maxWidth: '1400px', margin: '0 auto', paddingLeft: '16px', paddingRight: '16px' }}>
-          <h2 style={{ marginBottom: '64px', textAlign: 'center', fontSize: '15px', letterSpacing: '0.15em', fontWeight: 400 }}>RECOMMENDATIONS</h2>
+      <section className="mobile-p-16" style={{ borderTop: '1px solid var(--color-lines)', paddingTop: '48px', paddingBottom: '128px', maxWidth: '1400px', margin: '0 auto', paddingLeft: '16px', paddingRight: '16px' }}>
+          <h2 style={{ marginBottom: '24px', textAlign: 'center', fontSize: '15px', letterSpacing: '0.15em', fontWeight: 400 }}>RECOMMENDATIONS</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '8px' }}>
             {suggested.map((item: any) => (
               <Link href={`/catalog/${item.slug}`} key={item.id} style={{ display: 'flex', flexDirection: 'column', textDecoration: 'none', color: 'inherit' }}>

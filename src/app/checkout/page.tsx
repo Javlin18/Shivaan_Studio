@@ -122,7 +122,7 @@ export default function CheckoutPage() {
             key: data.keyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID, 
             amount: data.amount, 
             currency: "INR",
-            name: "Shivaan Luxury Framework",
+            name: "Shivaan Studio",
             description: "Couture Transaction",
             order_id: data.razorpayOrderId, 
             handler: async function (response: any) {

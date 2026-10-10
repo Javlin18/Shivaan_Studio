@@ -8,7 +8,7 @@
  */
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { useQuery, useMutation } from "convex/react";
+import { useMutation } from "convex/react";
 import { api } from "../../../../convex/_generated/api";
 import ImageUploader from "../../../components/admin/ImageUploader";
 
@@ -32,46 +32,9 @@ const DEFAULT: Cfg = {
     { name: "Wedding", link: "#", image: "", on: true },
   ],
   banner: { title: "Signature style starts here", sub: "Shirts and separates, ready to wear", btn: "Shop now", link: "#", image: "", on: true },
-  products: [
-    { id: "p1",  name: "Black Satin Linen Embroidered Bandi Set",    price: 24500,  ships: "18-20", rating: "5.0 ★ | 1", image: "", link: "#", new: true,  on: true },
-    { id: "p2",  name: "Pink Rose Silk Embroidered Kurta Set",        price: 16900,  ships: "10-12", rating: "",          image: "", link: "#", new: true,  on: true },
-    { id: "p3",  name: "Wine Satin Linen Embroidered Kurta Set",      price: 18900,  ships: "12-15", rating: "",          image: "", link: "#", new: true,  on: true },
-    { id: "p4",  name: "Rose Silk Printed Mirror Work Kurta Set",     price: 14940,  ships: "10-12", rating: "",          image: "", link: "#", new: true,  on: true },
-    { id: "p5",  name: "Ivory Chikankari Kurta Set",                  price: 12500,  ships: "10-12", rating: "",          image: "", link: "#", new: true,  on: true },
-    { id: "p6",  name: "Navy Embroidered Indo-Western Set",           price: 32000,  ships: "12-15", rating: "",          image: "", link: "#", new: false, on: true },
-    { id: "p7",  name: "Charcoal Velvet Bandhgala",                   price: 41500,  ships: "18-20", rating: "4.4 ★ | 5", image: "", link: "#", new: false, on: true },
-    { id: "p8",  name: "Ivory Jodhpuri Set",                          price: 27900,  ships: "10-12", rating: "",          image: "", link: "#", new: false, on: true },
-    { id: "p9",  name: "Olive Linen Nehru Jacket Set",                price: 19800,  ships: "10-12", rating: "",          image: "", link: "#", new: false, on: true },
-    { id: "p10", name: "Black Tuxedo Kurta Set",                      price: 35500,  ships: "12-15", rating: "",          image: "", link: "#", new: false, on: true },
-    { id: "p11", name: "Cream Floral Embroidered Sherwani",           price: 94300,  ships: "20-25", rating: "5.0 ★ | 1", image: "", link: "#", new: false, on: true },
-    { id: "p12", name: "Cream Lucknowi Sherwani with Zardozi",        price: 29970,  ships: "10-12", rating: "4.4 ★ | 5", image: "", link: "#", new: false, on: true },
-    { id: "p13", name: "Cream Silk Sherwani with Embroidery",         price: 123000, ships: "25-30", rating: "4.3 ★ | 6", image: "", link: "#", new: false, on: true },
-    { id: "p14", name: "Cream Hand-Embroidered Silk Sherwani",        price: 78535,  ships: "20-25", rating: "4.5 ★ | 2", image: "", link: "#", new: false, on: true },
-    { id: "p15", name: "Gold Brocade Sherwani",                       price: 88000,  ships: "20-25", rating: "",          image: "", link: "#", new: false, on: true },
-    { id: "p16", name: "Ivory Linen Kurta Set with Pintucks",         price: 9800,   ships: "10-12", rating: "",          image: "", link: "#", new: true,  on: true },
-    { id: "p17", name: "Sage Green Cotton Silk Kurta Jacket Set",     price: 17900,  ships: "10-12", rating: "",          image: "", link: "#", new: true,  on: true },
-    { id: "p18", name: "Midnight Blue Velvet Nehru Jacket",           price: 15500,  ships: "12-15", rating: "4.6 ★ | 8", image: "", link: "#", new: true,  on: true },
-    { id: "p19", name: "Mustard Chanderi Kurta Set",                  price: 13200,  ships: "10-12", rating: "",          image: "", link: "#", new: true,  on: true },
-    { id: "p20", name: "Maroon Raw Silk Bandhgala",                   price: 38500,  ships: "18-20", rating: "",          image: "", link: "#", new: false, on: true },
-    { id: "p21", name: "Powder Blue Linen Shirt",                     price: 6900,   ships: "7-10",  rating: "4.7 ★ | 12",image: "", link: "#", new: true,  on: true },
-    { id: "p22", name: "Sand Embroidered Linen Shirt",                price: 7800,   ships: "7-10",  rating: "",          image: "", link: "#", new: true,  on: true },
-    { id: "p23", name: "Olive Camp Collar Linen Shirt",               price: 6500,   ships: "7-10",  rating: "",          image: "", link: "#", new: true,  on: true },
-    { id: "p24", name: "White Resort Linen Shirt with Bird Print",    price: 7200,   ships: "7-10",  rating: "4.5 ★ | 4", image: "", link: "#", new: true,  on: true },
-    { id: "p25", name: "Grey Linen Co-ord Set",                       price: 11900,  ships: "10-12", rating: "",          image: "", link: "#", new: true,  on: true },
-    { id: "p26", name: "Tan Leather Kolhapuri Sandals",               price: 4800,   ships: "5-7",   rating: "",          image: "", link: "#", new: false, on: true },
-    { id: "p27", name: "Black Velvet Embroidered Mojari",             price: 6200,   ships: "5-7",   rating: "4.8 ★ | 9", image: "", link: "#", new: false, on: true },
-    { id: "p28", name: "Gold Zari Stole",                             price: 4500,   ships: "5-7",   rating: "",          image: "", link: "#", new: false, on: true },
-    { id: "p29", name: "Pearl and Emerald Brooch",                    price: 2900,   ships: "5-7",   rating: "",          image: "", link: "#", new: false, on: true },
-    { id: "p30", name: "Ivory Pocket Square Set",                     price: 1800,   ships: "5-7",   rating: "",          image: "", link: "#", new: false, on: true },
-    { id: "p31", name: "Beige Suede Loafers",                         price: 8900,   ships: "7-10",  rating: "",          image: "", link: "#", new: false, on: true },
-    { id: "prod_a8c4c69b58a1", name: "White Kurta",                   price: 3500,   ships: "10-12", rating: "",          image: "", link: "#", new: true,  on: true },
-    { id: "prod_d7007d736b3b", name: "Brown Kurta",                   price: 20000,  ships: "10-12", rating: "",          image: "", link: "#", new: true,  on: true },
-    { id: "prod_01",           name: "Green Kurta",                    price: 4500,   ships: "10-12", rating: "",          image: "", link: "#", new: true,  on: true },
-  ],
+  products: [],
   tabs: [
-    { name: "Folk Fusion", ids: ["p1","p2","p3","p4","p5"] },
-    { name: "Milan",       ids: ["p6","p7","p8","p9","p10"] },
-    { name: "Muhurtham",   ids: ["p11","p12","p13","p14","p15"] },
+    { name: "Featured", ids: [] },
   ],
   reviews: [
     { name: "Customer name", stars: 5, text: "Review text goes here, for example about the fit and the compliments received.", on: true },
@@ -87,11 +50,11 @@ const DEFAULT: Cfg = {
     { label: "Facebook",  url: "#", on: true },
   ],
   sliders: [
-    { title: "Trending this week",        sub: "What everyone is booking for the season",    place: "after-occasions", style: "ranked",   mode: "manual", max: 0,     limit: 0, link: "#", ids: ["p3","p12","p15","p17","p21"], on: true },
+    { title: "Trending this week",        sub: "What everyone is booking for the season",    place: "after-occasions", style: "ranked",   mode: "manual", max: 0,     limit: 0, link: "#", ids: [], on: true },
     { title: "Ready to ship",             sub: "At your door in 10 to 12 days",              place: "after-banner",    style: "standard", mode: "fast",   max: 0,     limit: 8, link: "#", ids: [], on: true },
     { title: "Under ₹20,000",             sub: "Festive looks that stay light on the budget",place: "after-tabs",      style: "wide",     mode: "price",  max: 20000, limit: 9, link: "#", ids: [], on: true },
-    { title: "Linen and summer shirts",   sub: "Easy pieces for daytime",                    place: "after-tabs",      style: "compact",  mode: "manual", max: 0,     limit: 0, link: "#", ids: ["p21","p22","p23","p24","p25"], on: true },
-    { title: "Finish the look",           sub: "Footwear, stoles and brooches",              place: "after-bespoke",   style: "compact",  mode: "manual", max: 0,     limit: 0, link: "#", ids: ["p26","p27","p28","p29","p30","p31"], on: true },
+    { title: "Linen and summer shirts",   sub: "Easy pieces for daytime",                    place: "after-tabs",      style: "compact",  mode: "manual", max: 0,     limit: 0, link: "#", ids: [], on: true },
+    { title: "Finish the look",           sub: "Footwear, stoles and brooches",              place: "after-bespoke",   style: "compact",  mode: "manual", max: 0,     limit: 0, link: "#", ids: [], on: true },
     { title: "New arrivals",              sub: "Just in this month",                         place: "after-bespoke",   style: "wide",     mode: "new",    max: 0,     limit: 9, link: "#", ids: [], on: true },
   ],
 };
@@ -149,18 +112,6 @@ const SL_FIELDS = [
   ["link","\"View all\" link","text"],
 ];
 
-/* ── deep-path set ── */
-function setPath(obj: any, path: string, val: any): any {
-  const parts = path.split(".");
-  const key = parts.pop()!;
-  let cur = obj;
-  for (const p of parts) cur = cur[p];
-  cur[key] = val;
-  return { ...obj };
-}
-function getPath(obj: any, path: string): any {
-  return path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), obj);
-}
 function mv(arr: any[], i: number, d: number) {
   const j = i + d;
   if (j < 0 || j >= arr.length) return arr;

@@ -240,6 +240,13 @@ export default function HaldenHomeView({ config, products }: { config: any; prod
 
   return (
     <div className="hr">
+      <style>{`
+        .hero-bg.mobile-bg { display: none; }
+        @media (max-width: 768px) {
+          .hero-bg.desktop-bg { display: none !important; }
+          .hero-bg.mobile-bg { display: block !important; }
+        }
+      `}</style>
       {SVG_LOGO}
 
       {/* Embedded Halden Header/Announcement Removed to prevent duplication with global Layout */}
@@ -248,8 +255,16 @@ export default function HaldenHomeView({ config, products }: { config: any; prod
       <div className="hero" id="hero">
         {heroOn.map((h: any, i: number) => (
           <div key={i} className={`hslide ${i === hIdx ? "on" : ""}`}
-            style={h.image ? bgi(h.image, "") : undefined}>
-            <div>
+            style={h.image && !h.mobileImage ? bgi(h.image, "") : undefined}>
+            
+            {h.mobileImage && (
+               <>
+                 <div className="hero-bg desktop-bg" style={{...bgi(h.image, ""), position:"absolute", inset:0, zIndex:-1}} />
+                 <div className="hero-bg mobile-bg" style={{...bgi(h.mobileImage, ""), position:"absolute", inset:0, zIndex:-1}} />
+               </>
+            )}
+
+            <div style={{ position: 'relative', zIndex: 1 }}>
               <h1 dangerouslySetInnerHTML={{ __html: (h.title || "").replace(/\n/g, "<br>") }} />
               <p>{h.sub}</p>
               <a className="pill" href={h.link || "#"}>{h.btn}</a>
@@ -286,9 +301,22 @@ export default function HaldenHomeView({ config, products }: { config: any; prod
       {/* Banner */}
       {config.banner && config.banner.on !== false && (
         <div className="banner" style={{ position: 'relative', display: "flex", overflow: 'hidden' }}>
-          {config.banner.image && (
+          
+          {config.banner.image && !config.banner.mobileImage && (
              <Image src={config.banner.image} alt="Banner Graphic" fill style={{ objectFit: 'cover' }} priority />
           )}
+
+          {config.banner.mobileImage && (
+             <>
+               <div className="hero-bg desktop-bg" style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
+                 <Image src={config.banner.image} alt="Banner Graphic" fill style={{ objectFit: 'cover' }} priority />
+               </div>
+               <div className="hero-bg mobile-bg" style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
+                 <Image src={config.banner.mobileImage} alt="Banner Graphic Mobile" fill style={{ objectFit: 'cover' }} priority />
+               </div>
+             </>
+          )}
+
           <div style={{ position: 'relative', zIndex: 10 }}>
             <h2>{config.banner.title}</h2>
             <p>{config.banner.sub}</p>

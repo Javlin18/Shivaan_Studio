@@ -99,8 +99,8 @@ const DEFAULT: Cfg = {
 /* ── section schema matching halden-admin.html SECS ── */
 const SECS: Record<string, any> = {
   hero:      { t: "Hero slides",       hint: "Shown in a rotating slider at the top. Hidden slides stay saved.",
-               f: [["title","Heading (use Enter for a new line)","area","w"],["sub","Subtext","text"],["btn","Button text","text"],["link","Button link","text"],["image","Image URL","image"]],
-               n: () => ({ title:"New slide", sub:"", btn:"Shop now", link:"#", image:"", on:true }),
+               f: [["title","Heading (use Enter for a new line)","area","w"],["sub","Subtext","text"],["btn","Button text","text"],["link","Button link","text"],["image","Desktop Image URL","image"],["mobileImage","Mobile Image URL (Optional)","image"]],
+               n: () => ({ title:"New slide", sub:"", btn:"Shop now", link:"#", image:"", mobileImage:"", on:true }),
                lab: (i:any) => i.title.split("\n").join(" ") },
   occasions: { t: "Shop by occasion",  hint: "Tiles in the occasion carousel.",
                f: [["name","Name","text"],["link","Link","text"],["image","Image URL","image","w"]],
@@ -126,7 +126,7 @@ const SECS: Record<string, any> = {
 
 const SINGLE: Record<string, any> = {
   banner:   { t: "Banner",   hint: "The full-width banner under the occasion carousel.",
-              f: [["title","Heading","text","w"],["sub","Subtext","text"],["btn","Button text","text"],["link","Button link","text"],["image","Image URL","image"],["on","Show banner","check"]] },
+              f: [["title","Heading","text","w"],["sub","Subtext","text"],["btn","Button text","text"],["link","Button link","text"],["image","Desktop Image URL","image"],["mobileImage","Mobile Image URL (Optional)","image"],["on","Show banner","check"]] },
   settings: { t: "Settings", hint: "Used for every WhatsApp button, including Customise this piece.",
               f: [["whatsapp","WhatsApp number with country code, no + (e.g. 919876543210)","text"],["handle","Instagram handle","text"],["announce","Announcement bar text (leave empty to hide)","text","w"]] },
 };

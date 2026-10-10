@@ -442,7 +442,7 @@ button:hover {
     display: none !important;
   }
   
-  .mobile-swipe-gallery > div {
+  .mobile-swipe-gallery > .swipe-item {
     flex: 0 0 100% !important;
     scroll-snap-align: center !important;
     /* Height dictates natively by React Inline Aspect Ratio 3/4 */

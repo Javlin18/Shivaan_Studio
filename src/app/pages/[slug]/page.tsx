@@ -118,8 +118,9 @@ export function generateStaticParams() {
   }));
 }
 
-export default function StaticPageProvider({ params }: { params: { slug: string } }) {
-  const data = contentMap[params.slug];
+export default async function StaticPageProvider({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const data = contentMap[slug];
 
   if (!data) return notFound();
 

@@ -35,8 +35,8 @@
 .hr nav.hnav a:hover::after,.hr nav.hnav a:focus-visible::after{transform:scaleX(1)}
 .hr .dr-head,.hr .dr-foot,.hr .hscrim{display:none}
 /* hero */
-.hr .hero{position:relative;height:min(78vh,720px);overflow:hidden;background:#d9cdbf}
-@media (min-width: 769px) { .hr .hero{height:auto;aspect-ratio:3750/1500} }
+.hr .hero{position:relative;height:auto;aspect-ratio:4/5;overflow:hidden;background:#d9cdbf}
+@media (min-width: 769px) { .hr .hero{aspect-ratio:3750/1500} }
 .hr .hslide{position:absolute;inset:0;display:flex;align-items:center;padding:0 7vw;opacity:0;transition:opacity .6s}
 .hr .hslide.on{opacity:1}
 .hr .hslide:nth-child(1){background:linear-gradient(100deg,#eadfd1 45%,#9aa8b8)}

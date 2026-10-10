@@ -285,7 +285,7 @@ export default function HaldenHomeView({ config, products }: { config: any; prod
             <div className="hslide-content" style={{ zIndex: 5 }}>
               <h1 dangerouslySetInnerHTML={{ __html: (h.title || "").replace(/\n/g, "<br>") }} />
               <p>{h.sub}</p>
-              <a className="pill" href={h.link || "#"}>{h.btn}</a>
+              {h.showBtn !== false && <a className="pill" href={h.link || "#"}>{h.btn}</a>}
             </div>
           </div>
         ))}

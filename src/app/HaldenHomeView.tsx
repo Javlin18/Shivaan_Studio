@@ -270,7 +270,7 @@ export default function HaldenHomeView({ config, products }: { config: any; prod
       <div className="hero" id="hero">
 
         {heroOn.map((h: any, i: number) => (
-          <div key={i} className={`hslide ${i === hIdx ? "on" : ""}`}>
+          <div key={i} className={`hslide ${i === hIdx ? "on" : ""}`} style={{ cursor: h.fullLink ? 'pointer' : undefined }} onClick={() => { if (h.fullLink && h.link) { window.location.href = h.link; } }}>
             
              {/* Render intrinsic structure via Grid layers */}
              {h.image && !h.mobileImage ? (

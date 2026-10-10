@@ -70,7 +70,8 @@ export default async function ProductDetailPage({ params, searchParams }: { para
   const suggested = await client.query(api.catalog.getSuggestions, { currentProductId: product.id as Id<"products"> });
 
   return (
-    <main style={{ padding: '64px 32px 128px 32px', minHeight: '100vh', display: 'flex', gap: '64px' }} className="container flex-adaptive mobile-p-0">
+    <>
+    <main style={{ padding: '64px 32px 128px 32px', minHeight: '80vh', display: 'flex', gap: '64px' }} className="container flex-adaptive mobile-p-0">
       
       {/* Dynamic Interactive Gallery Framework */}
       <ProductGallery images={galleryImages} />
@@ -93,30 +94,32 @@ export default async function ProductDetailPage({ params, searchParams }: { para
 
         <ProductInteraction product={product} activeColor={activeColor} colors={colors} />
 
-        {/* Suggested Cross-Sell Module */}
-        <div style={{ marginTop: '96px', borderTop: '1px solid var(--color-lines)', paddingTop: '64px' }}>
-            <h2 style={{ marginBottom: '48px', textAlign: 'center', fontSize: '15px', letterSpacing: '0.15em', fontWeight: 400 }}>RECOMMENDATIONS</h2>
-            <div className="mobile-swipe-gallery" style={{ display: 'flex', gap: '8px', overflowX: 'auto' }}>
-              {suggested.map((item: any) => (
-                <Link href={`/catalog/${item.slug}`} key={item.id} style={{ display: 'block', textDecoration: 'none', color: 'inherit', flex: '0 0 70%' }}>
-                  <div style={{ position: 'relative', aspectRatio: '3/4', background: 'var(--color-studio)', marginBottom: '12px' }}>
-                    {item.base_img && item.base_img.trim() !== '' ? (
-                      <Image src={item.base_img} alt={item.title} fill style={{ objectFit: 'cover' }} />
-                    ) : (
-                      <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--mute)' }}>
-                        <span style={{ fontSize: '10px', textTransform: 'uppercase' }}>No Image</span>
-                      </div>
-                    )}
-                  </div>
-                  <h3 className="text-sm" style={{ fontSize: '11px', marginBottom: '4px', textTransform: 'capitalize' }}>{item.title}</h3>
-                  <p className="text-secondary" style={{ fontSize: '11px' }}>{item.price}</p>
-                </Link>
-              ))}
-            </div>
-        </div>
-
       </div>
-
     </main>
+
+    {/* Suggested Cross-Sell Module Extrapolated to Monolithic Block */}
+    {suggested && suggested.length > 0 && (
+      <section style={{ borderTop: '1px solid var(--color-lines)', paddingTop: '96px', paddingBottom: '128px', maxWidth: '1400px', margin: '0 auto', paddingLeft: '32px', paddingRight: '32px' }}>
+          <h2 style={{ marginBottom: '64px', textAlign: 'center', fontSize: '15px', letterSpacing: '0.15em', fontWeight: 400 }}>RECOMMENDATIONS</h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }}>
+            {suggested.map((item: any) => (
+              <Link href={`/catalog/${item.slug}`} key={item.id} style={{ display: 'flex', flexDirection: 'column', textDecoration: 'none', color: 'inherit' }}>
+                <div style={{ position: 'relative', aspectRatio: '3/4', background: 'var(--color-studio)', marginBottom: '16px' }}>
+                  {item.base_img && item.base_img.trim() !== '' ? (
+                    <Image src={item.base_img} alt={item.title} fill style={{ objectFit: 'cover' }} />
+                  ) : (
+                    <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--mute)' }}>
+                      <span style={{ fontSize: '10px', textTransform: 'uppercase' }}>No Image</span>
+                    </div>
+                  )}
+                </div>
+                <h3 className="text-sm" style={{ fontSize: '12px', marginBottom: '6px', textTransform: 'capitalize', letterSpacing: '0.05em' }}>{item.title}</h3>
+                <p className="text-secondary" style={{ fontSize: '12px' }}>{item.price}</p>
+              </Link>
+            ))}
+          </div>
+      </section>
+    )}
+    </>
   );
 }

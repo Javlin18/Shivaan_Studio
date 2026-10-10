@@ -112,6 +112,12 @@ Send your portfolio link and a raw textual manifest detailing exactly why you be
   }
 };
 
+export function generateStaticParams() {
+  return Object.keys(contentMap).map((slug) => ({
+    slug,
+  }));
+}
+
 export default function StaticPageProvider({ params }: { params: { slug: string } }) {
   const data = contentMap[params.slug];
 

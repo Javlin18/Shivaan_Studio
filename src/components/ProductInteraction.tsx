@@ -62,27 +62,59 @@ export default function ProductInteraction({ product, activeColor, colors = [] }
         </div>
 
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-          {['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', 'CUSTOM'].map(size => (
-            <button 
-              key={size}
-              onClick={() => setSelectedSize(size)}
-              style={{ 
-                background: selectedSize === size ? 'var(--color-dark)' : 'transparent',
-                color: selectedSize === size ? 'var(--color-canvas)' : 'var(--color-dark)',
-                padding: '12px 18px', 
-                fontSize: '11px',
-                fontWeight: 500,
-                letterSpacing: '0.05em',
-                border: '1px solid',
-                borderColor: selectedSize === size ? 'var(--color-dark)' : 'var(--color-lines)',
-                transition: 'all 0.2s',
-                minWidth: '54px',
-                textAlign: 'center'
-              }}
-            >
-              {size}
-            </button>
-          ))}
+          {['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', 'CUSTOM'].map(size => {
+            if (size === 'CUSTOM') {
+              const msg = encodeURIComponent(`Hi, I would like to customise: ${product?.title || 'a piece'}`);
+              return (
+                <a 
+                  key={size}
+                  href={`https://wa.me/919999999999?text=${msg}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ 
+                    background: 'transparent',
+                    color: 'var(--color-dark)',
+                    padding: '12px 18px', 
+                    fontSize: '11px',
+                    fontWeight: 500,
+                    letterSpacing: '0.05em',
+                    border: '1px solid var(--color-lines)',
+                    transition: 'border-color 0.2s',
+                    minWidth: '54px',
+                    textAlign: 'center',
+                    textDecoration: 'none',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center'
+                  }}
+                >
+                  {size}
+                </a>
+              );
+            }
+
+            return (
+              <button 
+                key={size}
+                onClick={() => setSelectedSize(size)}
+                style={{ 
+                  background: selectedSize === size ? 'var(--color-dark)' : 'transparent',
+                  color: selectedSize === size ? 'var(--color-canvas)' : 'var(--color-dark)',
+                  padding: '12px 18px', 
+                  fontSize: '11px',
+                  fontWeight: 500,
+                  letterSpacing: '0.05em',
+                  border: '1px solid',
+                  borderColor: selectedSize === size ? 'var(--color-dark)' : 'var(--color-lines)',
+                  transition: 'all 0.2s',
+                  minWidth: '54px',
+                  textAlign: 'center'
+                }}
+              >
+                {size}
+              </button>
+            );
+          })}
         </div>
       </div>
 

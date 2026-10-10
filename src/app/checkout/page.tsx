@@ -53,8 +53,8 @@ export default function CheckoutPage() {
         .then(data => {
           if (data && data[0] && data[0].Status === "Success") {
             const postOffice = data[0].PostOffice[0];
-            if (!city) setCity(postOffice.District || postOffice.Block);
-            if (!state) setState(postOffice.State);
+            setCity(postOffice.District || postOffice.Block || "");
+            setState(postOffice.State || "");
           }
         })
         .catch(err => console.error("PIN code lookup failed:", err));

@@ -35,12 +35,15 @@ export default function CheckoutPage() {
   const [saveToVault, setSaveToVault] = useState<boolean>(false);
   const [referralCode, setReferralCode] = useState("");
   
-  // Auto-populate email from active logged-in session
+  // Auto-populate email and phone from active logged-in session and secure vault
   useEffect(() => {
     if (session?.user?.email && !email) {
       setEmail(session.user.email);
     }
-  }, [session?.user?.email, email]);
+    if (vault?.profile?.phone && !phone) {
+      setPhone(vault.profile.phone);
+    }
+  }, [session?.user?.email, email, vault?.profile?.phone, phone]);
   
   let savedAddresses: any[] = [];
   if (vault?.profile?.address) {

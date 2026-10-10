@@ -408,7 +408,7 @@ export default function HaldenHomeView({ config, products }: { config: any; prod
       {/* Instagram */}
       {on<any>(config.instagram).length > 0 && (
         <section id="igs" style={{ textAlign:"center" }}>
-          <h2 style={{ fontWeight:500, fontSize:"clamp(26px,3.5vw,40px)" }}>FIND US ON INSTAGRAM</h2>
+          <h2 style={{ fontWeight:500, fontSize:"clamp(26px,3.5vw,40px)", marginBottom: "48px" }}>FIND US ON INSTAGRAM</h2>
           <div className="ig" id="ig">
             {on<any>(config.instagram).slice(0, 6).map((x: any, i: number) => (
               <a key={i} href={x.link || "#"} target="_blank" rel="noopener"

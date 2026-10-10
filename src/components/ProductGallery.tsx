@@ -24,7 +24,7 @@ export default function ProductGallery({ images }: { images: string[] }) {
             margin-top: -24px !important;
             margin-left: -16px !important;
             margin-right: -16px !important;
-            width: 100vw !important;
+            width: calc(100% + 32px) !important;
           }
           .product-mobile-track {
             display: flex !important;
@@ -33,16 +33,14 @@ export default function ProductGallery({ images }: { images: string[] }) {
             overflow-y: hidden !important;
             scroll-snap-type: x mandatory !important;
             scrollbar-width: none !important;
-            width: 100vw !important;
+            width: 100% !important;
+            height: 100% !important;
           }
           .product-mobile-track::-webkit-scrollbar { display: none !important; }
           .product-mobile-slide {
-            flex: 0 0 100vw !important;
+            flex: 0 0 100% !important;
             scroll-snap-align: center !important;
             position: relative;
-          }
-          .product-mobile-dots {
-            flex-direction: row !important;
           }
         }
       `}} />
@@ -73,8 +71,8 @@ export default function ProductGallery({ images }: { images: string[] }) {
         </div>
       )}
 
-      {/* Main Massive Image (Desktop Single View) / Mobile Swipe Gallery */}
-      <div ref={scrollRef} className="product-mobile-track" style={{ flex: 1, position: 'relative', aspectRatio: '3/4', background: 'var(--color-studio)', overflow: 'hidden' }}>
+      {/* Main Container Wrapper */}
+      <div style={{ flex: 1, position: 'relative', aspectRatio: '3/4', background: 'var(--color-studio)', overflow: 'hidden' }}>
         
         {images.length === 0 ? (
           <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--mute)' }}>
@@ -83,33 +81,46 @@ export default function ProductGallery({ images }: { images: string[] }) {
         ) : (
           <>
             {/* Desktop Engine ONLY shows active image */}
-            <div className="mobile-hide-thumbnails" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
+            <div className="mobile-hide-thumbnails" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 5 }}>
                 {activeImg && activeImg.trim() !== '' && (
                    <Image key={activeImg} src={activeImg} alt="Primary Showcase" fill style={{ objectFit: 'cover', objectPosition: 'top' }} />
                 )}
             </div>
 
-            {/* Mobile Engine explicitly maps ALL images inside the scroll-snap framework */}
-            {images.map((img, idx) => (
-               <div key={idx} className="mobile-only product-mobile-slide" style={{ position: 'relative', width: '100%', height: '100%', flexShrink: 0 }}>
-                  {img && img.trim() !== '' && (
-                     <Image src={img} alt={`Mobile Swipe Image ${idx}`} fill style={{ objectFit: 'cover', objectPosition: 'top' }} />
-                  )}
-               </div>
-            ))}
+            {/* Mobile Scroll Engine perfectly isolated */}
+            <div ref={scrollRef} className="product-mobile-track mobile-only" style={{ zIndex: 1 }}>
+              {images.map((img, idx) => (
+                 <div key={idx} className="product-mobile-slide" style={{ position: 'relative', width: '100%', height: '100%', flexShrink: 0 }}>
+                    {img && img.trim() !== '' && (
+                       <Image src={img} alt={`Mobile Swipe Image ${idx}`} fill style={{ objectFit: 'cover', objectPosition: 'top' }} />
+                    )}
+                 </div>
+              ))}
+            </div>
+
+            {/* Mobile UI Overlay Engine perfectly absolute safely OUT of the track */}
+            {images.length > 1 && (
+              <div className="mobile-only" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 10 }}>
+                
+                {/* Elegant Slider Arrows */}
+                <button onClick={() => slide('left')} style={{ pointerEvents: 'auto', position: 'absolute', top: '50%', left: '16px', transform: 'translateY(-50%)', width: '32px', height: '32px', borderRadius: '50%', background: 'rgba(255,255,255,0.7)', color: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}>
+                  <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg>
+                </button>
+                <button onClick={() => slide('right')} style={{ pointerEvents: 'auto', position: 'absolute', top: '50%', right: '16px', transform: 'translateY(-50%)', width: '32px', height: '32px', borderRadius: '50%', background: 'rgba(255,255,255,0.7)', color: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}>
+                  <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg>
+                </button>
+
+                {/* Gallery Pagination Dots */}
+                <div style={{ position: 'absolute', bottom: '16px', left: 0, width: '100%', display: 'flex', justifyContent: 'center', gap: '8px' }}>
+                   {images.map((_, idx) => (
+                     <div key={idx} style={{ width: '5px', height: '5px', borderRadius: '50%', background: idx === 0 ? 'var(--color-dark)' : 'rgba(0,0,0,0.2)' }} />
+                   ))}
+                </div>
+              </div>
+            )}
           </>
         )}
-
-
-
-        {/* Gallery Pagination Dots */}
-        <div className="mobile-only product-mobile-dots" style={{ position: 'absolute', bottom: '16px', left: 0, width: '100%', display: 'flex', justifyContent: 'center', gap: '8px', zIndex: 10 }}>
-           {images.map((_, idx) => (
-             <div key={idx} style={{ width: '6px', height: '6px', borderRadius: '50%', background: idx === 0 ? '#fff' : 'rgba(255,255,255,0.4)', boxShadow: '0 1px 3px rgba(0,0,0,0.3)' }} />
-           ))}
-        </div>
       </div>
-
     </div>
   );
 }

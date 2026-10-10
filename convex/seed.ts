@@ -41,3 +41,22 @@ export const wipeCategories = mutation({
     return "Collections Matrix Purged.";
   }
 });
+
+export const addIndoWestern = mutation({
+  handler: async (ctx) => {
+    const western = await ctx.db.query("categories").withIndex("by_slug", q => q.eq("slug", "western")).first();
+    if (!western) return "Western Wear parent taxonomy missing in graph.";
+    
+    const existing = await ctx.db.query("categories").withIndex("by_slug", q => q.eq("slug", "indo-western")).first();
+    if (existing) return "Indo-Western already exists in schema.";
+    
+    await ctx.db.insert("categories", {
+      name: "Indo-Western",
+      slug: "indo-western",
+      parent_id: western._id,
+      sort_order: 6
+    });
+    
+    return "Indo-Western successfully deployed into Western Wear branch.";
+  }
+});

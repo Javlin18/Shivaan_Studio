@@ -72,6 +72,18 @@ export default function ProductGallery({ images }: { images: string[] }) {
           </>
         )}
 
+        {/* Slide Controls explicitly overlaid strictly for mobile viewports */}
+        {images.length > 1 && (
+          <>
+            <button className="mobile-only" onClick={() => slide('left')} style={{ position: 'absolute', top: '50%', left: '12px', transform: 'translateY(-50%)', width: '36px', height: '36px', borderRadius: '50%', background: 'rgba(255,255,255,0.85)', color: 'var(--color-dark)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 20, border: 'none', boxShadow: '0 2px 10px rgba(0,0,0,0.1)' }}>
+              <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg>
+            </button>
+            <button className="mobile-only" onClick={() => slide('right')} style={{ position: 'absolute', top: '50%', right: '12px', transform: 'translateY(-50%)', width: '36px', height: '36px', borderRadius: '50%', background: 'rgba(255,255,255,0.85)', color: 'var(--color-dark)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 20, border: 'none', boxShadow: '0 2px 10px rgba(0,0,0,0.1)' }}>
+              <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg>
+            </button>
+          </>
+        )}
+
         {/* Gallery Pagination Dots */}
         <div className="mobile-only" style={{ position: 'absolute', bottom: '16px', left: 0, width: '100%', display: 'flex', justifyContent: 'center', gap: '8px', zIndex: 10 }}>
            {images.map((_, idx) => (

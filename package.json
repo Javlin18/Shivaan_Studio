@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "restore:product-images": "tsx scripts/restore-local-product-images.ts"
   },
   "dependencies": {
     "convex": "^1.46.0",

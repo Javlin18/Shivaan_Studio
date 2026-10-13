@@ -444,6 +444,35 @@ export const updateProductAdmin = mutation({
   }
 });
 
+// Targeted asset repair used when a Convex deployment has changed. Storage URLs
+// belong to a single deployment, so they must be replaced after files are
+// uploaded to the destination deployment. Keeping this mutation separate from
+// the full product editor avoids touching stock, copy, and other product data.
+export const setProductImages = mutation({
+  args: {
+    productId: v.id("products"),
+    baseImg: v.string(),
+    mediaUrls: v.array(v.string()),
+  },
+  handler: async (ctx, args) => {
+    await ctx.db.patch(args.productId, { base_img: args.baseImg });
+
+    const existingMedia = await ctx.db.query("product_media")
+      .withIndex("by_product", q => q.eq("product_id", args.productId))
+      .collect();
+    for (const media of existingMedia) {
+      await ctx.db.delete(media._id);
+    }
+
+    for (const imageUrl of args.mediaUrls) {
+      await ctx.db.insert("product_media", {
+        product_id: args.productId,
+        img_url: imageUrl,
+      });
+    }
+  },
+});
+
 // 12.5. Create Product Overrides
 export const createProductAdmin = mutation({
   args: {

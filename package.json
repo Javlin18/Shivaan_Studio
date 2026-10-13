@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "restore:product-images": "tsx scripts/restore-local-product-images.ts"
+    "restore:product-images": "tsx scripts/restore-local-product-images.ts",
+    "restore:archived-images": "tsx scripts/restore-archived-convex-images.ts",
+    "backup:convex": "convex export --include-file-storage --path backup.zip"
   },
   "dependencies": {
     "convex": "^1.46.0",

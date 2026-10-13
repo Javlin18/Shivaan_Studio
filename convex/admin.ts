@@ -453,9 +453,13 @@ export const setProductImages = mutation({
     productId: v.id("products"),
     baseImg: v.string(),
     mediaUrls: v.array(v.string()),
+    colors: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
-    await ctx.db.patch(args.productId, { base_img: args.baseImg });
+    await ctx.db.patch(args.productId, {
+      base_img: args.baseImg,
+      ...(args.colors !== undefined ? { colors: args.colors } : {}),
+    });
 
     const existingMedia = await ctx.db.query("product_media")
       .withIndex("by_product", q => q.eq("product_id", args.productId))

@@ -30,8 +30,9 @@ export async function POST(req: NextRequest) {
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
-    // Auto-compress with sharp to WebP format with max bounds
+    // Auto-rotate based on EXIF orientation and compress with sharp to WebP
     const webpBuffer = await sharp(buffer)
+      .rotate()
       .resize({ width: 2000, withoutEnlargement: true })
       .webp({ quality: 85 })
       .toBuffer();

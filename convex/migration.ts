@@ -182,3 +182,74 @@ export const purgeStorage = mutation({
     return { deleted, message: `Deleted ${deleted} file(s) from Convex storage.` };
   },
 });
+
+export const replaceImageUrls = mutation({
+  args: {
+    replacements: v.array(v.object({ oldUrl: v.string(), newUrl: v.string() })),
+  },
+  handler: async (ctx, args) => {
+    let productsUpdated = 0;
+    let mediaUpdated = 0;
+    let cmsUpdated = 0;
+
+    const repMap = new Map(args.replacements.map(r => [r.oldUrl, r.newUrl]));
+
+    // 1. Products
+    const products = await ctx.db.query("products").collect();
+    for (const p of products) {
+      let patched = false;
+      const patchData: { base_img?: string; colors?: string } = {};
+
+      if (p.base_img && repMap.has(p.base_img)) {
+        patchData.base_img = repMap.get(p.base_img)!;
+        patched = true;
+      }
+
+      if (p.colors) {
+        let colorsStr = p.colors;
+        for (const [oldUrl, newUrl] of repMap.entries()) {
+          if (colorsStr.includes(oldUrl)) {
+            colorsStr = colorsStr.split(oldUrl).join(newUrl);
+            patched = true;
+          }
+        }
+        if (patched && colorsStr !== p.colors) {
+          patchData.colors = colorsStr;
+        }
+      }
+
+      if (patched) {
+        await ctx.db.patch(p._id, patchData);
+        productsUpdated++;
+      }
+    }
+
+    // 2. Product Media
+    const media = await ctx.db.query("product_media").collect();
+    for (const m of media) {
+      if (m.img_url && repMap.has(m.img_url)) {
+        await ctx.db.patch(m._id, { img_url: repMap.get(m.img_url)! });
+        mediaUpdated++;
+      }
+    }
+
+    // 3. CMS Blocks
+    const blocks = await ctx.db.query("cms_blocks").collect();
+    for (const b of blocks) {
+      let raw = typeof b.payload === "string" ? b.payload : JSON.stringify(b.payload);
+      let changed = false;
+      for (const [oldUrl, newUrl] of repMap.entries()) {
+        if (raw.includes(oldUrl)) {
+          raw = raw.split(oldUrl).join(newUrl);
+          changed = true;
+        }
+      }
+      if (changed) {
+        await ctx.db.patch(b._id, { payload: typeof b.payload === "string" ? raw : JSON.parse(raw) });
+        cmsUpdated++;
+      }
+    }
+
+    return { productsUpdated, mediaUpdated, cmsUpdated };
+  },
+});

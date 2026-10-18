@@ -24,26 +24,29 @@ export default function NewProductModule() {
 
   const [isUploading, setIsUploading] = useState(false);
 
-  const generateUploadUrl = useMutation(api.files.generateUploadUrl);
-  const getFileUrl = useMutation(api.files.getFileUrl);
-
   const handleFileUpload = async (file: File) => {
     if (!file.type.startsWith("image/")) {
       toast.error("Valid image binding required.");
       return null;
     }
-    const toastId = toast.loading("Encrypting asset to Native Node...");
+    const toastId = toast.loading("Optimizing & uploading asset to CDN...");
     try {
-      const postUrl = await generateUploadUrl();
-      const result = await fetch(postUrl, {
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const res = await fetch("/api/upload", {
         method: "POST",
-        headers: { "Content-Type": file.type },
-        body: file,
+        body: formData,
       });
-      const { storageId } = await result.json();
-      const actualUrl = await getFileUrl({ storageId: storageId });
-      toast.success("Asset Encrypted.", { id: toastId });
-      return actualUrl;
+
+      if (!res.ok) {
+        const errorData = await res.json().catch(() => ({}));
+        throw new Error(errorData.error || `Upload failed with status ${res.status}`);
+      }
+
+      const { url } = await res.json();
+      toast.success("Asset Uploaded.", { id: toastId });
+      return url;
     } catch(e: any) {
       toast.error(e.message || "Upload sequence failed.", { id: toastId });
       return null;

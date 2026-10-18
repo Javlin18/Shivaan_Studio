@@ -18,9 +18,6 @@ export default function ImageUploader({
   const [dragActive, setDragActive] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   
-  const generateUploadUrl = useMutation(api.files.generateUploadUrl);
-  const getFileUrl = useMutation(api.files.getFileUrl);
-
   const handleUploadProcess = async (file: File) => {
     if (!file.type.startsWith("image/")) {
       toast.error("Invalid file: Strict image bounds required.");
@@ -28,26 +25,27 @@ export default function ImageUploader({
     }
 
     setIsUploading(true);
-    const toastId = toast.loading(`Encrypting ${file.name} directly to Native Storage...`);
+    const toastId = toast.loading(`Optimizing & uploading ${file.name} to CDN...`);
     
     try {
-      // 1. Fetch pre-signed bridge
-      const postUrl = await generateUploadUrl();
-      // 2. Transmit binary to matrix
-      const result = await fetch(postUrl, {
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const res = await fetch("/api/upload", {
         method: "POST",
-        headers: { "Content-Type": file.type },
-        body: file,
+        body: formData,
       });
+
+      if (!res.ok) {
+        const errorData = await res.json().catch(() => ({}));
+        throw new Error(errorData.error || `Upload failed with status ${res.status}`);
+      }
+
+      const { url } = await res.json();
       
-      const { storageId } = await result.json();
-      
-      // 3. Resolve public immutable endpoint
-      const actualUrl = await getFileUrl({ storageId: storageId as Id<"_storage"> });
-      
-      if (actualUrl) {
-         onChange(actualUrl);
-         toast.success("Image Bound.", { id: toastId });
+      if (url) {
+         onChange(url);
+         toast.success("Image Bound to CDN.", { id: toastId });
       } else {
          throw new Error("Unable to map valid Endpoint.");
       }

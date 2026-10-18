@@ -1,14 +1,22 @@
-import { mutation, query } from "./_generated/server";
+import { mutation } from "./_generated/server";
 import { v } from "convex/values";
-import { Id } from "./_generated/dataModel";
 
-export const generateUploadUrl = mutation(async (ctx) => {
-  return await ctx.storage.generateUploadUrl();
+/**
+ * Convex File Storage is fully decommissioned in favor of Cloudflare R2 Object Storage.
+ * All uploads are handled through Next.js `/api/upload` which auto-compresses to WebP
+ * and stores directly on Cloudflare R2, ensuring zero storage and zero egress charges on Convex.
+ */
+export const generateUploadUrl = mutation(async () => {
+  throw new Error(
+    "Convex File Storage is disabled. All images must be uploaded to Cloudflare R2 via /api/upload.",
+  );
 });
 
 export const getFileUrl = mutation({
-  args: { storageId: v.id("_storage") },
-  handler: async (ctx, args) => {
-    return await ctx.storage.getUrl(args.storageId);
-  }
+  args: { storageId: v.any() },
+  handler: async () => {
+    throw new Error(
+      "Convex File Storage is disabled. Media URLs are served directly via Cloudflare R2 CDN.",
+    );
+  },
 });

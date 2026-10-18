@@ -109,3 +109,76 @@ export const pushWishlist = mutation({
     }
   }
 });
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * STEP 1 — URL REWRITE
+ * Run once after importing a snapshot to a new deployment.
+ * Rewrites every hardcoded old-deployment storage URL to the new deployment.
+ * Usage: npx convex run migration:fixImageUrls
+ * ───────────────────────────────────────────────────────────────────────────── */
+export const fixImageUrls = mutation({
+  args: {},
+  handler: async (ctx) => {
+    // Cover both dev and prod old deployment hostnames
+    const OLD_URLS = [
+      "https://mellow-antelope-846.convex.cloud",
+      "https://knowing-cassowary-854.convex.cloud",
+    ];
+    const NEW = "https://whimsical-pony-554.convex.cloud";
+    let fixed = 0;
+
+    const replaceAll = (s: string) =>
+      OLD_URLS.reduce((acc, old) => acc.split(old).join(NEW), s);
+
+    // products.base_img
+    const products = await ctx.db.query("products").collect();
+    for (const p of products) {
+      if (p.base_img && OLD_URLS.some(o => p.base_img!.includes(o))) {
+        await ctx.db.patch(p._id, { base_img: replaceAll(p.base_img) });
+        fixed++;
+      }
+    }
+
+    // product_media.img_url
+    const media = await ctx.db.query("product_media").collect();
+    for (const m of media) {
+      if (m.img_url && OLD_URLS.some(o => m.img_url.includes(o))) {
+        await ctx.db.patch(m._id, { img_url: replaceAll(m.img_url) });
+        fixed++;
+      }
+    }
+
+    // cms_blocks — payload may be a JSON string
+    const blocks = await ctx.db.query("cms_blocks").collect();
+    for (const b of blocks) {
+      const raw = typeof b.payload === "string" ? b.payload : JSON.stringify(b.payload);
+      if (OLD_URLS.some(o => raw.includes(o))) {
+        await ctx.db.patch(b._id, { payload: replaceAll(raw) });
+        fixed++;
+      }
+    }
+
+    return { fixed, message: `Rewrote ${fixed} record(s) to new deployment URLs.` };
+  },
+});
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * STEP 2 — PURGE STORAGE
+ * Run AFTER fixImageUrls has completed successfully.
+ * Deletes every file in _storage to bring file storage usage back under 1 GB.
+ * All URLs in the DB are plain strings now — storage files are no longer needed.
+ * Usage: npx convex run migration:purgeStorage
+ * ───────────────────────────────────────────────────────────────────────────── */
+export const purgeStorage = mutation({
+  args: {},
+  handler: async (ctx) => {
+    // Use the system table to enumerate all storage objects
+    const files = await ctx.db.system.query("_storage").collect();
+    let deleted = 0;
+    for (const file of files) {
+      await ctx.storage.delete(file._id);
+      deleted++;
+    }
+    return { deleted, message: `Deleted ${deleted} file(s) from Convex storage.` };
+  },
+});

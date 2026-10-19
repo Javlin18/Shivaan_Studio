@@ -52,6 +52,12 @@ export default async function RootLayout({
 
   return (
     <html lang="en" className={`scroll-smooth ${isAdminDomain ? 'admin-system' : ''}`}>
+      <head>
+        <link rel="preconnect" href="https://pub-5824410bb8114005a0a1501a7b1ec22f.r2.dev" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://pub-5824410bb8114005a0a1501a7b1ec22f.r2.dev" />
+        <link rel="preconnect" href="https://whimsical-pony-554.convex.cloud" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://whimsical-pony-554.convex.cloud" />
+      </head>
       <body className={`${inter.className} ${inter.variable} ${shivaan.variable} antialiased`}>
         <NextAuthProvider>
           <ConvexClientProvider>

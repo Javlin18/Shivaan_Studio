@@ -44,6 +44,7 @@ function RegisterContent() {
        const res = await fetch('/api/auth/otp', {
          method: 'POST',
          headers: { 'Content-Type': 'application/json' },
+         signal: AbortSignal.timeout(6000),
          body: JSON.stringify({ email, password, action: 'register' })
        });
        

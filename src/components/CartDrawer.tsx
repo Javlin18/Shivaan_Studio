@@ -61,7 +61,7 @@ export default function CartDrawer() {
             cartItems.map((item) => (
               <div key={`${item.id}-${item.size}`} style={{ display: 'flex', gap: '16px', position: 'relative' }}>
                 <Link href={`/catalog/${item.slug}`} onClick={() => setIsCartOpen(false)} style={{ display: 'block', width: '80px', flexShrink: 0, aspectRatio: '3/4', position: 'relative', background: 'var(--color-studio)', cursor: 'pointer' }}>
-                  {item.imgSrc && <Image src={item.imgSrc} alt={item.title} fill style={{ objectFit: 'cover' }} />}
+                  {item.imgSrc && <Image src={item.imgSrc} alt={item.title} fill sizes="80px" loading="lazy" style={{ objectFit: 'cover' }} />}
                 </Link>
                 <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                   <div>

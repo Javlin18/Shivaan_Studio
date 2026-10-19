@@ -70,6 +70,7 @@ export async function POST(req: Request) {
                 'api-key': process.env.BREVO_API_KEY,
                 'content-type': 'application/json'
               },
+              signal: AbortSignal.timeout(3500),
               body: JSON.stringify({
                 sender: { name: "Shivaan Couture", email: process.env.BREVO_SENDER_EMAIL || "concierge@shivan.in" },
                 to: [{ email: orderMetadata.userTarget.email }],

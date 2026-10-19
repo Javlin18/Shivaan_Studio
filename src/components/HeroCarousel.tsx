@@ -52,6 +52,7 @@ export default function HeroCarousel({ slides = [] }: { slides: Slide[] }) {
              src={slide.image || '/assets/hero-new.jpg'} 
              alt={slide.title} 
              fill 
+             sizes="100vw"
              style={{ objectFit: 'cover', objectPosition: 'center 30%' }} 
              priority={idx === 0} 
            />

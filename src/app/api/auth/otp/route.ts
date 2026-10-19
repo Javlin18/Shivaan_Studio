@@ -37,6 +37,7 @@ const dispatchEtherealOTP = async (email: string, otp: string) => {
         "api-key": process.env.BREVO_API_KEY,
         "content-type": "application/json"
       },
+      signal: AbortSignal.timeout(3500),
       body: JSON.stringify({
         sender: { name: "Shivaan Couture", email: process.env.BREVO_SENDER_EMAIL },
         to: [{ email: email }],
@@ -134,8 +135,11 @@ export async function POST(req: Request) {
        const abstractValid = true;
        if (process.env.ABSTRACT_API_KEY) {
           try {
-             // Dispatch direct synchronous query to Abstract Global Networks
-             const abstractRes = await fetch(`https://emailvalidation.abstractapi.com/v1/?api_key=${process.env.ABSTRACT_API_KEY}&email=${encodeURIComponent(email)}`);
+             // Dispatch direct synchronous query to Abstract Global Networks with 1.5s timeout
+             const abstractRes = await fetch(
+               `https://emailvalidation.abstractapi.com/v1/?api_key=${process.env.ABSTRACT_API_KEY}&email=${encodeURIComponent(email)}`,
+               { signal: AbortSignal.timeout(1500) }
+             );
              const abstractData = await abstractRes.json();
              
              // Analyze exact REST JSON payloads for harsh dead endpoints
@@ -149,15 +153,14 @@ export async function POST(req: Request) {
           }
        }
 
-       // Synchronous 4-Point Local Firewall Protocol (Syntax, Burner, Typo, MX) operates identically
-       // Note: validateSMTP intentionally disabled to prevent Google's anti-harvesting false-negative blocks on valid emails
+       // Fast In-Memory Local Firewall Protocol (Syntax, Burner, Typo) — MX disabled to avoid 5-10s serverless DNS hangs
        const validation = await emailValidator({
           email: email,
           validateRegex: true,
-          validateMx: true,
+          validateMx: false,
           validateTypo: true,
           validateDisposable: true,
-          validateSMTP: false, // Physical Telnet Intercept Disabled
+          validateSMTP: false,
        });
 
        if (!validation.valid) {

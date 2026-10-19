@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useCart } from '@/context/CartContext';
 import { useSession, signOut } from 'next-auth/react';
 import Image from 'next/image';
@@ -22,6 +22,7 @@ interface CategoryDoc {
 
 export default function Header({ initialCategories = [] }: { initialCategories?: CategoryDoc[] }) {
   const pathname = usePathname();
+  const router = useRouter();
   const isHome = pathname === '/';
   const { cartItems, setIsCartOpen } = useCart();
   const { data: session } = useSession();
@@ -187,7 +188,7 @@ export default function Header({ initialCategories = [] }: { initialCategories?:
               <button onClick={() => setIsSearchOpen(!isSearchOpen)} style={{ padding: 0, height: '24px', background: 'transparent', border: 'none', cursor: 'pointer', flexShrink: 0 }}>
                 <svg style={{ width: '24px', height: '24px' }} viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
               </button>
-              <form onSubmit={(e) => { e.preventDefault(); const val = (e.target as any).elements.q.value; if(val) window.location.href = `/catalog?q=${val}`; }} style={{ position: 'relative', flexGrow: 1, height: '100%', display: 'flex' }}>
+              <form onSubmit={(e) => { e.preventDefault(); const val = (e.target as any).elements.q.value; if(val) router.push(`/catalog?q=${encodeURIComponent(val)}`); }} style={{ position: 'relative', flexGrow: 1, height: '100%', display: 'flex' }}>
                 {/* Cinematic Animated Placeholder */}
                 {searchValue === "" && (
                    <span style={{

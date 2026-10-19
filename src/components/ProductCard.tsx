@@ -31,6 +31,8 @@ export default function ProductCard({ id, slug, title, price, imgSrc }: ProductC
               src={imgSrc} 
               alt={title} 
               fill 
+              sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
+              loading="lazy"
               style={{ objectFit: 'cover' }}
             />
           ) : (

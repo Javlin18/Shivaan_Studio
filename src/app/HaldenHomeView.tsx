@@ -39,7 +39,16 @@ function Card({ p, rank, wa }: { p: any; rank?: number; wa: string }) {
     <div className="card">
       <div style={{ position: "relative" }}>
         <Link href={link} className="ph" style={{ display:"block", position: "relative", backgroundColor: tone[name.length % 6] + "22" }}>
-          {p.image && <Image src={p.image} alt={name} fill style={{ objectFit: 'cover' }} />}
+          {p.image && (
+            <Image 
+              src={p.image} 
+              alt={name} 
+              fill 
+              sizes="(max-width: 768px) 50vw, (max-width: 1200px) 25vw, 20vw" 
+              loading="lazy" 
+              style={{ objectFit: 'cover' }} 
+            />
+          )}
           {p.new && <span className="badge">NEW</span>}
           {p.rating && <span className="rate">{p.rating}</span>}
           {rank !== undefined && <span className="rank">{rank + 1}</span>}
@@ -276,7 +285,7 @@ export default function HaldenHomeView({ config, products }: { config: any; prod
       <div className="hero" id="hero">
 
         {heroOn.map((h: any, i: number) => (
-          <div key={i} className={`hslide ${i === hIdx ? "on" : ""}`} style={{ cursor: h.fullLink ? 'pointer' : undefined }} onClick={() => { if (h.fullLink && h.link) { window.location.href = h.link; } }}>
+          <div key={i} className={`hslide ${i === hIdx ? "on" : ""}`} style={{ cursor: h.fullLink ? 'pointer' : undefined }} onClick={() => { if (h.fullLink && h.link) { router.push(h.link); } }}>
             
              {/* Render intrinsic structure via Grid layers */}
              {h.image && !h.mobileImage ? (

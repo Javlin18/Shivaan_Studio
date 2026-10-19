@@ -118,13 +118,13 @@ export default function DiscountPopup({
 const CSS = `
 .dp-ov{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));background:rgba(17,17,17,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:dp-fade .25s}
 @keyframes dp-fade{from{opacity:0}}@keyframes dp-rise{from{transform:translateY(12px)}}
-.dp-card{position:relative;width:min(100%,460px);max-height:100%;overflow:auto;background:#fff;color:#111;text-align:center;padding:52px 40px 30px;font:400 15px/1.5 var(--font-poppins),Poppins,system-ui,sans-serif;box-shadow:0 30px 80px rgba(0,0,0,.25);animation:dp-rise .25s}
+.dp-card{position:relative;width:min(100%,460px);max-height:100%;overflow:auto;background:#fff;color:#111;text-align:center;padding:52px 40px 30px;font:400 15px/1.5 Poppins,system-ui,sans-serif;box-shadow:0 30px 80px rgba(0,0,0,.25);animation:dp-rise .25s}
 .dp-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1;color:#6b6b6b;cursor:pointer}.dp-x:hover{color:#111}
 .dp-eye{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#6b6b6b;margin-bottom:14px}
-.dp-h{font:500 clamp(30px,7vw,42px)/1.1 var(--font-bodoni),var(--font-instrument),"Bodoni Moda","Instrument Serif",Georgia,serif;letter-spacing:.02em;margin:0 0 12px}
+.dp-h{font:500 clamp(30px,7vw,42px)/1.1 "Bodoni Moda","Instrument Serif",Georgia,serif;letter-spacing:.02em;margin:0 0 12px}
 .dp-p{color:#6b6b6b;margin:0 0 24px}
 .dp-in{display:block;width:100%;padding:14px 16px;border:1px solid #d8d8d8;border-radius:0;font:inherit;font-size:16px;color:#111;background:#fff;margin-bottom:12px}.dp-in:focus{outline:0;border-color:#221600}
-.dp-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border:0;background:#111;color:#fff;font:500 13px var(--font-poppins),Poppins,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}.dp-btn:hover{background:#333}.dp-btn:disabled{opacity:.6;cursor:default}
+.dp-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border:0;background:#111;color:#fff;font:500 13px Poppins,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}.dp-btn:hover{background:#333}.dp-btn:disabled{opacity:.6;cursor:default}
 .dp-no{margin-top:14px;background:none;border:0;color:#9a9a9a;font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 12px}.dp-no:hover{color:#111}
 .dp-fine{font-size:12px;color:#9a9a9a;margin:10px 0 0}
 .dp-err{color:#b3261e;font-size:13px;min-height:20px;margin:-2px 0 8px;text-align:left}

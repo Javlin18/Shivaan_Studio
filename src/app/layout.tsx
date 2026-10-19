@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Montserrat, Poppins, Bodoni_Moda, Instrument_Serif } from "next/font/google";
+import { Inter, Montserrat } from "next/font/google";
 import { headers } from "next/headers";
 import "./globals.css";
 import Header from "@/components/Header";
@@ -10,11 +10,8 @@ import { Toaster } from "react-hot-toast";
 import { CartProvider } from "@/context/CartContext";
 import { NextAuthProvider } from "@/components/NextAuthProvider";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const shivaan = Montserrat({ subsets: ["latin"], variable: "--font-shivaan", weight: "600", display: "swap" });
-const poppins = Poppins({ subsets: ["latin"], variable: "--font-poppins", weight: ["400", "500", "600"], display: "swap" });
-const bodoniModa = Bodoni_Moda({ subsets: ["latin"], variable: "--font-bodoni", weight: ["400", "500", "600"], display: "swap" });
-const instrumentSerif = Instrument_Serif({ subsets: ["latin"], variable: "--font-instrument", weight: "400", style: ["normal", "italic"], display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const shivaan = Montserrat({ subsets: ["latin"], variable: "--font-shivaan", weight: "600" });
 
 import ConvexClientProvider from "./ConvexClientProvider";
 import { ConvexHttpClient } from "convex/browser";
@@ -55,7 +52,7 @@ export default async function RootLayout({
 
   return (
     <html lang="en" className={`scroll-smooth ${isAdminDomain ? 'admin-system' : ''}`}>
-      <body className={`${inter.variable} ${shivaan.variable} ${poppins.variable} ${bodoniModa.variable} ${instrumentSerif.variable} antialiased`}>
+      <body className={`${inter.className} ${inter.variable} ${shivaan.variable} antialiased`}>
         <NextAuthProvider>
           <ConvexClientProvider>
             <CartProvider>

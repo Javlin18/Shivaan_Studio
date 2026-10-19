@@ -10,7 +10,7 @@ interface ProductCardProps {
   slug: string;
   title: string;
   price: string;
-  imgSrc: string;
+  imgSrc?: string;
 }
 
 export default function ProductCard({ id, slug, title, price, imgSrc }: ProductCardProps) {
@@ -39,8 +39,8 @@ export default function ProductCard({ id, slug, title, price, imgSrc }: ProductC
       
       setIsWished(!isWished);
       toast.success(isWished ? "Removed from Vault." : "Couture saved securely.", { id: mutationId });
-    } catch(err: any) {
-      toast.error(err.message, { id: mutationId });
+    } catch(err) {
+      toast.error(err instanceof Error ? err.message : "Failed to update vault", { id: mutationId });
     }
   };
 

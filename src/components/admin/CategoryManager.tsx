@@ -7,9 +7,19 @@ import { useMutation } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import { Id } from "../../../convex/_generated/dataModel";
 
-export default function CategoryManager({ initialCategories }: { initialCategories: any[] }) {
+export interface AdminCategory {
+  _id?: Id<"categories">;
+  id: string;
+  name: string;
+  slug: string;
+  parent_id?: Id<"categories"> | string | null;
+  sort_order?: number;
+  [key: string]: any;
+}
+
+export default function CategoryManager({ initialCategories }: { initialCategories: AdminCategory[] }) {
   const router = useRouter();
-  const [categories, setCategories] = useState(initialCategories);
+  const [categories, setCategories] = useState<AdminCategory[]>(initialCategories);
   
   const [newCatName, setNewCatName] = useState('');
   const [isAdding, setIsAdding] = useState(false);
@@ -38,29 +48,30 @@ export default function CategoryManager({ initialCategories }: { initialCategori
        setNewCatName('');
        setCategories([...categories, { id: mappedId, name: newCatName, slug: newSlug, created_at: new Date().toISOString() }]);
        router.refresh();
-    } catch(err: any) {
+    } catch {
        toast.error("Algorithm injection failed.", { id: toastId });
     } finally {
        setIsAdding(false);
     }
   };
 
-  const deleteCategory = async (id: string) => {
+  const deleteCategory = async (id?: string) => {
+    if (!id) return;
     if(!confirm("Are you absolutely certain? This will wipe this category from existence.")) return;
     
     const toastId = toast.loading("Executing delete algorithm...");
     try {
        await deleteCategoryAdmin({ id: id as Id<"categories"> });
        toast.success("Category deleted cleanly.", { id: toastId });
-       setCategories(categories.filter(c => c.id !== id));
+       setCategories(categories.filter(c => (c.id || c._id) !== id));
        router.refresh();
-    } catch(err: any) {
+    } catch {
        toast.error("Framework Error deleting node.", { id: toastId });
     }
   };
 
-  const saveEdit = async (id: string) => {
-     if(!editName) return setEditingId(null);
+  const saveEdit = async (id?: string) => {
+     if (!id || !editName) return setEditingId(null);
 
      const toastId = toast.loading("Rewriting definition name...");
      const newSlug = editName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -68,10 +79,10 @@ export default function CategoryManager({ initialCategories }: { initialCategori
      try {
        await updateCategoryAdmin({ id: id as Id<"categories">, name: editName, slug: newSlug });
        toast.success("Name securely committed.", { id: toastId });
-       setCategories(categories.map(c => c.id === id ? { ...c, name: editName, slug: newSlug } : c));
+       setCategories(categories.map(c => (c.id || c._id) === id ? { ...c, name: editName, slug: newSlug } : c));
        setEditingId(null);
        router.refresh();
-     } catch(err: any) {
+     } catch {
        toast.error("Sync Failure in Ledger.", { id: toastId });
      }
   };

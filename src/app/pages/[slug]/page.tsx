@@ -127,7 +127,7 @@ export default async function StaticPageProvider({ params }: { params: Promise<{
   // Convert double line breaks to paragraphs
   const renderedText = data.body.trim().split('\\n\\n').map((paragraph, index) => {
      // Bold markdown parsing natively
-     let parsed = paragraph.replace(/\\*\\*(.*?)\\*\\*/g, '<strong>$1</strong>');
+     const parsed = paragraph.replace(/\\*\\*(.*?)\\*\\*/g, '<strong>$1</strong>');
      return <p key={index} dangerouslySetInnerHTML={{ __html: parsed }} style={{ marginBottom: '24px', lineHeight: '1.8' }} />;
   });
 

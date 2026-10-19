@@ -44,7 +44,7 @@ export default function OrderActionTable({ orders }: { orders: any[] }) {
       
       toast.success("Ledger downloaded.", { id: toastId });
       setSelectedIds(new Set());
-    } catch(e) {
+    } catch(_e) {
       toast.error("Failed to execute export.", { id: toastId });
     }
   };
@@ -79,7 +79,6 @@ export default function OrderActionTable({ orders }: { orders: any[] }) {
              </tr>
           ) : (
             orders.map((order) => {
-              const isProcessing = order.status.toLowerCase() === 'processing';
               const ts = new Date(order.created_at);
               const dateStr = ts.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }).toUpperCase();
               const timeStr = ts.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
@@ -110,7 +109,7 @@ export default function OrderActionTable({ orders }: { orders: any[] }) {
                     <input 
                       type="checkbox"
                       checked={isSelected}
-                      onChange={(e) => toggleRow(order.id)}
+                      onChange={() => toggleRow(order.id)}
                       className="appearance-none w-3 h-3 border border-line checked:bg-ink cursor-pointer" 
                     />
                   </td>

@@ -17,6 +17,8 @@ function on<T extends { on?: boolean }>(arr: T[] | undefined): T[] {
   return (arr || []).filter(x => x.on !== false);
 }
 
+const SEARCH_WORDS = ["Kurta Set", "Sherwani", "Bandhgala", "Nehru Jacket", "Linen Shirt"] as const;
+
 const SVG_LOGO = (
   <svg width="0" height="0" style={{position:"absolute"}} aria-hidden="true" focusable="false">
     <symbol id="shv" viewBox="0 0 4200 4267">
@@ -179,14 +181,13 @@ export default function HaldenHomeView({ config, products }: { config: any; prod
   const [tIdx, setTIdx] = useState(0);
 
   /* search placeholder cycling */
-  const words = ["Kurta Set", "Sherwani", "Bandhgala", "Nehru Jacket", "Linen Shirt"];
   const [wi, setWi] = useState(0);
   const [searchVal, setSearchVal] = useState("");
   const [searchFocused, setSearchFocused] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    const t = setInterval(() => setWi(i => (i + 1) % words.length), 2500);
+    const t = setInterval(() => setWi(i => (i + 1) % SEARCH_WORDS.length), 2500);
     return () => clearInterval(t);
   }, []);
 
@@ -356,7 +357,7 @@ export default function HaldenHomeView({ config, products }: { config: any; prod
             </a>
           </div>
           <ul>
-            <li><b>Pick a piece</b><span>Tap "Customise" on any product and the message is pre-filled for you.</span></li>
+            <li><b>Pick a piece</b><span>Tap &ldquo;Customise&rdquo; on any product and the message is pre-filled for you.</span></li>
             <li><b>Chat with management</b><span>Share your measurements, fabric and timeline directly.</span></li>
             <li><b>Approve and wait</b><span>We confirm price and date before we cut.</span></li>
           </ul>

@@ -31,6 +31,12 @@ export default function ProductGallery({ images }: { images: string[] }) {
   return (
     <div className="product-mobile-wrapper" style={{ flex: 1.2, display: 'flex', gap: '24px', height: 'fit-content', position: 'relative' }}>
       <style dangerouslySetInnerHTML={{ __html: `
+        .product-mobile-track {
+          display: none;
+        }
+        .mobile-gallery-controls {
+          display: none;
+        }
         @media (max-width: 900px) {
           .product-mobile-wrapper {
             margin-top: -24px !important;
@@ -53,6 +59,9 @@ export default function ProductGallery({ images }: { images: string[] }) {
             flex: 0 0 100% !important;
             scroll-snap-align: center !important;
             position: relative;
+          }
+          .mobile-gallery-controls {
+            display: block !important;
           }
         }
       `}} />
@@ -112,7 +121,7 @@ export default function ProductGallery({ images }: { images: string[] }) {
             </div>
 
             {/* Mobile Scroll Engine perfectly isolated */}
-            <div ref={scrollRef} className="product-mobile-track mobile-only" style={{ zIndex: 1 }}>
+            <div ref={scrollRef} className="product-mobile-track" style={{ zIndex: 1 }}>
               {images.map((img, idx) => (
                  <div key={idx} className="product-mobile-slide" style={{ position: 'relative', width: '100%', height: '100%', flexShrink: 0 }}>
                     {img && img.trim() !== '' && (
@@ -124,7 +133,7 @@ export default function ProductGallery({ images }: { images: string[] }) {
 
             {/* Mobile UI Overlay Engine perfectly absolute safely OUT of the track */}
             {images.length > 1 && (
-              <div className="mobile-only" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 10 }}>
+              <div className="mobile-gallery-controls" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 10 }}>
                 
                 {/* Elegant Slider Arrows */}
                 <button onClick={() => slide('left')} style={{ pointerEvents: 'auto', position: 'absolute', top: '50%', left: '16px', transform: 'translateY(-50%)', width: '32px', height: '32px', borderRadius: '50%', background: 'rgba(255,255,255,0.7)', color: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}>

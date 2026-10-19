@@ -74,7 +74,7 @@ const dispatchEtherealOTP = async (email: string, otp: string) => {
   // 3. Ethereal Dynamic Dev Sandbox
   } else {
     isDevMock = true;
-    let testAccount = await nodemailer.createTestAccount();
+    const testAccount = await nodemailer.createTestAccount();
     transporter = nodemailer.createTransport({
       host: "smtp.ethereal.email",
       port: 587,
@@ -86,7 +86,7 @@ const dispatchEtherealOTP = async (email: string, otp: string) => {
     });
   }
 
-  let info = await transporter.sendMail({
+  const info = await transporter.sendMail({
     from: process.env.BREVO_SENDER_EMAIL || process.env.FROM_EMAIL || '"Shivaan Couture Security" <noreply@shivaan.in>',
     to: email,
     subject: `Shivaan Security Key: ${otp}`,
@@ -131,7 +131,7 @@ export async function POST(req: Request) {
        }
 
        // Deep Protocol Handshake: Abstract API Enterprise Validation Firewall
-       let abstractValid = true;
+       const abstractValid = true;
        if (process.env.ABSTRACT_API_KEY) {
           try {
              // Dispatch direct synchronous query to Abstract Global Networks

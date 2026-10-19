@@ -3,8 +3,8 @@ import FilterBar from "@/components/FilterBar";
 import { ConvexHttpClient } from "convex/browser";
 import { api } from "../../../convex/_generated/api";
 import Link from "next/link";
-import { unstable_cache } from "next/cache";
 
+export const revalidate = 60;
 const client = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
 
 const getCachedCategories = async () => {
@@ -16,22 +16,31 @@ const getCachedCategories = async () => {
     }
   };
 
+interface CatalogCategory {
+  id?: string;
+  _id?: string;
+  name: string;
+  slug: string;
+  parent_id?: string | null;
+  sort_order?: number;
+}
+
 export default async function CatalogPage({ searchParams }: { searchParams: Promise<{ category?: string, q?: string, view?: string }> }) {
   const { category, q, view } = await searchParams;
   
-  let activeCategoryObj: any = null;
-  let activeParentObj: any = null;
-  const allCategories: any[] = await getCachedCategories();
+  let activeCategoryObj: CatalogCategory | null = null;
+  let activeParentObj: CatalogCategory | null = null;
+  const allCategories: CatalogCategory[] = await getCachedCategories();
 
   let derivedView = view;
   if (!derivedView && category) {
-      activeCategoryObj = allCategories.find((c: any) => c.slug === category);
+      activeCategoryObj = allCategories.find((c) => c.slug === category) || null;
       if (activeCategoryObj && activeCategoryObj.parent_id) {
-         activeParentObj = allCategories.find((c: any) => c.id === activeCategoryObj.parent_id);
+         activeParentObj = allCategories.find((c) => (c.id || c._id) === activeCategoryObj?.parent_id) || null;
          if (activeParentObj) derivedView = activeParentObj.slug;
       }
   } else if (derivedView) {
-      activeParentObj = allCategories.find((c: any) => c.slug === derivedView);
+      activeParentObj = allCategories.find((c) => c.slug === derivedView) || null;
   }
 
   const getCachedProducts = async () => {
@@ -47,14 +56,14 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
       }
     };
 
-  let products = await getCachedProducts();
+  const products = await getCachedProducts();
 
   let activeSubcategories: {slug: string, name: string}[] = [];
   if (activeParentObj) {
      activeSubcategories = allCategories
-        .filter((c: any) => c.parent_id === activeParentObj.id)
-        .sort((a,b) => a.sort_order - b.sort_order)
-        .map((c: any) => ({ slug: c.slug, name: c.name }));
+        .filter((c) => (c.parent_id === (activeParentObj?.id || activeParentObj?._id)))
+        .sort((a, b) => ((a.sort_order ?? 0) - (b.sort_order ?? 0)))
+        .map((c) => ({ slug: c.slug, name: c.name }));
   }
 
   return (
@@ -118,7 +127,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
               <p style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.2em' }}>No products available at this time.</p>
            </div>
         ) : (
-          products.map((product: any) => (
+          products.map((product) => (
             <ProductCard
               key={product.id}
               id={product.id}

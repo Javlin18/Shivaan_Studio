@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ConvexHttpClient } from "convex/browser";
 import { api } from "../../../../convex/_generated/api";
 import { Id } from "../../../../convex/_generated/dataModel";
-import ProductInteraction from "@/components/ProductInteraction";
+import ProductInteraction, { ProductColor } from "@/components/ProductInteraction";
 import ProductGallery from "@/components/ProductGallery";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -30,6 +30,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
+export const revalidate = 60;
+
 export default async function ProductDetailPage({ params, searchParams }: { params: Promise<{ slug: string }>, searchParams: Promise<{ color?: string }> }) {
   const { slug } = await params;
   const { color } = await searchParams;
@@ -39,35 +41,38 @@ export default async function ProductDetailPage({ params, searchParams }: { para
   if (!product) return notFound();
 
   // Parse color mapping dynamically from server payload
-  let colors: any[] = [];
-  const prodColors = (product as any).colors;
-  try { if (prodColors) colors = typeof prodColors === 'string' ? JSON.parse(prodColors) : prodColors; } catch(e) {}
+  let colors: ProductColor[] = [];
+  const prodColors = (product as { colors?: ProductColor[] | string }).colors;
+  try { if (prodColors) colors = (typeof prodColors === 'string' ? JSON.parse(prodColors) : prodColors) as ProductColor[]; } catch {}
   
   // Validate active color mapping structurally
-  const activeColor = colors.find((c: any) => c.name.toLowerCase() === color?.toLowerCase()) || null;
+  const activeColor = colors.find((c) => c.name.toLowerCase() === color?.toLowerCase()) || null;
 
-  // Filter gallery natively via Convex Endpoints
-  const mediaRows = await client.query(api.catalog.getProductMedia, { 
-       productId: product.id as Id<"products">, 
-       color: activeColor ? activeColor.name : undefined 
-  });
+  // Run media and suggested cross-sell queries in parallel
+  const [mediaRows, suggested] = await Promise.all([
+    client.query(api.catalog.getProductMedia, { 
+      productId: product.id as Id<"products">, 
+      color: activeColor ? activeColor.name : undefined 
+    }),
+    client.query(api.catalog.getSuggestions, { 
+      currentProductId: product.id as Id<"products"> 
+    })
+  ]);
 
   // Construct final server gallery (if color has no hero, fallback to base)
-  const baseImg = activeColor && activeColor.baseHeroUrl ? activeColor.baseHeroUrl : product.base_img;
-  let galleryImages = [baseImg];
+  const baseImg = ((activeColor && (activeColor.baseHeroUrl as string)) || product.base_img || "") as string;
+  let galleryImages: string[] = [baseImg];
   
   if (activeColor && mediaRows.length > 0) {
-      galleryImages = [...mediaRows];
-      if (activeColor.baseHeroUrl && !galleryImages.includes(activeColor.baseHeroUrl)) {
-         galleryImages.unshift(activeColor.baseHeroUrl);
+      galleryImages = [...(mediaRows as string[])];
+      if (activeColor.baseHeroUrl && !galleryImages.includes(activeColor.baseHeroUrl as string)) {
+         galleryImages.unshift(activeColor.baseHeroUrl as string);
       }
   } else if (!activeColor) {
-      galleryImages = [baseImg, ...mediaRows];
+      galleryImages = [baseImg, ...(mediaRows as string[])];
   }
   
-  galleryImages = galleryImages.filter(img => img && img.trim() !== '');
-  
-  const suggested = await client.query(api.catalog.getSuggestions, { currentProductId: product.id as Id<"products"> });
+  galleryImages = galleryImages.filter((img): img is string => typeof img === 'string' && img.trim() !== '');
 
   return (
     <>
@@ -92,7 +97,15 @@ export default async function ProductDetailPage({ params, searchParams }: { para
           <span className="text-secondary" style={{ fontSize: '14px', display: 'block' }}>{activeColor && activeColor.price_string ? activeColor.price_string : product.price}</span>
         </div>
 
-        <ProductInteraction product={product} activeColor={activeColor} colors={colors} />
+        <ProductInteraction 
+          product={{
+            ...product,
+            colors,
+            base_img: product.base_img || ""
+          }} 
+          activeColor={activeColor} 
+          colors={colors} 
+        />
 
       </div>
     </main>
@@ -106,7 +119,7 @@ export default async function ProductDetailPage({ params, searchParams }: { para
           `}} />
           <h2 style={{ marginBottom: '24px', textAlign: 'center', fontSize: '15px', letterSpacing: '0.15em', fontWeight: 400 }}>RECOMMENDATIONS</h2>
           <div className="rec-grid">
-            {suggested.map((item: any) => (
+            {suggested.map((item) => (
               <Link href={`/catalog/${item.slug}`} key={item.id} style={{ display: 'flex', flexDirection: 'column', textDecoration: 'none', color: 'inherit' }}>
                 <div style={{ position: 'relative', aspectRatio: '3/4', background: 'var(--color-studio)', marginBottom: '16px' }}>
                   {item.base_img && item.base_img.trim() !== '' ? (

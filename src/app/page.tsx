@@ -3,9 +3,7 @@ import HaldenHomeView from './HaldenHomeView';
 import { ConvexHttpClient } from "convex/browser";
 import { api } from "../../convex/_generated/api";
 
-import { unstable_cache } from "next/cache";
-
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 const client = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
 
 const getCachedConfig = async () => {
@@ -30,24 +28,24 @@ const getCachedProducts = async () => {
   };
 
 export default async function Home() {
-  let config: any = await getCachedConfig();
-  let products: any[] = await getCachedProducts();
+  const [cachedConfig, products] = await Promise.all([
+    getCachedConfig(),
+    getCachedProducts()
+  ]);
 
   // Fallback layout algorithm retaining exact layout boundaries structurally mapped!
-  if (!config) {
-    config = {
-      settings: { whatsapp: '910000000000', handle: '@shivaan.studio', announce: '' },
-      hero: [{ title: 'Linen\nBeyond\nSummers', sub: 'Effortless. Refined. Timeless.', btn: 'Shop now', link: '#new', image: '', on: true }],
-      occasions: [],
-      banner: null,
-      products: [],
-      tabs: [],
-      sliders: [],
-      reviews: [],
-      instagram: [],
-      socials: [],
-    };
-  }
+  const config = cachedConfig || {
+    settings: { whatsapp: '910000000000', handle: '@shivaan.studio', announce: '' },
+    hero: [{ title: 'Linen\nBeyond\nSummers', sub: 'Effortless. Refined. Timeless.', btn: 'Shop now', link: '#new', image: '', on: true }],
+    occasions: [],
+    banner: null,
+    products: [],
+    tabs: [],
+    sliders: [],
+    reviews: [],
+    instagram: [],
+    socials: [],
+  };
 
   return <HaldenHomeView config={config} products={products} />;
 }

@@ -1,11 +1,11 @@
 /* ─── Halden Storefront CSS — faithfully ported from halden-home.html ─── */
-:root{--bg:#fff;--ink:#111;--mute:#6b6b6b;--line:#e8e8e8;--soft:#f7f7f7;--wa:#25d366;--brand:#221600}
+:root{--bg:#fff;--ink:#111;--mute:#6b6b6b;--line:#e8e8e8;--soft:#f7f7f7;--wa:#25d366;--brand:#221600;--font-poppins-base:var(--font-poppins),Poppins,system-ui,sans-serif;--font-serif-base:var(--font-bodoni),var(--font-instrument),"Bodoni Moda","Instrument Serif",serif}
 .hr *{box-sizing:border-box;margin:0}
-.hr{background:var(--bg);color:var(--ink);font:400 15px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+.hr{background:var(--bg);color:var(--ink);font-family:var(--font-poppins-base);font-size:15px;line-height:1.5;overflow-x:clip;padding-bottom:96px}
 .hr a{color:inherit;text-decoration:none}
 .hr button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 .hr :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.hr i.s{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+.hr i.s{font-family:var(--font-instrument),"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
 /* header */
 .hr header{position:sticky;top:env(safe-area-inset-top,0px);background:rgba(255,255,255,.93);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);z-index:40;border-bottom:1px solid var(--line);transition:box-shadow .25s}
 .hr header.sc{box-shadow:0 8px 28px rgba(34,22,0,.08)}
@@ -20,7 +20,7 @@
 .hr .hmenu{grid-area:m;display:none;width:42px;height:42px;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--brand);background:#fff;transition:border-color .2s,background .2s}
 .hr .hmenu:hover,.hr .hmenu:active{border-color:var(--brand);background:var(--soft)}
 .hr .hmenu svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
-.hr .hlogo{grid-area:l;font:500 28px "Bodoni Moda","Instrument Serif",serif;letter-spacing:.24em;text-align:center;display:flex;align-items:center;justify-content:center;gap:14px}
+.hr .hlogo{grid-area:l;font:500 28px var(--font-serif-base);letter-spacing:.24em;text-align:center;display:flex;align-items:center;justify-content:center;gap:14px}
 .hr .hlogo .mk{width:54px;height:54px;flex:none}
 .hr .hlogo span{text-align:left;line-height:1.1}
 .hr .hlogo small{display:block;font:400 10px Poppins;letter-spacing:.2em;color:var(--mute);margin-top:-4px}
@@ -123,7 +123,7 @@
 .hr .fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:var(--wa);display:grid;place-items:center;z-index:30;color:#fff;box-shadow:0 4px 14px #0003}
 .hr .fab svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.7}
 /* ft logo */
-.hr .logo-ft{display:flex;align-items:center;justify-content:flex-start;gap:14px;font:500 22px "Bodoni Moda","Instrument Serif",serif;letter-spacing:.24em;color:var(--ink);margin-bottom:12px;padding:0}
+.hr .logo-ft{display:flex;align-items:center;justify-content:flex-start;gap:14px;font:500 22px var(--font-serif-base);letter-spacing:.24em;color:var(--ink);margin-bottom:12px;padding:0}
 .hr .logo-ft .mk{width:40px;height:40px;flex:none}
 .hr .logo-ft span{text-align:left;line-height:1.1}
 .hr .logo-ft small{display:block;font:400 10px Poppins;letter-spacing:.2em;color:var(--mute);margin-top:-4px}

@@ -213,6 +213,15 @@ export default function CMSBuilder({ initialConfig, allProducts = [] }: { initia
   const fileRef = useRef<HTMLInputElement>(null);
   const upsertBlock = useMutation(api.admin.upsertCmsBlock);
 
+  /* toast */
+  const [toastMsg, setToastMsg] = useState("");
+  const toastTimer = useRef<NodeJS.Timeout | null>(null);
+  const toast = useCallback((m: string) => {
+    setToastMsg(m);
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToastMsg(""), 2500);
+  }, []);
+
   /* dirty guard — matches window.onbeforeunload in original */
   useEffect(() => {
     const handler = (e: BeforeUnloadEvent) => {
@@ -221,19 +230,6 @@ export default function CMSBuilder({ initialConfig, allProducts = [] }: { initia
     window.addEventListener("beforeunload", handler);
     return () => window.removeEventListener("beforeunload", handler);
   }, [dirty]);
-
-  /* Keyboard shortcut: Ctrl+S / Cmd+S → save */
-  useEffect(() => {
-    const handler = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 's') {
-        e.preventDefault();
-        if (dirty && !saving) save();
-      }
-    };
-    window.addEventListener('keydown', handler);
-    return () => window.removeEventListener('keydown', handler);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dirty, saving]);
 
   const mark = useCallback((newS: Cfg) => { setS(newS); setDirty(true); setStatus("Unsaved changes"); }, []);
 
@@ -253,7 +249,7 @@ export default function CMSBuilder({ initialConfig, allProducts = [] }: { initia
   }, []);
 
   /* Save → Network Graph Node */
-  const save = async () => {
+  const save = useCallback(async () => {
     if (saving) return;
     setSaving(true);
     setStatus('Saving…');
@@ -274,7 +270,19 @@ export default function CMSBuilder({ initialConfig, allProducts = [] }: { initia
     } finally {
       setSaving(false);
     }
-  };
+  }, [saving, upsertBlock, S, toast]);
+
+  /* Keyboard shortcut: Ctrl+S / Cmd+S → save */
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+        e.preventDefault();
+        if (dirty && !saving) save();
+      }
+    };
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
+  }, [dirty, saving, save]);
 
   /* Export → download JSON */
   const exportCfg = () => {
@@ -310,14 +318,6 @@ export default function CMSBuilder({ initialConfig, allProducts = [] }: { initia
     setStatus("Unsaved changes");
   };
 
-  /* toast */
-  const [toastMsg, setToastMsg] = useState("");
-  const toastTimer = useRef<any>(null);
-  const toast = (m: string) => {
-    setToastMsg(m);
-    if (toastTimer.current) clearTimeout(toastTimer.current);
-    toastTimer.current = setTimeout(() => setToastMsg(""), 2500);
-  };
 
   /* Generic list section (hero, occasions, products, reviews, instagram, socials) */
   const ListSection = ({ secKey }: { secKey: string }) => {

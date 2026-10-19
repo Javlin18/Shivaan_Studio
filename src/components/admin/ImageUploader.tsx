@@ -1,11 +1,7 @@
 "use client";
 
 import React, { useState, useRef } from "react";
-import { useMutation } from "convex/react";
-import { api } from "../../../convex/_generated/api";
-import { Id } from "../../../convex/_generated/dataModel";
 import toast from "react-hot-toast";
-import Image from "next/image";
 
 export default function ImageUploader({ 
   value, 

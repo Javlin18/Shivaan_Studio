@@ -236,7 +236,7 @@ export default function EditProductForm({ product, baseVariants, categories, bas
                          <div className={`w-10 h-5 rounded-full p-1 transition-colors ${formData.is_new_badge ? 'bg-[#556B2F]' : 'bg-gray-300'}`}>
                            <div className={`w-3 h-3 bg-white rounded-full transition-transform ${formData.is_new_badge ? 'translate-x-5' : 'translate-x-0'}`} />
                          </div>
-                         <span className="text-xs uppercase font-display font-medium tracking-widest text-ink/70 group-hover:text-ink">Display "NEW" Storefront Badge</span>
+                         <span className="text-xs uppercase font-display font-medium tracking-widest text-ink/70 group-hover:text-ink">Display &ldquo;NEW&rdquo; Storefront Badge</span>
                          <input 
                            type="checkbox" 
                            checked={formData.is_new_badge}

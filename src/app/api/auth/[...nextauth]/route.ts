@@ -1,6 +1,7 @@
 import NextAuth, { AuthOptions, Session } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
+import { authenticator } from "otplib";
 import { ConvexHttpClient } from "convex/browser";
 import { api } from "../../../../../convex/_generated/api";
 
@@ -53,23 +54,10 @@ export const authOptions: AuthOptions = {
             // Native TOTP Handshake
             if (!credentials?.totp) throw new Error("TOTP Authentication Array Missing.");
             
-            let totpSecret = process.env.ADMIN_2FA_SECRET;
-            if (!totpSecret) {
-               // Fallback hardware read if NextJS cache fails to map new variables rapidly
-               const fs = require('fs');
-               const path = require('path');
-               try {
-                  const envBytes = fs.readFileSync(path.join(process.cwd(), '.env.local'), 'utf8');
-                  const match = envBytes.match(/ADMIN_2FA_SECRET=(.+)/);
-                  if (match) totpSecret = match[1].trim();
-               } catch(e) {}
-            }
-            
+            const totpSecret = (process.env.ADMIN_2FA_SECRET || "").trim();
             if (!totpSecret) throw new Error("System Architecture Error: Master 2FA Key Missing.");
 
-            const { authenticator } = require('otplib');
             const isValid = authenticator.check(credentials.totp, totpSecret);
-            
             if (!isValid) throw new Error("Google Authenticator verification denied.");
 
             return {

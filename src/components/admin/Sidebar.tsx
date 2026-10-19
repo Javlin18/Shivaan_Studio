@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
-import AccurateLogo from "./AccurateLogo";
 import Image from "next/image";
 
 const ROUTE_MODULES_MAIN = [
@@ -24,50 +23,50 @@ const ROUTE_MODULES_SALES = [
   { href: "/", label: "Shop", icon: <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg> }
 ];
 
+function NavItem({ label, href, icon, pathname }: { label: string; href: string; icon?: React.ReactNode; pathname: string | null }) {
+  // Because products triggers /products/* we do a loose include match for sub-routes
+  const isActive = href === "/products" ? (pathname?.includes("/products") || false) : pathname === href;
+  return (
+    <Link 
+      href={href}
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: '12px',
+        padding: '10px 24px',
+        fontSize: '11px',
+        fontWeight: isActive ? 600 : 500,
+        color: isActive ? 'var(--color-dark)' : 'var(--color-text-secondary)',
+        background: isActive ? 'rgba(0,0,0,0.03)' : 'transparent',
+        borderLeft: isActive ? '2px solid var(--color-dark)' : '2px solid transparent',
+        textTransform: 'uppercase',
+        letterSpacing: '0.1em',
+        cursor: 'pointer',
+        textDecoration: 'none',
+        transition: 'all 0.2s ease'
+      }}
+      onMouseEnter={(e) => {
+         if (!isActive) e.currentTarget.style.background = 'rgba(0,0,0,0.015)';
+      }}
+      onMouseLeave={(e) => {
+         if (!isActive) e.currentTarget.style.background = 'transparent';
+      }}
+    >
+      {icon && <span style={{ opacity: isActive ? 1 : 0.6 }}>{icon}</span>}
+      {label}
+    </Link>
+  );
+}
+
 export default function Sidebar() {
   const pathname = usePathname();
-
-  const NavItem = ({ label, href, icon }: { label: string, href: string, icon?: React.ReactNode }) => {
-    // Because products triggers /products/* we do a loose include match for sub-routes
-    const isActive = href === "/products" ? (pathname?.includes("/products") || false) : pathname === href;
-    return (
-      <Link 
-        href={href}
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '12px',
-          padding: '10px 24px',
-          fontSize: '11px',
-          fontWeight: isActive ? 600 : 500,
-          color: isActive ? 'var(--color-dark)' : 'var(--color-text-secondary)',
-          background: isActive ? 'rgba(0,0,0,0.03)' : 'transparent',
-          borderLeft: isActive ? '2px solid var(--color-dark)' : '2px solid transparent',
-          textTransform: 'uppercase',
-          letterSpacing: '0.1em',
-          cursor: 'pointer',
-          textDecoration: 'none',
-          transition: 'all 0.2s ease'
-        }}
-        onMouseEnter={(e) => {
-           if (!isActive) e.currentTarget.style.background = 'rgba(0,0,0,0.015)';
-        }}
-        onMouseLeave={(e) => {
-           if (!isActive) e.currentTarget.style.background = 'transparent';
-        }}
-      >
-        {icon && <span style={{ opacity: isActive ? 1 : 0.6 }}>{icon}</span>}
-        {label}
-      </Link>
-    );
-  };
 
   return (
     <aside style={{ 
       flex: '0 0 240px', 
       position: 'sticky', 
       top: 0, 
-      height: 'calc(100vh / 0.9)', 
+      height: '100vh', 
       borderRight: '1px solid var(--color-lines)',
       display: 'flex',
       flexDirection: 'column',
@@ -97,14 +96,14 @@ export default function Sidebar() {
         <nav style={{ display: 'flex', flexDirection: 'column', marginBottom: '32px' }}>
            <h4 style={{ fontSize: '9px', textTransform: 'uppercase', letterSpacing: '0.2em', color: 'var(--color-text-secondary)', marginBottom: '12px', padding: '0 24px' }}>Terminal</h4>
            {ROUTE_MODULES_MAIN.map((link) => (
-              <NavItem key={link.href} href={link.href} label={link.label} icon={link.icon} />
+              <NavItem key={link.href} href={link.href} label={link.label} icon={link.icon} pathname={pathname} />
            ))}
         </nav>
 
         <nav style={{ display: 'flex', flexDirection: 'column', marginBottom: '32px' }}>
            <h4 style={{ fontSize: '9px', textTransform: 'uppercase', letterSpacing: '0.2em', color: 'var(--color-text-secondary)', marginBottom: '12px', padding: '0 24px' }}>Gateways</h4>
            {ROUTE_MODULES_SALES.map((link) => (
-              <NavItem key={link.href} href={link.href} label={link.label} icon={link.icon} />
+              <NavItem key={link.href} href={link.href} label={link.label} icon={link.icon} pathname={pathname} />
            ))}
         </nav>
       </div>
@@ -122,6 +121,7 @@ export default function Sidebar() {
            <NavItem 
               href="/settings" 
               label="System Settings" 
+              pathname={pathname}
               icon={<svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>}
            />
            <button 

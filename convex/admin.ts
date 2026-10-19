@@ -130,7 +130,7 @@ export const getOrdersAdmin = query({
      const payload = await Promise.all(orders.map(async (o) => {
         // Users are loosely mapped via `o.user_id` which might be a string (email)
         let client_name = "Guest User";
-        let client_email = o.user_id;
+        const client_email = o.user_id;
 
         const profile = await ctx.db.query("users")
            .withIndex("by_email", q => q.eq("email", o.user_id))

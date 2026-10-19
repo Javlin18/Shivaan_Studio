@@ -38,7 +38,7 @@ export const verifyOTP = mutation({
 export const syncGoogleUser = mutation({
   args: { email: v.string(), name: v.optional(v.string()) },
   handler: async (ctx, args) => {
-     let user = await ctx.db.query("users").withIndex("by_email", q => q.eq("email", args.email)).first();
+     const user = await ctx.db.query("users").withIndex("by_email", q => q.eq("email", args.email)).first();
      
      if (!user) {
         const _id = await ctx.db.insert("users", {
@@ -66,7 +66,7 @@ export const getUserForAuth = query({
 export const upsertRegistrationOTP = mutation({
    args: { email: v.string(), passwordHash: v.string(), otpCode: v.string(), expirySpanSeconds: v.number() },
    handler: async (ctx, args) => {
-      let user = await ctx.db.query("users").withIndex("by_email", q => q.eq("email", args.email)).first();
+      const user = await ctx.db.query("users").withIndex("by_email", q => q.eq("email", args.email)).first();
       const expiryTime = Date.now() + args.expirySpanSeconds * 1000;
 
       if (!user) {
@@ -92,7 +92,7 @@ export const upsertRegistrationOTP = mutation({
 export const upsertLoginOTP = mutation({
    args: { email: v.string(), otpCode: v.string(), expirySpanSeconds: v.number() },
    handler: async (ctx, args) => {
-      let user = await ctx.db.query("users").withIndex("by_email", q => q.eq("email", args.email)).first();
+      const user = await ctx.db.query("users").withIndex("by_email", q => q.eq("email", args.email)).first();
       if (!user) throw new Error("Identity unrecognizable in identity matrix.");
       
       const expiryTime = Date.now() + args.expirySpanSeconds * 1000;

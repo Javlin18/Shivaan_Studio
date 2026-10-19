@@ -7,7 +7,36 @@ import { useRouter, usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
 import SizeGuideDrawer from "./SizeGuideDrawer";
 
-export default function ProductInteraction({ product, activeColor, colors = [] }: { product: any, activeColor?: any, colors?: any[] }) {
+export interface ProductColor {
+  name: string;
+  hex?: string;
+  img_url?: string;
+  price_string?: string;
+  mediaUrls?: string[];
+  [key: string]: any;
+}
+
+export interface ProductDetail {
+  id: string;
+  slug: string;
+  title: string;
+  price: string;
+  description?: string;
+  sizes?: string[];
+  base_img: string;
+  colors?: ProductColor[] | string;
+  [key: string]: any;
+}
+
+export default function ProductInteraction({ 
+  product, 
+  activeColor, 
+  colors = [] 
+}: { 
+  product: ProductDetail; 
+  activeColor?: ProductColor | null; 
+  colors?: ProductColor[]; 
+}) {
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const [isSizeGuideOpen, setIsSizeGuideOpen] = useState(false);
   const { addToCart, setIsCartOpen } = useCart();
@@ -22,7 +51,7 @@ export default function ProductInteraction({ product, activeColor, colors = [] }
          <div style={{ marginBottom: '32px' }}>
              <span style={{ fontSize: '12px', letterSpacing: '0.05em', display: 'block', marginBottom: '12px', textTransform: 'uppercase' }}>COLOUR VARIATIONS</span>
               <div style={{ display: 'flex', gap: '12px' }}>
-                {colors.map((c: any, i: number) => {
+                {colors.map((c: ProductColor, i: number) => {
                    const isSelected = activeColor ? activeColor.name === c.name : i === 0;
                    return (
                       <button 
@@ -123,7 +152,7 @@ export default function ProductInteraction({ product, activeColor, colors = [] }
           <p className="text-secondary" style={{ lineHeight: '1.6', fontSize: '13px' }}>
             {product.description || "Antique gold net lehenga adorned with floral embroidery in layered gold tones, enriched with pearls and mixed stones. Finished with a richly embellished blouse and a scalloped veil."}
           </p>
-          <p className="text-secondary" style={{ marginTop: '12px', fontSize: '13px' }}>Model Height: 6'3"</p>
+          <p className="text-secondary" style={{ marginTop: '12px', fontSize: '13px' }}>Model Height: 6&apos;3&quot;</p>
         </div>
       {/* Static CTAs - No Sticky Footer */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '48px' }}>

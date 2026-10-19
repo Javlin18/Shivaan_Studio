@@ -79,7 +79,7 @@ export const getProductMedia = query({
   args: { productId: v.id("products"), color: v.optional(v.string()) },
   handler: async (ctx, args) => {
     // Emulates physical LEFT JOIN conditional mapping
-    let media = await ctx.db.query("product_media")
+    const media = await ctx.db.query("product_media")
       .withIndex("by_product", q => q.eq("product_id", args.productId))
       .collect();
 

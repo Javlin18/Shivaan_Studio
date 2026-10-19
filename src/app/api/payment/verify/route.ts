@@ -15,16 +15,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Missing cryptographic payload fields. Verification blocked." }, { status: 400 });
     }
 
-    let secret = process.env.RAZORPAY_KEY_SECRET;
-    
-    const fs = require('fs');
-    const path = require('path');
-    try {
-        const envData = fs.readFileSync(path.join(process.cwd(), '.env.local'), 'utf-8');
-        const sMatch = envData.match(/RAZORPAY_KEY_SECRET=(.+)/);
-        if (sMatch) secret = sMatch[1].trim();
-    } catch(e) {}
-
+    const secret = (process.env.RAZORPAY_KEY_SECRET || "").trim();
     if (!secret) {
        console.error("RAZORPAY_KEY_SECRET missing from environment.");
        return NextResponse.json({ error: "Internal server misconfiguration." }, { status: 500 });

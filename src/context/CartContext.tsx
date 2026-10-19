@@ -57,9 +57,16 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   // Mount logic: Hydrate from universal cache instantly (Offline First Rendering)
   useEffect(() => {
-    const rawCache = localStorage.getItem('shivaan_cart_universal');
-    if (rawCache) {
-      setOfflineCart(JSON.parse(rawCache));
+    try {
+      const rawCache = localStorage.getItem('shivaan_cart_universal');
+      if (rawCache) {
+        const parsed = JSON.parse(rawCache);
+        setTimeout(() => {
+          setOfflineCart(parsed);
+        }, 0);
+      }
+    } catch {
+      // Fallback silently if cache is unreadable
     }
   }, []);
 

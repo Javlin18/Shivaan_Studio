@@ -31,14 +31,14 @@ export default function OrderStatusController({ orderId, currentStatus }: { orde
     setUpdating(true);
     
     let toastId;
-    try { toastId = toast.loading("Mutating Logistics Engine..."); } catch(err){}
+    try { toastId = toast.loading("Mutating Logistics Engine..."); } catch {}
     
     try {
        await updateStatus({ orderId: orderId as Id<"orders">, status: newTarget });
-       try { toast.success(`Status explicitly locked to ${newTarget}`, { id: toastId }); } catch(err){}
+       try { toast.success(`Status explicitly locked to ${newTarget}`, { id: toastId }); } catch {}
        router.refresh(); 
-    } catch (e: any) {
-       try { toast.error("Framework Error updating node.", { id: toastId }); } catch(err){}
+    } catch {
+       try { toast.error("Framework Error updating node.", { id: toastId }); } catch {}
        setVal(currentStatus);
     } finally {
        setUpdating(false);
@@ -53,14 +53,14 @@ export default function OrderStatusController({ orderId, currentStatus }: { orde
     }
     
     let toastId;
-    try { toastId = toast.loading("Eradicating Ledger..."); } catch(err){}
+    try { toastId = toast.loading("Eradicating Ledger..."); } catch {}
     
     try {
       await destroyOrder({ orderId: orderId as Id<"orders"> });
-      try { toast.success("Order destroyed securely.", { id: toastId }); } catch(err){}
+      try { toast.success("Order destroyed securely.", { id: toastId }); } catch {}
       router.push('/orders');
-    } catch(e) {
-      try { toast.error("Framework Error deleting node.", { id: toastId }); } catch(err){}
+    } catch {
+      try { toast.error("Framework Error deleting node.", { id: toastId }); } catch {}
       setDeleteStage(0);
     }
   };

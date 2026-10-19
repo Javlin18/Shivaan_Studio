@@ -34,7 +34,7 @@ export default async function WishlistPage() {
         </div>
       ) : (
         <div className="grid-4">
-          {wishlist.map((product: any) => (
+          {wishlist.map((product) => (
             <ProductCard
               key={product.id}
               id={product.id || ""}

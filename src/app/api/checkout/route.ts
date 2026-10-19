@@ -30,17 +30,8 @@ export async function POST(req: Request) {
     });
 
     // Razorpay External Order Integration
-    let rzpKey = process.env.RAZORPAY_KEY_ID as string;
-    let rzpSecret = process.env.RAZORPAY_KEY_SECRET as string;
-    
-    const fs = require('fs');
-    try {
-        const envData = fs.readFileSync('/Users/apple/Desktop/shivan.in/.env.local', 'utf-8');
-        const kMatch = envData.match(/RAZORPAY_KEY_ID=(.+)/);
-        const sMatch = envData.match(/RAZORPAY_KEY_SECRET=(.+)/);
-        if (kMatch) rzpKey = kMatch[1].trim();
-        if (sMatch) rzpSecret = sMatch[1].trim();
-    } catch(e) {}
+    const rzpKey = (process.env.RAZORPAY_KEY_ID || "").trim();
+    const rzpSecret = (process.env.RAZORPAY_KEY_SECRET || "").trim();
 
     const razorpayInstance = new Razorpay({
       key_id: rzpKey,

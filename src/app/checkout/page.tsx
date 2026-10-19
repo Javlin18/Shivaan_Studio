@@ -39,10 +39,12 @@ export default function CheckoutPage() {
   // Auto-populate email and phone from active logged-in session and secure vault
   useEffect(() => {
     if (session?.user?.email && !email) {
-      setEmail(session.user.email);
+      const userEmail = session.user.email;
+      setTimeout(() => setEmail(userEmail), 0);
     }
     if (vault?.profile?.phone && !phone) {
-      setPhone(vault.profile.phone);
+      const userPhone = vault.profile.phone;
+      setTimeout(() => setPhone(userPhone), 0);
     }
   }, [session?.user?.email, email, vault?.profile?.phone, phone]);
 

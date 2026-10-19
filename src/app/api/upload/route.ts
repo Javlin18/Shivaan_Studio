@@ -38,7 +38,7 @@ export async function POST(req: NextRequest) {
       .toBuffer();
 
     const uuid = crypto.randomUUID();
-    const key = `products/${uuid}.webp`;
+    const key = `products/v2/${uuid}.webp`;
 
     await s3.send(
       new PutObjectCommand({

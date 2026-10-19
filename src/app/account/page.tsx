@@ -11,6 +11,29 @@ import toast from "react-hot-toast";
 
 const fetcher = (url: string) => fetch(url).then(res => res.json());
 
+function AccountNavItem({ label, id, activeTab, onSelect }: { label: string; id: string; activeTab: string; onSelect: (id: string) => void }) {
+  const isActive = activeTab === id;
+  return (
+    <Link 
+      href={`/account#${id}`}
+      onClick={() => onSelect(id)}
+      style={{
+        display: 'block',
+        padding: '12px 0',
+        fontSize: '13px',
+        color: isActive ? 'var(--color-dark)' : 'var(--color-text-secondary)',
+        borderBottom: isActive ? '1px solid var(--color-dark)' : '1px solid transparent',
+        textTransform: 'uppercase',
+        letterSpacing: '0.1em',
+        cursor: 'pointer',
+        textDecoration: 'none'
+      }}
+    >
+      {label}
+    </Link>
+  );
+}
+
 export default function AccountDashboard() {
   const { data: session, status, update } = useSession({ required: true });
   const [activeTab, setActiveTab] = useState('profile'); // default
@@ -44,7 +67,7 @@ export default function AccountDashboard() {
   useEffect(() => {
     const hash = window.location.hash.replace('#', '');
     if (['profile', 'orders', 'wishlist', 'returns'].includes(hash)) {
-      setActiveTab(hash);
+      setTimeout(() => setActiveTab(hash), 0);
     }
     
     // Hash change listener for seamless single-page navigation
@@ -101,29 +124,6 @@ export default function AccountDashboard() {
     }
   };
 
-  const NavItem = ({ label, id }: { label: string, id: string }) => {
-    const isActive = activeTab === id;
-    return (
-      <Link 
-        href={`/account#${id}`}
-        onClick={() => setActiveTab(id)}
-        style={{
-          display: 'block',
-          padding: '12px 0',
-          fontSize: '13px',
-          color: isActive ? 'var(--color-dark)' : 'var(--color-text-secondary)',
-          borderBottom: isActive ? '1px solid var(--color-dark)' : '1px solid transparent',
-          textTransform: 'uppercase',
-          letterSpacing: '0.1em',
-          cursor: 'pointer',
-          textDecoration: 'none'
-        }}
-      >
-        {label}
-      </Link>
-    );
-  };
-
   return (
     <main className="mobile-p-16" style={{ minHeight: '100vh', padding: '64px 48px', maxWidth: '1400px', margin: '0 auto', background: 'var(--color-canvas)' }}>
       
@@ -139,10 +139,10 @@ export default function AccountDashboard() {
              </p>
           </div>
           <nav>
-            <NavItem label="Your Profile" id="profile" />
-            <NavItem label="Your Orders" id="orders" />
-            <NavItem label="Your Wish List" id="wishlist" />
-            <NavItem label="Returns" id="returns" />
+            <AccountNavItem label="Your Profile" id="profile" activeTab={activeTab} onSelect={setActiveTab} />
+            <AccountNavItem label="Your Orders" id="orders" activeTab={activeTab} onSelect={setActiveTab} />
+            <AccountNavItem label="Your Wish List" id="wishlist" activeTab={activeTab} onSelect={setActiveTab} />
+            <AccountNavItem label="Returns" id="returns" activeTab={activeTab} onSelect={setActiveTab} />
           </nav>
         </aside>
 
@@ -250,7 +250,7 @@ export default function AccountDashboard() {
               </div>
               
               {!vault?.orders || vault?.orders?.length === 0 ? (
-                <p className="text-secondary">You haven't placed any orders yet. Proceed to our catalog to begin.</p>
+                <p className="text-secondary">You haven&apos;t placed any orders yet. Proceed to our catalog to begin.</p>
               ) : (
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(380px, 1fr))', gap: '32px' }}>
                   {vault?.orders?.map((order: any) => (

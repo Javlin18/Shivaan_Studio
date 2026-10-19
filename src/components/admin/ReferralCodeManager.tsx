@@ -29,7 +29,7 @@ export default function ReferralCodeManager({ activeCodes }: { activeCodes: any[
       } else {
         toast.error(resp.error || "Generation Conflict", { id: toastId });
       }
-    } catch(err) {
+    } catch {
       toast.error("Network Architecture Failure.", { id: toastId });
     } finally {
       setLoading(false);

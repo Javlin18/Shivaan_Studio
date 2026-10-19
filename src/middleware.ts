@@ -15,8 +15,9 @@ export async function middleware(req: NextRequest) {
      return NextResponse.redirect(new URL("/", req.url));
   }
 
-  // 1. RBAC Session Enforcement
-  if (!pathname.startsWith("/api/auth")) {
+  // 1. RBAC Session Enforcement (Only decrypt JWT when route requires authentication)
+  const needsAuth = isAdminDomain || pathname.startsWith("/account");
+  if (needsAuth && !pathname.startsWith("/api/auth")) {
       const token = await getToken({ 
         req, 
         secret: process.env.NEXTAUTH_SECRET 

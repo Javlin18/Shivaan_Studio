@@ -85,16 +85,19 @@ export default function NewProductModule() {
   const [categories, setCategories] = useState<any[]>([]);
   const [colors, setColors] = useState<any[]>([]);
 
-  const categoriesCloud = useQuery(api.admin.getCategoriesAdmin) || [];
+  const categoriesCloud = useQuery(api.admin.getCategoriesAdmin);
   const createProduct = useMutation(api.admin.createProductAdmin);
 
   React.useEffect(() => {
-     if(categoriesCloud && categoriesCloud.length > 0 && categories.length === 0) {
-        setCategories(categoriesCloud);
-        const defaultChild = categoriesCloud.find((c: any) => c.parent_id !== null);
-        setFormData(prev => ({...prev, category: defaultChild ? defaultChild.name : categoriesCloud[0].name}));
+     if (categoriesCloud && categoriesCloud.length > 0 && categories.length === 0) {
+        const cloudCats = categoriesCloud as any[];
+        const defaultChild = cloudCats.find((c: any) => c.parent_id !== null);
+        setTimeout(() => {
+          setCategories(cloudCats);
+          setFormData(prev => ({...prev, category: defaultChild ? defaultChild.name : cloudCats[0].name}));
+        }, 0);
      }
-  }, [categoriesCloud]);
+  }, [categoriesCloud, categories.length]);
 
   const handleCreate = async () => {
     if (!formData.title || !formData.price_string) {
@@ -214,7 +217,7 @@ export default function NewProductModule() {
                          <div className={`w-10 h-5 rounded-full p-1 transition-colors ${formData.is_new_badge ? 'bg-[#556B2F]' : 'bg-gray-300'}`}>
                            <div className={`w-3 h-3 bg-white rounded-full transition-transform ${formData.is_new_badge ? 'translate-x-5' : 'translate-x-0'}`} />
                          </div>
-                         <span className="text-xs uppercase font-display font-medium tracking-widest text-ink/70 group-hover:text-ink">Display "NEW" Storefront Badge</span>
+                         <span className="text-xs uppercase font-display font-medium tracking-widest text-ink/70 group-hover:text-ink">Display &ldquo;NEW&rdquo; Storefront Badge</span>
                          <input 
                            type="checkbox" 
                            checked={formData.is_new_badge}

@@ -1,6 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&family=Bodoni+Moda:wght@500&family=Instrument+Serif:ital@0;1&display=swap');
-
 :root {
   --color-canvas: #FDFDFB; /* Warm matte cream */
   --color-dark: #3B3B3B; /* Bespoke dark grey tailored precision */
@@ -10,7 +7,10 @@
   --color-lines: #E8E2DA; /* Elegant warm borders */
   --radius-sm: 4px;
   
-  --font-base: 'Inter', sans-serif;
+  --font-base: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-poppins: var(--font-poppins), 'Poppins', system-ui, sans-serif;
+  --font-bodoni: var(--font-bodoni), 'Bodoni Moda', serif;
+  --font-instrument: var(--font-instrument), 'Instrument Serif', Georgia, serif;
   --transition-cinematic: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -21,8 +21,16 @@
 }
 
 html {
-  zoom: 0.9;
   background-color: var(--color-canvas);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (min-width: 1440px) {
+  /* Subtle bespoke proportioning on ultra-wide desktop monitors */
+  html {
+    zoom: 0.95;
+  }
 }
 
 /* Ensure mobile-only elements stay hidden on desktop */

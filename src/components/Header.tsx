@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -10,10 +10,18 @@ import Image from 'next/image';
 import { useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
 
-export default function Header({ initialCategories = [] }: { initialCategories?: any[] }) {
+interface CategoryDoc {
+  _id?: string;
+  id?: string;
+  name: string;
+  slug: string;
+  parent_id?: string | null;
+  sort_order?: number;
+  [key: string]: any;
+}
+
+export default function Header({ initialCategories = [] }: { initialCategories?: CategoryDoc[] }) {
   const pathname = usePathname();
-  if (pathname?.startsWith('/admin')) return null;
-  
   const isHome = pathname === '/';
   const { cartItems, setIsCartOpen } = useCart();
   const { data: session } = useSession();
@@ -26,24 +34,32 @@ export default function Header({ initialCategories = [] }: { initialCategories?:
   const [searchValue, setSearchValue] = useState("");
   
   // Real-Time Collections
-  const liveCategories = useQuery(api.catalog.getCategories) || [];
+  const liveCategories = (useQuery(api.catalog.getCategories) as CategoryDoc[] | undefined) || [];
   const allCategories = liveCategories.length > 0 ? liveCategories : initialCategories;
-  const rootCategories = allCategories.filter(c => !c.parent_id).sort((a,b) => a.sort_order - b.sort_order);
+  const rootCategories = allCategories
+    .filter(c => !c.parent_id)
+    .sort((a, b) => ((a.sort_order ?? 0) - (b.sort_order ?? 0)));
 
   // Megamenu Engine State
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  let timeoutRef: NodeJS.Timeout | null = null;
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const handleMouseEnter = (menu: string) => {
-     if (timeoutRef) clearTimeout(timeoutRef);
+     if (timeoutRef.current) clearTimeout(timeoutRef.current);
      setActiveDropdown(menu);
   };
 
   const handleMouseLeave = () => {
-     timeoutRef = setTimeout(() => {
+     timeoutRef.current = setTimeout(() => {
         setActiveDropdown(null);
      }, 150); // slight delay to handle micro-movements
   };
+
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
+  }, []);
 
   // Search Placeholder Typewriter Effect
   useEffect(() => {
@@ -69,6 +85,8 @@ export default function Header({ initialCategories = [] }: { initialCategories?:
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
+
+  if (pathname?.startsWith('/admin')) return null;
 
   const linkStyle = {};
 
@@ -136,7 +154,7 @@ export default function Header({ initialCategories = [] }: { initialCategories?:
           {/* Desktop Links */}
           <nav className="nav-links hide-on-mobile" style={{ display: 'flex', gap: '32px', height: '100%' }}>
             {rootCategories.map(root => (
-               <div key={root.id} onMouseEnter={() => handleMouseEnter(root.slug)} style={{ display: 'flex', alignItems: 'center', cursor: 'pointer' }}>
+               <div key={root.id || root.slug} onMouseEnter={() => handleMouseEnter(root.slug)} style={{ display: 'flex', alignItems: 'center', cursor: 'pointer' }}>
                   <Link href={`/catalog?view=${root.slug}`} style={linkStyle}>{root.name.toUpperCase()}</Link>
                </div>
             ))}
@@ -268,7 +286,7 @@ export default function Header({ initialCategories = [] }: { initialCategories?:
          Animates down when activeDropdown is true.
       */}
       <div 
-         onMouseEnter={() => { if (timeoutRef) clearTimeout(timeoutRef); }} 
+         onMouseEnter={() => { if (timeoutRef.current) clearTimeout(timeoutRef.current); }} 
          onMouseLeave={handleMouseLeave}
          style={{
             position: 'absolute',
@@ -298,8 +316,8 @@ export default function Header({ initialCategories = [] }: { initialCategories?:
                   
                   {activeDropdown !== 'discover' && rootCategories.find(c => c.slug === activeDropdown) && (
                      <>
-                        {allCategories.filter(child => child.parent_id === rootCategories.find(c => c.slug === activeDropdown)?.id).sort((a,b) => a.sort_order - b.sort_order).map(child => (
-                           <Link key={child.id} href={`/catalog?category=${child.slug}`} onClick={() => setActiveDropdown(null)} style={{ fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>{child.name}</Link>
+                        {allCategories.filter(child => child.parent_id === rootCategories.find(c => c.slug === activeDropdown)?.id).sort((a,b) => ((a.sort_order ?? 0) - (b.sort_order ?? 0))).map(child => (
+                           <Link key={child.id || child.slug} href={`/catalog?category=${child.slug}`} onClick={() => setActiveDropdown(null)} style={{ fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, color: 'var(--color-dark)', textDecoration: 'none' }}>{child.name}</Link>
                         ))}
                      </>
                   )}
@@ -372,7 +390,7 @@ export default function Header({ initialCategories = [] }: { initialCategories?:
             {/* Primary Navigation */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
               {rootCategories.map(root => (
-                 <Link key={root.id} href={`/catalog?view=${root.slug}`} onClick={() => setIsMobileMenuOpen(false)} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '13px', color: 'var(--color-canvas)', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 500 }}>
+                 <Link key={root.id || root.slug} href={`/catalog?view=${root.slug}`} onClick={() => setIsMobileMenuOpen(false)} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '13px', color: 'var(--color-canvas)', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 500 }}>
                    {root.name.toUpperCase()}
                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M9 18l6-6-6-6"/></svg>
                  </Link>

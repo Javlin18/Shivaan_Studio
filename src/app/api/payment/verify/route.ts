@@ -42,7 +42,7 @@ export async function POST(req: Request) {
             
             const emailLayout = `
                <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #111;">
-                 <h1 style="text-align: center; text-transform: uppercase; letter-spacing: 2px;">Shivaan Couture</h1>
+                 <h1 style="text-align: center; text-transform: uppercase; letter-spacing: 2px;">Shivaan Studio</h1>
                  <h2 style="font-weight: 300; border-bottom: 1px solid #eee; padding-bottom: 20px;">Order Confirmation</h2>
                  <p>Dear ${orderMetadata.userTarget.name || 'Client'},</p>
                  <p>Your order <strong>${orderMetadata.display_id || internal_order_id}</strong> has been successfully processed and verified.</p>
@@ -72,7 +72,7 @@ export async function POST(req: Request) {
               },
               signal: AbortSignal.timeout(3500),
               body: JSON.stringify({
-                sender: { name: "Shivaan Couture", email: process.env.BREVO_SENDER_EMAIL || "concierge@shivan.in" },
+                sender: { name: "Shivaan Studio", email: process.env.BREVO_SENDER_EMAIL || "concierge@shivan.in" },
                 to: [{ email: orderMetadata.userTarget.email }],
                 subject: `Order Confirmed: ${orderMetadata.display_id || internal_order_id}`,
                 htmlContent: emailLayout

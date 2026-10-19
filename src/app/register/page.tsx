@@ -38,7 +38,7 @@ function RegisterContent() {
     if (!password) return toast.error("Password required.");
 
     setLoading(true);
-    const toastId = toast.loading("Intercepting SMTP Networks...");
+    const toastId = toast.loading("Sending Verification Code...");
     
     try {
        const res = await fetch('/api/auth/otp', {
@@ -50,7 +50,7 @@ function RegisterContent() {
        
        const data = await res.json();
        if (res.ok) {
-         toast.success("2FA Transmitted. Check terminal for Preview URL.", { id: toastId, duration: 5000 });
+         toast.success("Verification code sent to your email.", { id: toastId, duration: 5000 });
          setStep('otp');
        } else {
          toast.error(data.error || "Action Aborted.", { id: toastId });

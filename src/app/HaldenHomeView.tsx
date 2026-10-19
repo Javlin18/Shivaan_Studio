@@ -3,6 +3,7 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import WishlistButton from "@/components/WishlistButton";
 import "./halden-home.css";
 
 /* ── helpers ── */
@@ -32,15 +33,19 @@ function Card({ p, rank, wa }: { p: any; rank?: number; wa: string }) {
   const name: string = p.name || "";
   const msg = encodeURIComponent("Hi, I would like to customise: " + name);
   const link = p.link && p.link !== "#" ? p.link : `/catalog/${p.slug || ""}`;
+  const prodId = p.id || p.db_id || p._id || "";
+
   return (
     <div className="card">
-      <Link href={link} className="ph" style={{ display:"block", position: "relative", backgroundColor: tone[name.length % 6] + "22" }}>
-        {p.image && <Image src={p.image} alt={name} fill style={{ objectFit: 'cover' }} />}
-        {p.new && <span className="badge">NEW</span>}
-        <span className="heart">♡</span>
-        {p.rating && <span className="rate">{p.rating}</span>}
-        {rank !== undefined && <span className="rank">{rank + 1}</span>}
-      </Link>
+      <div style={{ position: "relative" }}>
+        <Link href={link} className="ph" style={{ display:"block", position: "relative", backgroundColor: tone[name.length % 6] + "22" }}>
+          {p.image && <Image src={p.image} alt={name} fill style={{ objectFit: 'cover' }} />}
+          {p.new && <span className="badge">NEW</span>}
+          {p.rating && <span className="rate">{p.rating}</span>}
+          {rank !== undefined && <span className="rank">{rank + 1}</span>}
+        </Link>
+        <WishlistButton productId={prodId} top="12px" right="12px" />
+      </div>
       <div className="ship">Ships in {p.ships} days</div>
       <h3>{name}</h3>
       <div className="pr">{fm(p.price)}</div>

@@ -20,7 +20,7 @@ const verifyPassword = (password: string, storedHash: string) => {
   return crypto.timingSafeEqual(hashBuffer, keyBuffer);
 };
 
-// Email Layout Generator matching the inspired styling
+// Email Layout Generator matching the Shivaan Studio Luxury Theme
 function generateOTPEmail({
   otp,
   action,
@@ -41,86 +41,113 @@ function generateOTPEmail({
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${subject}</title>
 </head>
-<body style="margin: 0; padding: 0; background-color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1f2937; -webkit-font-smoothing: antialiased;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #ffffff; margin: 0; padding: 0;">
+<body style="margin: 0; padding: 0; background-color: #f7f5f0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1c1917; -webkit-font-smoothing: antialiased;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #f7f5f0; width: 100%; table-layout: fixed; margin: 0; padding: 0;">
     <tr>
-      <td align="left" style="padding: 40px 24px;">
-        <table role="presentation" width="100%" style="max-width: 520px;" cellspacing="0" cellpadding="0" border="0">
+      <td align="center" style="padding: 48px 16px;">
+        <table role="presentation" width="100%" style="max-width: 540px; background-color: #ffffff; border-radius: 12px; border: 1px solid #e7e2d8; box-shadow: 0 4px 24px rgba(34, 22, 0, 0.04); overflow: hidden;" cellspacing="0" cellpadding="0" border="0">
           
-          <!-- Brand Header -->
+          <!-- Top Fine Gold Accent Line -->
           <tr>
-            <td style="padding-bottom: 8px;">
-              <h1 style="margin: 0; font-size: 26px; font-weight: 800; color: #E58A00; letter-spacing: 0.04em; text-transform: uppercase;">
-                SHIVAAN STUDIO
-              </h1>
-            </td>
-          </tr>
-          
-          <!-- Top Horizontal Line -->
-          <tr>
-            <td style="padding-bottom: 24px;">
-              <div style="height: 3px; background-color: #f1f2f4; border-radius: 2px;"></div>
-            </td>
+            <td style="height: 3px; background: linear-gradient(90deg, #9c7a4a 0%, #d4af37 50%, #9c7a4a 100%); font-size: 0; line-height: 0;">&nbsp;</td>
           </tr>
 
-          <!-- Salutation -->
+          <!-- Brand Logo & Header -->
           <tr>
-            <td style="padding-bottom: 20px;">
-              <p style="margin: 0; font-size: 16px; color: #111827; font-weight: 500;">
-                Hello <strong style="font-weight: 700;">${userName}</strong>,
-              </p>
-            </td>
-          </tr>
-
-          <!-- Action Description -->
-          <tr>
-            <td style="padding-bottom: 18px;">
-              <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #374151;">
-                Thank you for choosing <strong style="color: #111827;">Shivaan Studio</strong>. Use this OTP to complete your <strong style="color: #111827;">${actionLabel}</strong> procedures and verify your account on <strong style="color: #111827;">Shivaan Studio</strong>.
-              </p>
-            </td>
-          </tr>
-
-          <!-- Security Caution -->
-          <tr>
-            <td style="padding-bottom: 28px;">
-              <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #374151;">
-                Remember, Never share this OTP with anyone, not even if <strong style="color: #111827;">Shivaan Studio</strong> asks you.
-              </p>
-            </td>
-          </tr>
-
-          <!-- OTP Box -->
-          <tr>
-            <td align="center" style="padding: 10px 0 32px 0;">
+            <td align="center" style="padding: 36px 32px 24px 32px; border-bottom: 1px solid #f0ece3;">
               <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin: 0 auto;">
                 <tr>
-                  <td align="center" style="background-color: #0b4f6c; border-radius: 6px; padding: 14px 34px;">
-                    <span style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 32px; font-weight: 700; color: #ffffff; letter-spacing: 6px; display: inline-block;">
-                      ${otp}
-                    </span>
+                  <td align="center" style="padding-bottom: 12px;">
+                    <img 
+                      src="https://pub-5824410bb8114005a0a1501a7b1ec22f.r2.dev/branding/shivaan-logo.png" 
+                      alt="Shivaan Studio" 
+                      width="54" 
+                      height="54" 
+                      style="display: block; width: 54px; height: 54px; object-fit: contain; margin: 0 auto; border: 0;"
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center">
+                    <h1 style="margin: 0; font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; font-size: 21px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: #1c1917;">
+                      SHIVAAN STUDIO
+                    </h1>
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center" style="padding-top: 6px;">
+                    <p style="margin: 0; font-size: 10px; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; color: #9c7a4a;">
+                      HAUTE COUTURE &bull; NEW DELHI
+                    </p>
                   </td>
                 </tr>
               </table>
             </td>
           </tr>
 
-          <!-- Regards -->
+          <!-- Main Body -->
           <tr>
-            <td style="padding-bottom: 24px;">
-              <p style="margin: 0 0 6px 0; font-size: 15px; color: #374151;">Regards,</p>
-              <p style="margin: 0; font-size: 15px; font-weight: 700; color: #111827;">
-                Team <strong style="color: #111827;">Shivaan Studio</strong>
+            <td style="padding: 36px 40px 24px 40px;">
+              
+              <!-- Salutation -->
+              <p style="margin: 0 0 18px 0; font-size: 15px; color: #1c1917; font-weight: 600;">
+                Hello <span style="color: #1c1917;">${userName}</span>,
               </p>
+
+              <!-- Body Message -->
+              <p style="margin: 0 0 16px 0; font-size: 14px; line-height: 1.75; color: #44403c;">
+                Thank you for choosing <strong style="color: #1c1917;">Shivaan Studio</strong>. Use this OTP to complete your <strong style="color: #1c1917;">${actionLabel}</strong> procedures and verify your account on <strong style="color: #1c1917;">Shivaan Studio</strong>.
+              </p>
+
+              <!-- Warning -->
+              <p style="margin: 0 0 28px 0; font-size: 13px; line-height: 1.7; color: #78716c;">
+                Remember, Never share this OTP with anyone, not even if <strong style="color: #44403c;">Shivaan Studio</strong> asks you.
+              </p>
+
+              <!-- Luxury OTP Box -->
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin: 28px 0;">
+                <tr>
+                  <td align="center">
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                      <tr>
+                        <td align="center" style="background-color: #1c1917; border: 1px solid #b38e5d; border-radius: 8px; padding: 16px 36px; box-shadow: 0 4px 16px rgba(0,0,0,0.08);">
+                          <div style="font-size: 10px; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; color: #c5a880; margin-bottom: 6px;">
+                            ONE-TIME PASSWORD
+                          </div>
+                          <span style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 34px; font-weight: 700; color: #ffffff; letter-spacing: 8px; display: inline-block; padding-left: 8px;">
+                            ${otp}
+                          </span>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Expiry Note -->
+              <p style="margin: 0 0 28px 0; font-size: 12px; color: #a8a29e; text-align: center; letter-spacing: 0.02em;">
+                &#9201; This OTP is valid for <strong style="color: #78716c;">15 minutes</strong>.
+              </p>
+
+              <!-- Sign-off -->
+              <div style="border-top: 1px solid #f0ece3; padding-top: 24px; margin-top: 24px;">
+                <p style="margin: 0 0 4px 0; font-size: 14px; color: #78716c;">Regards,</p>
+                <p style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; color: #1c1917;">
+                  Team Shivaan Studio
+                </p>
+              </div>
+
             </td>
           </tr>
 
-          <!-- Bottom Divider Line -->
+          <!-- Footer -->
           <tr>
-            <td>
-              <div style="height: 1px; background-color: #e5e7eb; margin-top: 10px; margin-bottom: 16px;"></div>
-              <p style="margin: 0; font-size: 12px; color: #9ca3af; line-height: 1.5;">
-                This OTP is valid for 15 minutes. If you did not request this, please disregard this email.
+            <td align="center" style="background-color: #faf8f5; border-top: 1px solid #f0ece3; padding: 22px 32px;">
+              <p style="margin: 0 0 6px 0; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: #78716c;">
+                Shivaan Studio &bull; Sculptural Avant-Garde Commerce
+              </p>
+              <p style="margin: 0; font-size: 11px; color: #a8a29e; line-height: 1.5;">
+                If you did not initiate this request, you can safely disregard this email.
               </p>
             </td>
           </tr>

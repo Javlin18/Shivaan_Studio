@@ -1,4 +1,4 @@
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 
 const contentMap: Record<string, { title: string, body: string }> = {
   'terms': {
@@ -59,82 +59,6 @@ Clients must notify us within 48 hours of delivery signature reception to initia
 **Refund Trajectory**
 Approved defects will be processed immediately upon safe reception of the returned asset. Capital will bounce back via the Razorpay gateway natively to the originating card within 5 to 7 business days.
     `
-  },
-  'about': {
-    title: 'About Us',
-    body: `
-SHIVAN is a premium menswear brand that blends timeless Indian heritage with contemporary sophistication. Built on the philosophy of “Stitch & Style”, SHIVAN is dedicated to crafting garments that reflect elegance, individuality, and refined craftsmanship.
-
-Founded with a vision to redefine men’s ethnic and occasion wear, SHIVAN specializes in bespoke tailoring and ready-to-wear collections that cater to modern men who appreciate detail, quality, and style.
-
-At SHIVAN, we believe that clothing is more than just fashion—it is an expression of identity. Every piece we create tells a story of craftsmanship, culture, and confidence.
-
-**Our Vision**
-
-To become a leading name in luxury menswear by delivering exceptional craftsmanship, innovative designs, and a personalized styling experience.
-
-Our collections reflect the dynamic and diverse needs of today’s man. Whether you’re looking for workwear that transitions easily to after-hours, or casual weekend attire that’s both stylish and comfortable, SHIVAN has you covered. We also offer a wide selection of accessories, from belts and bags to hats and scarves, ensuring that every aspect of your outfit speaks to your personality.
-
-Welcome to SHIVAN—where style meets purpose, and every man can express his individuality.
-    `
-  },
-  'about-us': {
-    title: 'About Us',
-    body: `
-SHIVAN is a premium menswear brand that blends timeless Indian heritage with contemporary sophistication. Built on the philosophy of “Stitch & Style”, SHIVAN is dedicated to crafting garments that reflect elegance, individuality, and refined craftsmanship.
-
-Founded with a vision to redefine men’s ethnic and occasion wear, SHIVAN specializes in bespoke tailoring and ready-to-wear collections that cater to modern men who appreciate detail, quality, and style.
-
-At SHIVAN, we believe that clothing is more than just fashion—it is an expression of identity. Every piece we create tells a story of craftsmanship, culture, and confidence.
-
-**Our Vision**
-
-To become a leading name in luxury menswear by delivering exceptional craftsmanship, innovative designs, and a personalized styling experience.
-
-Our collections reflect the dynamic and diverse needs of today’s man. Whether you’re looking for workwear that transitions easily to after-hours, or casual weekend attire that’s both stylish and comfortable, SHIVAN has you covered. We also offer a wide selection of accessories, from belts and bags to hats and scarves, ensuring that every aspect of your outfit speaks to your personality.
-
-Welcome to SHIVAN—where style meets purpose, and every man can express his individuality.
-    `
-  },
-  'locator': {
-    title: 'Store Locator',
-    body: `
-**Flagship Central**
-We currently operate via an exclusive digital storefront, meticulously catering to a massive Pan-India audience.
-
-**Physical Showrooms**
-Select boutique showcases and trunk shows are routinely deployed across major metro hubs. Subscribe to our newsletter to receive encrypted coordinate drops for our next pop-up sequence near you. 
-    `
-  },
-  'contact': {
-    title: 'Contact',
-    body: `
-**Connect with our Studio**
-
-For order assistance, bespoke styling appointments, and wholesale diagnostics, our operative network is always actively monitoring.
-
-**Email:** root@shivaan.in
-**Phone / Vault SMS:** +91 94243 95611
-**Registered HQ:** 
-H no. 56/57 Vatsala Hills Gate No.1
-Sainik Society, Shakti Nagar
-Jabalpur, Madhya Pradesh 482001
-India
-    `
-  },
-  'careers': {
-    title: 'Careers',
-    body: `
-**Join the Architecture**
-Are you fixated on high-fashion, structural design, and digital ecommerce engineering? Shivaan Studio strictly operates as a high-velocity, intense design matrix.
-
-**Current Openings**
-- Senior Pattern Master
-- React/Next.js Interface Developer
-- Social Aesthetic Synthesizer (Creative Direction)
-
-Send your portfolio link and a raw textual manifest detailing exactly why you belong here to **careers@shivaan.in**. 
-    `
   }
 };
 
@@ -146,6 +70,13 @@ export function generateStaticParams() {
 
 export default async function StaticPageProvider({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+
+  // Seamlessly redirect brand routes to their dedicated luxury pages
+  if (slug === 'about' || slug === 'about-us') redirect('/about');
+  if (slug === 'locator' || slug === 'store-locator') redirect('/locator');
+  if (slug === 'contact' || slug === 'contact-us') redirect('/contact');
+  if (slug === 'careers' || slug === 'jobs') redirect('/careers');
+
   const data = contentMap[slug];
 
   if (!data) return notFound();

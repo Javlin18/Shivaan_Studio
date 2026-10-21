@@ -24,10 +24,10 @@ export default function Footer() {
         {/* The Brand */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <h4 className="text-base" style={{ marginBottom: '8px' }}>The Brand</h4>
-          <Link href="/pages/about" className="text-secondary">About Us</Link>
-          <Link href="/pages/locator" className="text-secondary">Store Locator</Link>
-          <Link href="/pages/contact" className="text-secondary">Contact</Link>
-          <Link href="/pages/careers" className="text-secondary">Careers</Link>
+          <Link href="/about" className="text-secondary">About Us</Link>
+          <Link href="/locator" className="text-secondary">Store Locator</Link>
+          <Link href="/contact" className="text-secondary">Contact</Link>
+          <Link href="/careers" className="text-secondary">Careers</Link>
         </div>
 
         {/* Newsletter */}

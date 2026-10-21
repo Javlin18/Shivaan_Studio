@@ -4,13 +4,63 @@ const nextConfig = {
   async redirects() {
     return [
       {
-        source: '/about',
-        destination: '/pages/about',
+        source: '/pages/about',
+        destination: '/about',
         permanent: true,
       },
       {
         source: '/about-us',
-        destination: '/pages/about',
+        destination: '/about',
+        permanent: true,
+      },
+      {
+        source: '/pages/about-us',
+        destination: '/about',
+        permanent: true,
+      },
+      {
+        source: '/pages/locator',
+        destination: '/locator',
+        permanent: true,
+      },
+      {
+        source: '/store-locator',
+        destination: '/locator',
+        permanent: true,
+      },
+      {
+        source: '/pages/store-locator',
+        destination: '/locator',
+        permanent: true,
+      },
+      {
+        source: '/pages/contact',
+        destination: '/contact',
+        permanent: true,
+      },
+      {
+        source: '/contact-us',
+        destination: '/contact',
+        permanent: true,
+      },
+      {
+        source: '/pages/contact-us',
+        destination: '/contact',
+        permanent: true,
+      },
+      {
+        source: '/pages/careers',
+        destination: '/careers',
+        permanent: true,
+      },
+      {
+        source: '/jobs',
+        destination: '/careers',
+        permanent: true,
+      },
+      {
+        source: '/pages/jobs',
+        destination: '/careers',
         permanent: true,
       },
     ];

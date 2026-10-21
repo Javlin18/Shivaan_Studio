@@ -127,10 +127,10 @@ export default function CareersPage() {
 
         {/* Hero Title */}
         <div style={{ textAlign: 'center', marginBottom: '56px' }}>
-          <h1 style={{ fontSize: 'clamp(32px, 5vw, 56px)', fontWeight: 400, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '16px', color: 'var(--color-dark)' }}>
+          <h1 style={{ fontFamily: "'Bodoni Moda', 'Instrument Serif', Georgia, serif", fontSize: 'clamp(36px, 5.5vw, 64px)', fontWeight: 400, letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: '16px', color: '#1C1917' }}>
             Careers at Shivaan
           </h1>
-          <div style={{ width: '48px', height: '2px', background: 'var(--color-dark)', margin: '0 auto 20px auto' }} />
+          <div style={{ width: '40px', height: '2px', background: '#1C1917', margin: '0 auto 20px auto' }} />
           <p style={{ fontSize: '15px', color: 'var(--color-text-secondary)', maxWidth: '680px', margin: '0 auto', lineHeight: '1.75' }}>
             We are building a house of contemporary Indian menswear rooted in the philosophy of &ldquo;Stitch &amp; Style&rdquo;. Join an intense collective of master tailors, visionary designers, and technical craftspeople.
           </p>

@@ -1,8 +1,14 @@
-import { notFound, redirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
+import AboutPage from '@/app/about/page';
+import StoreLocatorPage from '@/app/locator/page';
+import ContactPage from '@/app/contact/page';
+import CareersPage from '@/app/careers/page';
+import Link from 'next/link';
 
-const contentMap: Record<string, { title: string, body: string }> = {
+const contentMap: Record<string, { title: string, category: string, body: string }> = {
   'terms': {
     title: 'Terms of Service',
+    category: 'Legal & Compliance',
     body: `
 Welcome to Shivaan Studio. These Terms of Service outline the rules and regulations for the use of our website and services.
 
@@ -21,6 +27,7 @@ Occasionally there may be information on our site or in the Service that contain
   },
   'privacy': {
     title: 'Privacy Policy',
+    category: 'Security & Data Protection',
     body: `
 At Shivaan Studio, accessible from shivaanstudio.in, one of our main priorities is the privacy of our visitors.
 
@@ -31,11 +38,12 @@ We seamlessly encrypt and store your name, email, and shipping destinations in o
 The data we collect is utilized strictly to fulfill your orders, process bespoke tailoring requirements, and communicate exclusive capsule releases.
 
 **Data Security**
-We employ stringent cryptographic hashing and SSL protocols alongside our Convex Database mapping to ensure all metrics and datasets belonging to you are impervious to external breach. 
+We employ stringent cryptographic hashing and SSL protocols alongside our Convex Database mapping to ensure all metrics and datasets belonging to you are impervious to external breach.
     `
   },
   'shipping': {
     title: 'Shipping Policy',
+    category: 'Logistics & Transit',
     body: `
 **Processing Capabilities**
 All orders placed on Shivaan Studio are meticulously processed within a 7-day lead time due to the bespoke and high-couture nature of our garments. We operate Monday through Friday, excluding public holidays.
@@ -48,13 +56,14 @@ You will receive a real-time airway bill cryptographic hash via email and SMS th
     `
   },
   'returns': {
-    title: 'Returns & Refund',
+    title: 'Returns & Refund Policy',
+    category: 'Client Satisfaction',
     body: `
 **Return Eligibility**
 Given the bespoke, tailored dimension of our craft, Returns are ONLY accepted if there is a fundamental structural manufacturing defect in the garment out of the box, or if the incorrect size was shipped by us. Standard buyer-remorse returns are not structurally supported due to sanitary and inventory mapping constraints.
 
 **Timeframe**
-Clients must notify us within 48 hours of delivery signature reception to initiate a return diagnostic. 
+Clients must notify us within 48 hours of delivery signature reception to initiate a return diagnostic.
 
 **Refund Trajectory**
 Approved defects will be processed immediately upon safe reception of the returned asset. Capital will bounce back via the Razorpay gateway natively to the originating card within 5 to 7 business days.
@@ -62,41 +71,113 @@ Approved defects will be processed immediately upon safe reception of the return
   }
 };
 
+const BRAND_PAGES = ['about', 'about-us', 'locator', 'store-locator', 'contact', 'contact-us', 'careers', 'jobs'];
+
 export function generateStaticParams() {
-  return Object.keys(contentMap).map((slug) => ({
-    slug,
-  }));
+  const policyKeys = Object.keys(contentMap);
+  const allSlugs = [...policyKeys, ...BRAND_PAGES];
+  return allSlugs.map((slug) => ({ slug }));
 }
 
 export default async function StaticPageProvider({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
 
-  // Seamlessly redirect brand routes to their dedicated luxury pages
-  if (slug === 'about' || slug === 'about-us') redirect('/about');
-  if (slug === 'locator' || slug === 'store-locator') redirect('/locator');
-  if (slug === 'contact' || slug === 'contact-us') redirect('/contact');
-  if (slug === 'careers' || slug === 'jobs') redirect('/careers');
+  // Direct render of dedicated luxury pages so both /pages/... and /... look stunning
+  if (slug === 'about' || slug === 'about-us') {
+    return <AboutPage />;
+  }
+  if (slug === 'locator' || slug === 'store-locator') {
+    return <StoreLocatorPage />;
+  }
+  if (slug === 'contact' || slug === 'contact-us') {
+    return <ContactPage />;
+  }
+  if (slug === 'careers' || slug === 'jobs') {
+    return <CareersPage />;
+  }
 
   const data = contentMap[slug];
-
   if (!data) return notFound();
 
-  // Convert double line breaks to paragraphs
-  const renderedText = data.body.trim().split('\\n\\n').map((paragraph, index) => {
-     // Bold markdown parsing natively
-     const parsed = paragraph.replace(/\\*\\*(.*?)\\*\\*/g, '<strong>$1</strong>');
-     return <p key={index} dangerouslySetInnerHTML={{ __html: parsed }} style={{ marginBottom: '24px', lineHeight: '1.8' }} />;
-  });
+  // Robust paragraph splitting supporting actual newlines
+  const paragraphs = data.body.trim().split(/\n\s*\n/);
 
   return (
-    <main style={{ minHeight: '80vh', padding: '64px 5vw', display: 'flex', justifyContent: 'center', background: 'var(--color-canvas)' }}>
-      <div style={{ maxWidth: '800px', width: '100%', marginTop: '32px' }}>
-        <h1 style={{ fontSize: 'clamp(28px, 4vw, 48px)', fontWeight: '400', letterSpacing: '0.05em', marginBottom: '48px', borderBottom: '1px solid var(--color-lines)', paddingBottom: '16px' }}>
-          {data.title}
-        </h1>
-        <article style={{ fontSize: '15px', color: 'var(--color-dark)' }}>
-          {renderedText}
-        </article>
+    <main style={{ minHeight: '85vh', padding: '64px 24px 120px 24px', background: 'var(--color-canvas)', color: 'var(--color-dark)' }}>
+      <div style={{ maxWidth: '840px', margin: '0 auto' }}>
+        
+        {/* Breadcrumb / Tag */}
+        <div style={{ textAlign: 'center', marginBottom: '16px' }}>
+          <span style={{ fontSize: '11px', letterSpacing: '0.25em', textTransform: 'uppercase', color: 'var(--color-text-secondary)', fontWeight: 500 }}>
+            Policies &bull; {data.category}
+          </span>
+        </div>
+
+        {/* Header */}
+        <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+          <h1 style={{ 
+            fontFamily: "'Bodoni Moda', 'Instrument Serif', Georgia, serif", 
+            fontSize: 'clamp(32px, 5vw, 52px)', 
+            fontWeight: 400, 
+            letterSpacing: '0.04em', 
+            textTransform: 'uppercase', 
+            marginBottom: '16px',
+            color: '#1C1917' 
+          }}>
+            {data.title}
+          </h1>
+          <div style={{ width: '40px', height: '2px', background: '#1C1917', margin: '0 auto' }} />
+        </div>
+
+        {/* Content Card */}
+        <div style={{ 
+          background: '#ffffff', 
+          border: '1px solid var(--color-lines)', 
+          borderRadius: '4px', 
+          padding: '48px 40px', 
+          boxShadow: '0 4px 24px rgba(0,0,0,0.02)' 
+        }}>
+          <article style={{ display: 'flex', flexDirection: 'column', gap: '20px', fontSize: '15px', lineHeight: '1.85', color: '#3A3631' }}>
+            {paragraphs.map((p, idx) => {
+              // Check if paragraph starts with a section heading e.g. **Heading**
+              const match = p.match(/^\*\*(.*?)\*\*\s*([\s\S]*)$/);
+              if (match) {
+                return (
+                  <div key={idx} style={{ marginTop: idx > 0 ? '16px' : '0' }}>
+                    <h3 style={{ 
+                      fontSize: '15px', 
+                      fontWeight: 600, 
+                      letterSpacing: '0.08em', 
+                      textTransform: 'uppercase', 
+                      color: '#1C1917', 
+                      marginBottom: '8px' 
+                    }}>
+                      {match[1]}
+                    </h3>
+                    {match[2] && <p style={{ margin: 0 }}>{match[2]}</p>}
+                  </div>
+                );
+              }
+              return (
+                <p key={idx} style={{ margin: 0 }}>
+                  {p}
+                </p>
+              );
+            })}
+          </article>
+        </div>
+
+        {/* Footer Navigation */}
+        <div style={{ display: 'flex', justifyContent: 'center', gap: '24px', marginTop: '48px' }}>
+          <Link href="/" style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--color-dark)', fontWeight: 500 }}>
+            &larr; Back to Boutique
+          </Link>
+          <span style={{ color: 'var(--color-lines)' }}>&bull;</span>
+          <Link href="/contact" style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--color-dark)', fontWeight: 500 }}>
+            Concierge Assistance
+          </Link>
+        </div>
+
       </div>
     </main>
   );

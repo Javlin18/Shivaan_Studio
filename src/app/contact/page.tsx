@@ -47,10 +47,10 @@ export default function ContactPage() {
 
         {/* Hero Title */}
         <div style={{ textAlign: 'center', marginBottom: '56px' }}>
-          <h1 style={{ fontSize: 'clamp(32px, 5vw, 56px)', fontWeight: 400, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '16px', color: 'var(--color-dark)' }}>
-            Contact Us
+          <h1 style={{ fontFamily: "'Bodoni Moda', 'Instrument Serif', Georgia, serif", fontSize: 'clamp(36px, 5.5vw, 64px)', fontWeight: 400, letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: '16px', color: '#1C1917' }}>
+            Client Concierge
           </h1>
-          <div style={{ width: '48px', height: '2px', background: 'var(--color-dark)', margin: '0 auto 20px auto' }} />
+          <div style={{ width: '40px', height: '2px', background: '#1C1917', margin: '0 auto 20px auto' }} />
           <p style={{ fontSize: '15px', color: 'var(--color-text-secondary)', maxWidth: '640px', margin: '0 auto', lineHeight: '1.7' }}>
             For bespoke styling appointments, made-to-measure orders, or private inquiries, our studio team is always at your service.
           </p>

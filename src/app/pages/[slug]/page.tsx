@@ -63,11 +63,37 @@ Approved defects will be processed immediately upon safe reception of the return
   'about': {
     title: 'About Us',
     body: `
-**The Atelier**
-Shivaan Studio represents the apex of modern menswear synthesis. Our aesthetic transcends standard generational templates by forcefully integrating structural tailoring alongside experimental, fluid silhouettes. 
+SHIVAN is a premium menswear brand that blends timeless Indian heritage with contemporary sophistication. Built on the philosophy of “Stitch & Style”, SHIVAN is dedicated to crafting garments that reflect elegance, individuality, and refined craftsmanship.
 
-**Our Philosophy**
-We do not build garments; we engineer armor. From high-fashion midnight galas to architectural daylight profiles, Shivaan pieces are rigorously constructed utilizing strictly procured premium textiles. Our mission is pure, unadulterated aesthetic superiority.
+Founded with a vision to redefine men’s ethnic and occasion wear, SHIVAN specializes in bespoke tailoring and ready-to-wear collections that cater to modern men who appreciate detail, quality, and style.
+
+At SHIVAN, we believe that clothing is more than just fashion—it is an expression of identity. Every piece we create tells a story of craftsmanship, culture, and confidence.
+
+**Our Vision**
+
+To become a leading name in luxury menswear by delivering exceptional craftsmanship, innovative designs, and a personalized styling experience.
+
+Our collections reflect the dynamic and diverse needs of today’s man. Whether you’re looking for workwear that transitions easily to after-hours, or casual weekend attire that’s both stylish and comfortable, SHIVAN has you covered. We also offer a wide selection of accessories, from belts and bags to hats and scarves, ensuring that every aspect of your outfit speaks to your personality.
+
+Welcome to SHIVAN—where style meets purpose, and every man can express his individuality.
+    `
+  },
+  'about-us': {
+    title: 'About Us',
+    body: `
+SHIVAN is a premium menswear brand that blends timeless Indian heritage with contemporary sophistication. Built on the philosophy of “Stitch & Style”, SHIVAN is dedicated to crafting garments that reflect elegance, individuality, and refined craftsmanship.
+
+Founded with a vision to redefine men’s ethnic and occasion wear, SHIVAN specializes in bespoke tailoring and ready-to-wear collections that cater to modern men who appreciate detail, quality, and style.
+
+At SHIVAN, we believe that clothing is more than just fashion—it is an expression of identity. Every piece we create tells a story of craftsmanship, culture, and confidence.
+
+**Our Vision**
+
+To become a leading name in luxury menswear by delivering exceptional craftsmanship, innovative designs, and a personalized styling experience.
+
+Our collections reflect the dynamic and diverse needs of today’s man. Whether you’re looking for workwear that transitions easily to after-hours, or casual weekend attire that’s both stylish and comfortable, SHIVAN has you covered. We also offer a wide selection of accessories, from belts and bags to hats and scarves, ensuring that every aspect of your outfit speaks to your personality.
+
+Welcome to SHIVAN—where style meets purpose, and every man can express his individuality.
     `
   },
   'locator': {

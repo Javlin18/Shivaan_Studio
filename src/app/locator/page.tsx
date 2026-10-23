@@ -129,8 +129,8 @@ export default function StoreLocatorPage() {
                     <span style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--color-text-secondary)', display: 'block', marginBottom: '8px' }}>
                       Direct Atelier Line
                     </span>
-                    <a href="tel:+919424395611" style={{ fontSize: '15px', color: 'var(--color-dark)', fontWeight: 500, textDecoration: 'none' }}>
-                      +91 94243 95611
+                    <a href="tel:+919179794447" style={{ fontSize: '15px', color: 'var(--color-dark)', fontWeight: 500, textDecoration: 'none' }}>
+                      +91 91797 94447
                     </a>
                   </div>
                 </div>

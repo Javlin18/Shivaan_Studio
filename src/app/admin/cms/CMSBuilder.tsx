@@ -17,7 +17,7 @@ type Cfg = Record<string, any>;
 
 /* ── DEFAULT exactly matches halden-admin.html DEFAULT ── */
 const DEFAULT: Cfg = {
-  settings: { whatsapp: "910000000000", handle: "@shivaan.studio", announce: "Every piece can be made to your measure." },
+  settings: { whatsapp: "919179794447", handle: "@shivaan.studio", announce: "Every piece can be made to your measure." },
   hero: [
     { title: "Linen\nBeyond\nSummers", sub: "Effortless. Refined. Timeless.", btn: "Shop now", link: "#new", image: "", on: true },
     { title: "Festive\nEdit", sub: "Kurta sets ready to ship in 10 days.", btn: "Shop now", link: "#new", image: "", on: true },

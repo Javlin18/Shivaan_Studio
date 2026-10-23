@@ -97,7 +97,7 @@ export default function ProductInteraction({
               return (
                 <a 
                   key={size}
-                  href={`https://wa.me/919999999999?text=${msg}`}
+                  href={`https://wa.me/919179794447?text=${msg}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{ 

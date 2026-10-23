@@ -35,7 +35,7 @@ export default async function Home() {
 
   // Fallback layout algorithm retaining exact layout boundaries structurally mapped!
   const config = cachedConfig || {
-    settings: { whatsapp: '910000000000', handle: '@shivaan.studio', announce: '' },
+    settings: { whatsapp: '919179794447', handle: '@shivaan.studio', announce: '' },
     hero: [{ title: 'Linen\nBeyond\nSummers', sub: 'Effortless. Refined. Timeless.', btn: 'Shop now', link: '#new', image: '', on: true }],
     occasions: [],
     banner: null,

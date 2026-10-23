@@ -97,9 +97,14 @@ export default function ContactPage() {
                   <span style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-text-secondary)', display: 'block', marginBottom: '4px' }}>
                     WhatsApp &amp; Phone Concierge
                   </span>
-                  <a href="tel:+919424395611" style={{ fontSize: '15px', color: 'var(--color-dark)', fontWeight: 500, textDecoration: 'none' }}>
-                    +91 94243 95611
-                  </a>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', alignItems: 'center' }}>
+                    <a href="tel:+919179794447" style={{ fontSize: '15px', color: 'var(--color-dark)', fontWeight: 500, textDecoration: 'none' }}>
+                      +91 91797 94447
+                    </a>
+                    <a href="https://wa.me/919179794447" target="_blank" rel="noopener noreferrer" style={{ fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--color-dark)', textDecoration: 'underline', textUnderlineOffset: '3px', fontWeight: 500 }}>
+                      WhatsApp ↗
+                    </a>
+                  </div>
                 </div>
 
                 <div>

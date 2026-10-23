@@ -71,10 +71,9 @@ export default function ContactPage() {
                 Shivaan Studio
               </h3>
               <p style={{ fontSize: '14px', lineHeight: '1.8', color: 'var(--color-dark)', margin: 0 }}>
-                H no. 56/57 Vatsala Hills Gate No.1<br />
-                Sainik Society, Shakti Nagar<br />
-                Jabalpur, Madhya Pradesh 482001<br />
-                India
+                Shop No 14 Hariom Market<br />
+                Nagar Nigam Ke Pass, Marhatal<br />
+                Jabalpur, Madhya Pradesh - 482002
               </p>
             </div>
 

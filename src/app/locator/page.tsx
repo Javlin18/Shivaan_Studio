@@ -24,7 +24,7 @@ export default function StoreLocatorPage() {
   };
 
   const copyAddress = () => {
-    navigator.clipboard.writeText("H no. 56/57 Vatsala Hills Gate No.1, Sainik Society, Shakti Nagar, Jabalpur, Madhya Pradesh 482001, India");
+    navigator.clipboard.writeText("Shop No 14 Hariom Market, Nagar Nigam Ke Pass, Marhatal, Jabalpur, Madhya Pradesh - 482002");
     toast.success("Flagship atelier address copied to clipboard!");
   };
 
@@ -109,10 +109,9 @@ export default function StoreLocatorPage() {
                       Physical Address
                     </span>
                     <p style={{ fontSize: '15px', lineHeight: '1.8', color: 'var(--color-dark)', margin: 0 }}>
-                      H no. 56/57 Vatsala Hills Gate No.1<br />
-                      Sainik Society, Shakti Nagar<br />
-                      Jabalpur, Madhya Pradesh 482001<br />
-                      India
+                      Shop No 14 Hariom Market<br />
+                      Nagar Nigam Ke Pass, Marhatal<br />
+                      Jabalpur, Madhya Pradesh - 482002
                     </p>
                   </div>
 
@@ -187,7 +186,7 @@ export default function StoreLocatorPage() {
                       COPY ADDRESS
                     </button>
                     <a
-                      href="https://maps.google.com/?q=Vatsala+Hills+Sainik+Society+Shakti+Nagar+Jabalpur"
+                      href="https://maps.google.com/?q=Shop+No+14+Hariom+Market+Marhatal+Jabalpur+Madhya+Pradesh+482002"
                       target="_blank"
                       rel="noopener noreferrer"
                       style={{

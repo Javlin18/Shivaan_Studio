@@ -308,7 +308,7 @@ export default function PrivacyPolicyView() {
                     Registered Address
                   </span>
                   <p style={{ fontSize: '14px', lineHeight: '1.7', color: '#1C1917', margin: 0 }}>
-                    Shop No. 14, Ground Floor, HARI OM MARKET, JABALPUR, MADHYA PRADESH, INDIA
+                    Shop No 14 Hariom Market, Nagar Nigam Ke Pass, Marhatal, Jabalpur, Madhya Pradesh - 482002
                   </p>
                 </div>
 

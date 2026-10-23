@@ -118,7 +118,7 @@ We may update this Privacy Policy from time to time. Any changes will be posted 
 
 **13. Contact Us**
 **CLASSIC TRADING**
-📍 **Address:** Shop No. 14, Ground Floor, HARI OM MARKET, JABALPUR, MADHYA PRADESH , INDIA
+📍 **Address:** Shop No 14 Hariom Market, Nagar Nigam Ke Pass, Marhatal, Jabalpur, Madhya Pradesh - 482002
 📞 **Phone / WhatsApp:** +91 8889220033
 📧 **Email:** shivan.stitch@gmail.com
 🌐 **Website:** luxe.shivanstitchandstyle.com

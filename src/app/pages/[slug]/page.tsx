@@ -3,6 +3,7 @@ import AboutPage from '@/app/about/page';
 import StoreLocatorPage from '@/app/locator/page';
 import ContactPage from '@/app/contact/page';
 import CareersPage from '@/app/careers/page';
+import PrivacyPolicyView from '@/components/PrivacyPolicyView';
 import Link from 'next/link';
 
 interface PolicyData {
@@ -293,6 +294,9 @@ export default async function StaticPageProvider({ params }: { params: Promise<{
   }
   if (slug === 'careers' || slug === 'jobs') {
     return <CareersPage />;
+  }
+  if (slug === 'privacy' || slug === 'privacy-policy' || slug === 'privacy-policy-2') {
+    return <PrivacyPolicyView />;
   }
 
   const data = contentMap[slug];

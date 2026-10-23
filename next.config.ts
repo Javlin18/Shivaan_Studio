@@ -63,6 +63,21 @@ const nextConfig = {
         destination: '/careers',
         permanent: true,
       },
+      {
+        source: '/privacy',
+        destination: '/pages/privacy',
+        permanent: true,
+      },
+      {
+        source: '/privacy-policy',
+        destination: '/pages/privacy',
+        permanent: true,
+      },
+      {
+        source: '/privacy-policy-2',
+        destination: '/pages/privacy',
+        permanent: true,
+      },
     ];
   },
   images: {

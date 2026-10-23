@@ -5,7 +5,13 @@ import ContactPage from '@/app/contact/page';
 import CareersPage from '@/app/careers/page';
 import Link from 'next/link';
 
-const contentMap: Record<string, { title: string, category: string, body: string }> = {
+interface PolicyData {
+  title: string;
+  category: string;
+  body: string;
+}
+
+const contentMap: Record<string, PolicyData> = {
   'terms': {
     title: 'Terms of Service',
     category: 'Legal & Compliance',
@@ -29,16 +35,92 @@ Occasionally there may be information on our site or in the Service that contain
     title: 'Privacy Policy',
     category: 'Security & Data Protection',
     body: `
-At Shivaan Studio, accessible from shivaanstudio.in, one of our main priorities is the privacy of our visitors.
+At **CLASSIC TRADING**, we value your privacy and are committed to protecting your personal information. This Privacy Policy explains how we collect, use, store, and protect your information when you visit our website, interact with our social media pages, or submit your information through Meta (Facebook & Instagram) Lead Ads.
 
-**Information We Collect**
-We seamlessly encrypt and store your name, email, and shipping destinations in our Secure Vault Array. Payment instrumentation is handled purely through our Razorpay checkout tunnel; we never physically store your credit card information natively.
+**1. Information We Collect**
+When you interact with us, we may collect the following information:
+- Full Name
+- Mobile Number
+- Email Address
 
-**How We Use Your Information**
-The data we collect is utilized strictly to fulfill your orders, process bespoke tailoring requirements, and communicate exclusive capsule releases.
+**2. How We Use Your Information**
+We use your information to:
+- Contact you regarding your enquiry.
+- Schedule appointments and consultations.
+- Send quotations and order updates.
+- Share new collections, exclusive offers, and promotions.
+- Improve our customer experience.
+- Respond to your requests and feedback.
+- Comply with legal obligations.
 
-**Data Security**
-We employ stringent cryptographic hashing and SSL protocols alongside our Convex Database mapping to ensure all metrics and datasets belonging to you are impervious to external breach.
+**3. Meta (Facebook & Instagram) Lead Ads**
+When you submit your information through our Meta Lead Ads, you consent to us using your details to:
+- Contact you via phone, WhatsApp, SMS, or email.
+- Provide information about our products and services.
+- Offer personalized recommendations.
+- Send promotional communications, where permitted by law.
+Your information is collected in accordance with Meta's applicable policies and this Privacy Policy.
+
+**4. Data Protection**
+We implement reasonable security measures to protect your personal information from unauthorized access, misuse, alteration, or disclosure.
+Only authorized personnel have access to customer information.
+
+**5. Information Sharing**
+We do **not** sell, rent, or trade your personal information.
+We may share your information only with:
+- Payment service providers
+- Courier and logistics partners
+- IT and software service providers
+- Government authorities when required by law
+
+**6. Cookies**
+Our website may use cookies to:
+- Improve website functionality
+- Analyze visitor behavior
+- Personalize your browsing experience
+- Enhance website performance
+You may disable cookies through your browser settings if you prefer.
+
+**7. Marketing Communications**
+By submitting your information, you agree that we may contact you regarding:
+- New arrivals
+- Exclusive offers
+- Wedding collections
+- Seasonal promotions
+- Appointment reminders
+- Customer support
+You may opt out of promotional communications at any time by contacting us or using the unsubscribe option where available.
+
+**8. Data Retention**
+We retain your information only for as long as necessary to:
+- Provide our services
+- Maintain business records
+- Fulfill legal and regulatory obligations
+- Resolve disputes
+
+**9. Your Rights**
+You have the right to:
+- Request access to your personal information.
+- Correct inaccurate information.
+- Request deletion of your data, subject to legal requirements.
+- Withdraw consent for marketing communications.
+To exercise these rights, please contact us using the details below.
+
+**10. Third-Party Links**
+Our website or social media pages may contain links to third-party websites. We are not responsible for the privacy practices or content of those websites.
+
+**11. Children's Privacy**
+Our services are intended for individuals aged 18 years or older. We do not knowingly collect personal information from children.
+
+**12. Changes to This Privacy Policy**
+We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated effective date.
+
+**13. Contact Us**
+**CLASSIC TRADING**
+📍 **Address:** Shop No. 14, Ground Floor, HARI OM MARKET, JABALPUR, MADHYA PRADESH , INDIA
+📞 **Phone / WhatsApp:** +91 8889220033
+📧 **Email:** shivan.stitch@gmail.com
+🌐 **Website:** luxe.shivanstitchandstyle.com
     `
   },
   'shipping': {
@@ -71,12 +153,98 @@ Approved defects will be processed immediately upon safe reception of the return
   }
 };
 
+// Map URL aliases
+contentMap['privacy-policy'] = contentMap['privacy'];
+contentMap['privacy-policy-2'] = contentMap['privacy'];
+
 const BRAND_PAGES = ['about', 'about-us', 'locator', 'store-locator', 'contact', 'contact-us', 'careers', 'jobs'];
 
 export function generateStaticParams() {
   const policyKeys = Object.keys(contentMap);
-  const allSlugs = [...policyKeys, ...BRAND_PAGES];
+  const allSlugs = Array.from(new Set([...policyKeys, ...BRAND_PAGES]));
   return allSlugs.map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const data = contentMap[slug];
+  if (!data) return { title: 'Shivaan Studio' };
+  return {
+    title: `${data.title} | Shivaan Studio`,
+    description: `Official ${data.title} for Shivaan Studio / Classic Trading.`,
+  };
+}
+
+function renderFormattedText(str: string) {
+  const parts = str.split(/(\*\*.*?\*\*)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return (
+        <strong key={i} style={{ fontWeight: 600, color: '#1C1917' }}>
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.includes('shivan.stitch@gmail.com')) {
+      const chunks = part.split('shivan.stitch@gmail.com');
+      return (
+        <span key={i}>
+          {chunks[0]}
+          <a href="mailto:shivan.stitch@gmail.com" style={{ textDecoration: 'underline', color: '#1C1917', fontWeight: 600 }}>
+            shivan.stitch@gmail.com
+          </a>
+          {chunks[1]}
+        </span>
+      );
+    }
+    if (part.includes('+91 8889220033')) {
+      const chunks = part.split('+91 8889220033');
+      return (
+        <span key={i}>
+          {chunks[0]}
+          <a href="tel:+918889220033" style={{ textDecoration: 'underline', color: '#1C1917', fontWeight: 600 }}>
+            +91 8889220033
+          </a>
+          {chunks[1]}
+        </span>
+      );
+    }
+    if (part.includes('luxe.shivanstitchandstyle.com')) {
+      const chunks = part.split('luxe.shivanstitchandstyle.com');
+      return (
+        <span key={i}>
+          {chunks[0]}
+          <a href="https://luxe.shivanstitchandstyle.com" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: '#1C1917', fontWeight: 600 }}>
+            luxe.shivanstitchandstyle.com
+          </a>
+          {chunks[1]}
+        </span>
+      );
+    }
+    return part;
+  });
+}
+
+function parseSectionContent(text: string) {
+  const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+  const elements: Array<{ type: 'paragraph' | 'list'; content: string | string[] }> = [];
+  let currentList: string[] = [];
+
+  for (const line of lines) {
+    if (line.startsWith('- ')) {
+      currentList.push(line.replace(/^- /, ''));
+    } else {
+      if (currentList.length > 0) {
+        elements.push({ type: 'list', content: [...currentList] });
+        currentList = [];
+      }
+      elements.push({ type: 'paragraph', content: line });
+    }
+  }
+  if (currentList.length > 0) {
+    elements.push({ type: 'list', content: [...currentList] });
+  }
+  return elements;
 }
 
 export default async function StaticPageProvider({ params }: { params: Promise<{ slug: string }> }) {
@@ -100,11 +268,11 @@ export default async function StaticPageProvider({ params }: { params: Promise<{
   if (!data) return notFound();
 
   // Robust paragraph splitting supporting actual newlines
-  const paragraphs = data.body.trim().split(/\n\s*\n/);
+  const sections = data.body.trim().split(/\n\s*\n/);
 
   return (
     <main style={{ minHeight: '85vh', padding: '64px 24px 120px 24px', background: 'var(--color-canvas)', color: 'var(--color-dark)' }}>
-      <div style={{ maxWidth: '840px', margin: '0 auto' }}>
+      <div style={{ maxWidth: '880px', margin: '0 auto' }}>
         
         {/* Breadcrumb / Tag */}
         <div style={{ textAlign: 'center', marginBottom: '16px' }}>
@@ -137,31 +305,80 @@ export default async function StaticPageProvider({ params }: { params: Promise<{
           padding: '48px 40px', 
           boxShadow: '0 4px 24px rgba(0,0,0,0.02)' 
         }}>
-          <article style={{ display: 'flex', flexDirection: 'column', gap: '20px', fontSize: '15px', lineHeight: '1.85', color: '#3A3631' }}>
-            {paragraphs.map((p, idx) => {
-              // Check if paragraph starts with a section heading e.g. **Heading**
-              const match = p.match(/^\*\*(.*?)\*\*\s*([\s\S]*)$/);
+          <article style={{ display: 'flex', flexDirection: 'column', gap: '28px', fontSize: '15px', lineHeight: '1.85', color: '#3A3631' }}>
+            {sections.map((section, idx) => {
+              // Check if block starts with a section heading e.g. **1. Section Title**
+              const match = section.match(/^\*\*(.*?)\*\*\s*([\s\S]*)$/);
+              
               if (match) {
+                const headingText = match[1];
+                const restText = match[2];
+                const subElements = parseSectionContent(restText);
+
                 return (
-                  <div key={idx} style={{ marginTop: idx > 0 ? '16px' : '0' }}>
+                  <div key={idx} style={{ 
+                    borderTop: idx > 0 ? '1px solid var(--color-lines)' : 'none', 
+                    paddingTop: idx > 0 ? '24px' : '0' 
+                  }}>
                     <h3 style={{ 
-                      fontSize: '15px', 
+                      fontSize: '17px', 
                       fontWeight: 600, 
-                      letterSpacing: '0.08em', 
-                      textTransform: 'uppercase', 
+                      letterSpacing: '0.03em', 
                       color: '#1C1917', 
-                      marginBottom: '8px' 
+                      marginBottom: '14px' 
                     }}>
-                      {match[1]}
+                      {headingText}
                     </h3>
-                    {match[2] && <p style={{ margin: 0 }}>{match[2]}</p>}
+                    
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                      {subElements.map((el, elIdx) => {
+                        if (el.type === 'list' && Array.isArray(el.content)) {
+                          return (
+                            <ul key={elIdx} style={{ listStyle: 'none', paddingLeft: '0', margin: '4px 0 12px 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                              {el.content.map((item, itemIdx) => (
+                                <li key={itemIdx} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', fontSize: '14px', lineHeight: '1.6', color: '#4A4641' }}>
+                                  <span style={{ color: 'var(--color-text-secondary)', marginTop: '2px' }}>&bull;</span>
+                                  <span>{renderFormattedText(item)}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          );
+                        }
+                        return (
+                          <p key={elIdx} style={{ margin: 0 }}>
+                            {renderFormattedText(el.content as string)}
+                          </p>
+                        );
+                      })}
+                    </div>
                   </div>
                 );
               }
+
+              // Normal paragraph block without heading
+              const elements = parseSectionContent(section);
               return (
-                <p key={idx} style={{ margin: 0 }}>
-                  {p}
-                </p>
+                <div key={idx} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                  {elements.map((el, elIdx) => {
+                    if (el.type === 'list' && Array.isArray(el.content)) {
+                      return (
+                        <ul key={elIdx} style={{ listStyle: 'none', paddingLeft: '0', margin: '4px 0 12px 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                          {el.content.map((item, itemIdx) => (
+                            <li key={itemIdx} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', fontSize: '14px', lineHeight: '1.6', color: '#4A4641' }}>
+                              <span style={{ color: 'var(--color-text-secondary)', marginTop: '2px' }}>&bull;</span>
+                              <span>{renderFormattedText(item)}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      );
+                    }
+                    return (
+                      <p key={elIdx} style={{ margin: 0 }}>
+                        {renderFormattedText(el.content as string)}
+                      </p>
+                    );
+                  })}
+                </div>
               );
             })}
           </article>

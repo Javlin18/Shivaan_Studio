@@ -88,8 +88,8 @@ export default function ContactPage() {
                   <span style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-text-secondary)', display: 'block', marginBottom: '4px' }}>
                     Email
                   </span>
-                  <a href="mailto:root@shivaan.in" style={{ fontSize: '15px', color: 'var(--color-dark)', fontWeight: 500, textDecoration: 'none' }}>
-                    root@shivaan.in
+                  <a href="mailto:shivan.stitch@gmail.com" style={{ fontSize: '15px', color: 'var(--color-dark)', fontWeight: 500, textDecoration: 'none' }}>
+                    shivan.stitch@gmail.com
                   </a>
                 </div>
 

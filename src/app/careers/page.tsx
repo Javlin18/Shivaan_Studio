@@ -110,8 +110,8 @@ export default function CareersPage() {
     : ROLES.filter((r) => r.department === selectedDept);
 
   const copyEmail = () => {
-    navigator.clipboard.writeText("careers@shivaan.in");
-    toast.success("careers@shivaan.in copied to clipboard!");
+    navigator.clipboard.writeText("shivan.stitch@gmail.com");
+    toast.success("shivan.stitch@gmail.com copied to clipboard!");
   };
 
   return (
@@ -290,7 +290,7 @@ export default function CareersPage() {
 
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center', paddingTop: '12px', borderTop: '1px solid var(--color-lines)' }}>
                       <a
-                        href={`mailto:careers@shivaan.in?subject=${encodeURIComponent(`Application for ${role.title} - [Your Name]`)}`}
+                        href={`mailto:shivan.stitch@gmail.com?subject=${encodeURIComponent(`Application for ${role.title} - [Your Name]`)}`}
                         className="btn-primary"
                         style={{ padding: '14px 28px', fontSize: '11px', letterSpacing: '0.12em', textDecoration: 'none' }}
                       >
@@ -339,13 +339,13 @@ export default function CareersPage() {
               <span style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-text-secondary)', display: 'block', marginBottom: '4px' }}>
                 Direct Recruitment Dispatch
               </span>
-              <a href="mailto:careers@shivaan.in" style={{ fontSize: '16px', fontWeight: 600, color: 'var(--color-dark)', textDecoration: 'none' }}>
-                careers@shivaan.in
+              <a href="mailto:shivan.stitch@gmail.com" style={{ fontSize: '16px', fontWeight: 600, color: 'var(--color-dark)', textDecoration: 'none' }}>
+                shivan.stitch@gmail.com
               </a>
             </div>
             <div style={{ display: 'flex', gap: '12px' }}>
               <a
-                href="mailto:careers@shivaan.in?subject=Spontaneous%20Application%20at%20Shivaan%20Studio"
+                href="mailto:shivan.stitch@gmail.com?subject=Spontaneous%20Application%20at%20SHIVAN"
                 className="btn-primary"
                 style={{ flex: 1, padding: '14px 20px', textAlign: 'center', fontSize: '11px', letterSpacing: '0.12em', textDecoration: 'none' }}
               >

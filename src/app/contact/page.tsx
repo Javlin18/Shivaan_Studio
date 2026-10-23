@@ -65,7 +65,7 @@ export default function ContactPage() {
             {/* Studio Headquarters */}
             <div style={{ background: '#ffffff', padding: '36px', borderRadius: '4px', border: '1px solid var(--color-lines)' }}>
               <span style={{ fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--color-text-secondary)', display: 'block', marginBottom: '12px' }}>
-                Flagship Atelier HQ
+                Address
               </span>
               <h3 style={{ fontSize: '18px', fontWeight: 500, letterSpacing: '0.05em', marginBottom: '16px' }}>
                 Shivaan Studio

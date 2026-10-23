@@ -458,7 +458,7 @@ export default function AboutPage() {
             Store Locator &rarr;
           </Link>
           <Link href="/contact" style={{ fontSize: '12px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--color-dark)', fontWeight: 500 }}>
-            Client Concierge &rarr;
+            Contact Us &rarr;
           </Link>
           <Link href="/careers" style={{ fontSize: '12px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--color-dark)', fontWeight: 500 }}>
             Careers &amp; Atelier &rarr;

@@ -41,14 +41,14 @@ export default function ContactPage() {
         {/* Breadcrumb Header */}
         <div style={{ textAlign: 'center', marginBottom: '16px' }}>
           <span style={{ fontSize: '11px', letterSpacing: '0.25em', textTransform: 'uppercase', color: 'var(--color-text-secondary)', fontWeight: 500 }}>
-            Client Concierge &bull; The Atelier
+            The Brand &bull; Contact Us
           </span>
         </div>
 
         {/* Hero Title */}
         <div style={{ textAlign: 'center', marginBottom: '56px' }}>
           <h1 style={{ fontFamily: "'Bodoni Moda', 'Instrument Serif', Georgia, serif", fontSize: 'clamp(36px, 5.5vw, 64px)', fontWeight: 400, letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: '16px', color: '#1C1917' }}>
-            Client Concierge
+            Contact Us
           </h1>
           <div style={{ width: '40px', height: '2px', background: '#1C1917', margin: '0 auto 20px auto' }} />
           <p style={{ fontSize: '15px', color: 'var(--color-text-secondary)', maxWidth: '640px', margin: '0 auto', lineHeight: '1.7' }}>

@@ -358,7 +358,7 @@ export default function PrivacyPolicyView() {
           </Link>
           <span style={{ color: 'var(--color-lines)' }}>&bull;</span>
           <Link href="/contact" style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--color-dark)', fontWeight: 500 }}>
-            Concierge Assistance
+            Contact Us
           </Link>
         </div>
 

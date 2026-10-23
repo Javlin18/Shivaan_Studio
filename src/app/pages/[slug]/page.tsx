@@ -124,31 +124,43 @@ We may update this Privacy Policy from time to time. Any changes will be posted 
     `
   },
   'shipping': {
-    title: 'Shipping Policy',
-    category: 'Logistics & Transit',
+    title: 'Return, Exchange & Shipping Policy',
+    category: 'Logistics & Policies',
     body: `
-**Processing Capabilities**
-All orders placed on Shivaan Studio are meticulously processed within a 7-day lead time due to the bespoke and high-couture nature of our garments. We operate Monday through Friday, excluding public holidays.
+**RETURN & EXCHANGE POLICY**
+1. Hassle-free returns within 7 days; specific conditions apply based on products and promotions.
+2. Prepaid order refunds are processed to the original payment method; COD orders receive a refund in the SHIVAN wallet.
+3. Issues with defective, incorrect, or damaged products must be reported within 24 hours of delivery.
+4. Items purchased during special sales with free product offers, like BOGO, are ineligible for returns.
+5. A reverse shipment fee upto Rs 100 can be charged for excessive returns, which will be deducted from the refund.
+6. For hygiene, items such as accessories, sunglasses, perfumes, masks, and innerwear are non-returnable.
 
-**Transit Timelines**
-Standard Pan-India logistics generally take 3 to 5 business days after leaving our atelier. Next-day air capabilities are available on specialized requests targeting tier-1 metro cities.
-
-**Tracking Matrices**
-You will receive a real-time airway bill cryptographic hash via email and SMS the moment your parcel is manifested.
+**FOR SHIVANX MEMBERS**
+1. ShivanX members can return or exchange online orders within 30 days. Please note that any points earned or credited on the order will be revoked if the items are returned within this period.
+2. Free gifts can only be exchanged, not returned.
+3. Items purchased together with a free gift are only eligible for exchange, not return, to prevent misuse.
+4. If you redeem points within 8 days before they are credited to your account, the order associated with the redemption will only be eligible for exchange, not return.
+5. A reverse shipment fee upto Rs 100 can be charged for excessive returns, which will be deducted from the refund.
     `
   },
   'returns': {
-    title: 'Returns & Refund Policy',
+    title: 'Return & Cancellation Policy',
     category: 'Client Satisfaction',
     body: `
-**Return Eligibility**
-Given the bespoke, tailored dimension of our craft, Returns are ONLY accepted if there is a fundamental structural manufacturing defect in the garment out of the box, or if the incorrect size was shipped by us. Standard buyer-remorse returns are not structurally supported due to sanitary and inventory mapping constraints.
+**RETURN & EXCHANGE POLICY**
+1. Hassle-free returns within 7 days; specific conditions apply based on products and promotions.
+2. Prepaid order refunds are processed to the original payment method; COD orders receive a refund in the SHIVAN wallet.
+3. Issues with defective, incorrect, or damaged products must be reported within 24 hours of delivery.
+4. Items purchased during special sales with free product offers, like BOGO, are ineligible for returns.
+5. A reverse shipment fee upto Rs 100 can be charged for excessive returns, which will be deducted from the refund.
+6. For hygiene, items such as accessories, sunglasses, perfumes, masks, and innerwear are non-returnable.
 
-**Timeframe**
-Clients must notify us within 48 hours of delivery signature reception to initiate a return diagnostic.
-
-**Refund Trajectory**
-Approved defects will be processed immediately upon safe reception of the returned asset. Capital will bounce back via the Razorpay gateway natively to the originating card within 5 to 7 business days.
+**FOR SHIVANX MEMBERS**
+1. ShivanX members can return or exchange online orders within 30 days. Please note that any points earned or credited on the order will be revoked if the items are returned within this period.
+2. Free gifts can only be exchanged, not returned.
+3. Items purchased together with a free gift are only eligible for exchange, not return, to prevent misuse.
+4. If you redeem points within 8 days before they are credited to your account, the order associated with the redemption will only be eligible for exchange, not return.
+5. A reverse shipment fee upto Rs 100 can be charged for excessive returns, which will be deducted from the refund.
     `
   }
 };
@@ -156,6 +168,8 @@ Approved defects will be processed immediately upon safe reception of the return
 // Map URL aliases
 contentMap['privacy-policy'] = contentMap['privacy'];
 contentMap['privacy-policy-2'] = contentMap['privacy'];
+contentMap['return-cancellation-policy'] = contentMap['returns'];
+contentMap['shipping-policy'] = contentMap['shipping'];
 
 const BRAND_PAGES = ['about', 'about-us', 'locator', 'store-locator', 'contact', 'contact-us', 'careers', 'jobs'];
 
@@ -225,25 +239,42 @@ function renderFormattedText(str: string) {
   });
 }
 
-function parseSectionContent(text: string) {
+interface ParsedBlock {
+  type: 'paragraph' | 'bullet' | 'numbered';
+  content: string | string[] | Array<{ num: string; text: string }>;
+}
+
+function parseSectionContent(text: string): ParsedBlock[] {
   const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
-  const elements: Array<{ type: 'paragraph' | 'list'; content: string | string[] }> = [];
-  let currentList: string[] = [];
+  const elements: ParsedBlock[] = [];
+  let currentBullets: string[] = [];
+  let currentNumbered: Array<{ num: string; text: string }> = [];
+
+  const flush = () => {
+    if (currentBullets.length > 0) {
+      elements.push({ type: 'bullet', content: [...currentBullets] });
+      currentBullets = [];
+    }
+    if (currentNumbered.length > 0) {
+      elements.push({ type: 'numbered', content: [...currentNumbered] });
+      currentNumbered = [];
+    }
+  };
 
   for (const line of lines) {
+    const numMatch = line.match(/^([0-9]+)\.\s*(.*)$/);
     if (line.startsWith('- ')) {
-      currentList.push(line.replace(/^- /, ''));
+      if (currentNumbered.length > 0) flush();
+      currentBullets.push(line.replace(/^- /, ''));
+    } else if (numMatch) {
+      if (currentBullets.length > 0) flush();
+      currentNumbered.push({ num: numMatch[1], text: numMatch[2] });
     } else {
-      if (currentList.length > 0) {
-        elements.push({ type: 'list', content: [...currentList] });
-        currentList = [];
-      }
+      flush();
       elements.push({ type: 'paragraph', content: line });
     }
   }
-  if (currentList.length > 0) {
-    elements.push({ type: 'list', content: [...currentList] });
-  }
+  flush();
   return elements;
 }
 
@@ -285,7 +316,7 @@ export default async function StaticPageProvider({ params }: { params: Promise<{
         <div style={{ textAlign: 'center', marginBottom: '48px' }}>
           <h1 style={{ 
             fontFamily: "'Bodoni Moda', 'Instrument Serif', Georgia, serif", 
-            fontSize: 'clamp(32px, 5vw, 52px)', 
+            fontSize: 'clamp(28px, 4.5vw, 48px)', 
             fontWeight: 400, 
             letterSpacing: '0.04em', 
             textTransform: 'uppercase', 
@@ -307,7 +338,7 @@ export default async function StaticPageProvider({ params }: { params: Promise<{
         }}>
           <article style={{ display: 'flex', flexDirection: 'column', gap: '28px', fontSize: '15px', lineHeight: '1.85', color: '#3A3631' }}>
             {sections.map((section, idx) => {
-              // Check if block starts with a section heading e.g. **1. Section Title**
+              // Check if block starts with a section heading e.g. **1. Section Title** or **HEADING**
               const match = section.match(/^\*\*(.*?)\*\*\s*([\s\S]*)$/);
               
               if (match) {
@@ -325,17 +356,47 @@ export default async function StaticPageProvider({ params }: { params: Promise<{
                       fontWeight: 600, 
                       letterSpacing: '0.03em', 
                       color: '#1C1917', 
-                      marginBottom: '14px' 
+                      marginBottom: '16px',
+                      textTransform: 'uppercase'
                     }}>
                       {headingText}
                     </h3>
                     
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
                       {subElements.map((el, elIdx) => {
-                        if (el.type === 'list' && Array.isArray(el.content)) {
+                        if (el.type === 'numbered' && Array.isArray(el.content)) {
+                          return (
+                            <ol key={elIdx} style={{ listStyle: 'none', paddingLeft: '0', margin: '4px 0 12px 0', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                              {(el.content as Array<{ num: string; text: string }>).map((item, itemIdx) => (
+                                <li key={itemIdx} style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '14px', lineHeight: '1.7', color: '#4A4641' }}>
+                                  <span style={{ 
+                                    minWidth: '22px', 
+                                    height: '22px', 
+                                    borderRadius: '50%', 
+                                    background: 'var(--color-studio)', 
+                                    border: '1px solid var(--color-lines)', 
+                                    display: 'inline-flex', 
+                                    alignItems: 'center', 
+                                    justifyContent: 'center', 
+                                    fontSize: '11px', 
+                                    fontWeight: 600, 
+                                    color: '#1C1917', 
+                                    marginTop: '2px',
+                                    flexShrink: 0
+                                  }}>
+                                    {item.num}
+                                  </span>
+                                  <span>{renderFormattedText(item.text)}</span>
+                                </li>
+                              ))}
+                            </ol>
+                          );
+                        }
+
+                        if (el.type === 'bullet' && Array.isArray(el.content)) {
                           return (
                             <ul key={elIdx} style={{ listStyle: 'none', paddingLeft: '0', margin: '4px 0 12px 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                              {el.content.map((item, itemIdx) => (
+                              {(el.content as string[]).map((item, itemIdx) => (
                                 <li key={itemIdx} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', fontSize: '14px', lineHeight: '1.6', color: '#4A4641' }}>
                                   <span style={{ color: 'var(--color-text-secondary)', marginTop: '2px' }}>&bull;</span>
                                   <span>{renderFormattedText(item)}</span>
@@ -344,8 +405,9 @@ export default async function StaticPageProvider({ params }: { params: Promise<{
                             </ul>
                           );
                         }
+
                         return (
-                          <p key={elIdx} style={{ margin: 0 }}>
+                          <p key={elIdx} style={{ margin: 0, fontSize: '14px', lineHeight: '1.7', color: '#4A4641' }}>
                             {renderFormattedText(el.content as string)}
                           </p>
                         );
@@ -360,10 +422,39 @@ export default async function StaticPageProvider({ params }: { params: Promise<{
               return (
                 <div key={idx} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                   {elements.map((el, elIdx) => {
-                    if (el.type === 'list' && Array.isArray(el.content)) {
+                    if (el.type === 'numbered' && Array.isArray(el.content)) {
+                      return (
+                        <ol key={elIdx} style={{ listStyle: 'none', paddingLeft: '0', margin: '4px 0 12px 0', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                          {(el.content as Array<{ num: string; text: string }>).map((item, itemIdx) => (
+                            <li key={itemIdx} style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '14px', lineHeight: '1.7', color: '#4A4641' }}>
+                              <span style={{ 
+                                minWidth: '22px', 
+                                height: '22px', 
+                                borderRadius: '50%', 
+                                background: 'var(--color-studio)', 
+                                border: '1px solid var(--color-lines)', 
+                                display: 'inline-flex', 
+                                alignItems: 'center', 
+                                justifyContent: 'center', 
+                                fontSize: '11px', 
+                                fontWeight: 600, 
+                                color: '#1C1917', 
+                                marginTop: '2px',
+                                flexShrink: 0
+                              }}>
+                                {item.num}
+                              </span>
+                              <span>{renderFormattedText(item.text)}</span>
+                            </li>
+                          ))}
+                        </ol>
+                      );
+                    }
+
+                    if (el.type === 'bullet' && Array.isArray(el.content)) {
                       return (
                         <ul key={elIdx} style={{ listStyle: 'none', paddingLeft: '0', margin: '4px 0 12px 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                          {el.content.map((item, itemIdx) => (
+                          {(el.content as string[]).map((item, itemIdx) => (
                             <li key={itemIdx} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', fontSize: '14px', lineHeight: '1.6', color: '#4A4641' }}>
                               <span style={{ color: 'var(--color-text-secondary)', marginTop: '2px' }}>&bull;</span>
                               <span>{renderFormattedText(item)}</span>
@@ -372,8 +463,9 @@ export default async function StaticPageProvider({ params }: { params: Promise<{
                         </ul>
                       );
                     }
+
                     return (
-                      <p key={elIdx} style={{ margin: 0 }}>
+                      <p key={elIdx} style={{ margin: 0, fontSize: '14px', lineHeight: '1.7', color: '#4A4641' }}>
                         {renderFormattedText(el.content as string)}
                       </p>
                     );

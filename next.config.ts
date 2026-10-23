@@ -78,6 +78,26 @@ const nextConfig = {
         destination: '/pages/privacy',
         permanent: true,
       },
+      {
+        source: '/return-cancellation-policy',
+        destination: '/pages/returns',
+        permanent: true,
+      },
+      {
+        source: '/shipping-policy',
+        destination: '/pages/shipping',
+        permanent: true,
+      },
+      {
+        source: '/shipping',
+        destination: '/pages/shipping',
+        permanent: true,
+      },
+      {
+        source: '/returns',
+        destination: '/pages/returns',
+        permanent: true,
+      },
     ];
   },
   images: {
